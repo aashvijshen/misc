@@ -25,11 +25,11 @@ Whenever starting, updating, or iterating on a project in `~/playground/3d/proje
      - For moving/tilting joints (e.g. hinges, sliders), simulate the assembly across the **entire operational range of motion** (e.g. $0^\circ, 15^\circ, 30^\circ, 45^\circ, 60^\circ, 75^\circ$) to guarantee zero mechanical interference before exporting deliverables.
 
 3. **Standard Output Deliverables**:
-   For every completed iteration of a part, generate the following standard artifacts by default:
-   - `model.FCStd`: The native FreeCAD source file with full parametric history.
-   - `model.stl` (or `.3mf`): Slicer-ready triangle mesh.
-   - `previews/diagnostic_views.png`: 4-view orthographic and isometric diagnostic preview sheet.
-   - *(Note: Do **NOT** generate `.step` files by default. Only export `.step` files when the user specifically asks for them.)*
+   For every completed iteration of a part, maintain the following standard artifacts by default:
+   - **Parametric Generator Script (`.py`)**: Self-contained FreeCAD/Blender Python script (the canonical parametric source of truth, tracked in Git alongside `PROJECT_LOG.md`).
+   - **`model.3mf`** *(preferred & tracked in Git)*: Slicer-ready compressed triangle mesh / Bambu Studio plate file. *(Local `.stl` exports may be generated for quick previewing/testing, but are gitignored — do **NOT** track `.stl` or `.FCStd` files in Git.)*
+   - **`previews/diagnostic_views.png`**: 4-view orthographic and isometric diagnostic preview sheet.
+   - *(Note: Do **NOT** generate `.FCStd` or `.step` files by default. Only export `.FCStd` or `.step` files when the user specifically asks for them.)*
 
 4. **Design for 3D Printing Principles (Bambu A1)**:
    - **Tolerances**: Parameterize all clearances (e.g. `clearance = 0.20 mm`) as top-level variables.

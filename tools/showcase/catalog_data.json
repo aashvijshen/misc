@@ -4,7 +4,7 @@
     "defaultFilamentPerKg": 1350,
     "wasteBufferPct": 8,
     "printerWearPerHr": 14,
-    "electricityPerHr": 1.0,
+    "electricityPerHr": 1,
     "craftLaborPerHr": 450,
     "giftWrapCost": 20
   },
@@ -91,7 +91,7 @@
       "category": "Lamps",
       "inDeck": true,
       "dimensions": "12 × 12 × 11.6 cm",
-      "filamentGrams": 150.0,
+      "filamentGrams": 150,
       "filamentRatePerKg": 1350,
       "printHours": 7.2,
       "plateSwaps": 7,
@@ -112,7 +112,7 @@
           "cost": 12
         }
       ],
-      "price": 1399,
+      "price": 700,
       "swatches": [
         "coral-red",
         "pastel-mint",
@@ -153,7 +153,7 @@
           "file": "leaf_hat.stl",
           "solidCm3": 1.71,
           "areaCm2": 17.89,
-          "estGrams": 2.0
+          "estGrams": 2
         },
         {
           "file": "moss_base.stl",
@@ -165,13 +165,13 @@
           "file": "mushroom_cap.stl",
           "solidCm3": 46.7,
           "areaCm2": 319.23,
-          "estGrams": 39.0
+          "estGrams": 39
         },
         {
           "file": "mushroom_stem.stl",
           "solidCm3": 47.38,
           "areaCm2": 86.13,
-          "estGrams": 17.0
+          "estGrams": 17
         },
         {
           "file": "sleepy_frog.stl",
@@ -191,7 +191,7 @@
       "category": "Lamps",
       "inDeck": true,
       "dimensions": "6.5 × 6.5 × 18 cm",
-      "filamentGrams": 31.0,
+      "filamentGrams": 31,
       "filamentRatePerKg": 1350,
       "printHours": 2.2,
       "plateSwaps": 3,
@@ -243,7 +243,7 @@
           "file": "ghost_enlarged_hand.stl",
           "solidCm3": 8.05,
           "areaCm2": 156.12,
-          "estGrams": 10.0
+          "estGrams": 10
         },
         {
           "file": "rope_base.stl",
@@ -281,7 +281,7 @@
       "category": "Home",
       "inDeck": true,
       "dimensions": "Ø25 × 23.5 cm",
-      "filamentGrams": 555.0,
+      "filamentGrams": 555,
       "filamentRatePerKg": 1250,
       "printHours": 12.5,
       "plateSwaps": 4,
@@ -326,7 +326,7 @@
           "id": "2-tier",
           "name": "2-Tier",
           "dimensions": "Ø25 × 23.5 cm",
-          "filamentGrams": 555.0,
+          "filamentGrams": 555,
           "printHours": 12.5,
           "price": 1899,
           "heroMediaIndex": 0
@@ -335,7 +335,7 @@
           "id": "1-tier",
           "name": "1-Tier",
           "dimensions": "Ø25 × 6.8 cm",
-          "filamentGrams": 297.0,
+          "filamentGrams": 297,
           "printHours": 6.5,
           "price": 1299,
           "heroMediaIndex": 1
@@ -434,6 +434,30 @@
           "label": "4-Quad Suiban Vault",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/vipaka/previews/a1_3mf_plates_sheet.png",
+          "label": "A1 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vipaka/previews/ergonomics_reachability_audit.png",
+          "label": "Ergonomics Reachability Audit",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vipaka/previews/kitsune_macro_closeup.png",
+          "label": "Kitsune Macro Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vipaka/previews/moss_pocket_clearance_audit.png",
+          "label": "Moss Pocket Clearance Audit",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [
@@ -442,44 +466,14 @@
       "variants": [],
       "scannedParts": [
         {
-          "file": "bonsai_trunk.stl",
-          "solidCm3": 33.47,
-          "areaCm2": 159.4,
-          "estGrams": 20.0
-        },
-        {
-          "file": "canopy_pads.stl",
-          "solidCm3": 152.97,
-          "areaCm2": 498.2,
-          "estGrams": 64.5
-        },
-        {
-          "file": "garden_stones.stl",
-          "solidCm3": 8.21,
-          "areaCm2": 30.2,
-          "estGrams": 5.4
-        },
-        {
-          "file": "moss_lid.stl",
-          "solidCm3": 120.18,
-          "areaCm2": 268.5,
-          "estGrams": 51.6
-        },
-        {
-          "file": "pot_base.stl",
-          "solidCm3": 104.76,
-          "areaCm2": 362.0,
-          "estGrams": 70.0
-        },
-        {
-          "file": "sakura_blossom.stl",
-          "solidCm3": 0.11,
-          "areaCm2": 2.26,
-          "estGrams": 0.13
+          "file": "model.stl",
+          "solidCm3": 421.74,
+          "areaCm2": 1608.52,
+          "estGrams": 231
         }
       ],
-      "scannedGrams": 224.2,
-      "scannedPrintHours": 8.6
+      "scannedGrams": 231,
+      "scannedPrintHours": 10.6
     },
     {
       "id": "bbmp_signboard",
@@ -515,9 +509,9 @@
       "scannedParts": [
         {
           "file": "arch_signboard.stl",
-          "solidCm3": 12.42,
-          "areaCm2": 78.34,
-          "estGrams": 9.7
+          "solidCm3": 13.02,
+          "areaCm2": 81.19,
+          "estGrams": 10.1
         },
         {
           "file": "pedestal_feet.stl",
@@ -532,7 +526,7 @@
           "estGrams": 0.1
         }
       ],
-      "scannedGrams": 11.6,
+      "scannedGrams": 12,
       "scannedPrintHours": 0.9
     },
     {
@@ -617,7 +611,7 @@
       "dimensions": "—",
       "filamentGrams": 17.5,
       "filamentRatePerKg": 1350,
-      "printHours": 1.0,
+      "printHours": 1,
       "plateSwaps": 2,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -659,7 +653,7 @@
         }
       ],
       "scannedGrams": 17.5,
-      "scannedPrintHours": 1.0
+      "scannedPrintHours": 1
     },
     {
       "id": "finishing_totem",
@@ -716,96 +710,6 @@
       "scannedPrintHours": 1.2
     },
     {
-      "id": "hot_air_balloon",
-      "slug": "hot_air_balloon",
-      "name": "Hot Air Balloon",
-      "summary": "",
-      "category": "Drafts",
-      "inDeck": false,
-      "dimensions": "—",
-      "filamentGrams": 119.2,
-      "filamentRatePerKg": 1350,
-      "printHours": 6.3,
-      "plateSwaps": 7,
-      "assemblyMins": 10,
-      "paintingMins": 0,
-      "batchSize": 1,
-      "bom": [],
-      "price": 799,
-      "swatches": [
-        "matte-cream",
-        "charcoal-slate"
-      ],
-      "media": [
-        {
-          "url": "/media/hot_air_balloon/previews/balloon_throat_burner_closeup.png",
-          "label": "Balloon Throat Burner Closeup",
-          "kind": "render",
-          "isDiagnostic": false
-        },
-        {
-          "url": "/media/hot_air_balloon/previews/cat_basket_closeup.png",
-          "label": "Cat Basket Closeup",
-          "kind": "render",
-          "isDiagnostic": false
-        },
-        {
-          "url": "/media/hot_air_balloon/previews/studio_render.png",
-          "label": "Studio Render",
-          "kind": "render",
-          "isDiagnostic": false
-        }
-      ],
-      "excludedMedia": [],
-      "variants": [],
-      "scannedParts": [
-        {
-          "file": "balloon_crown_cap.stl",
-          "solidCm3": 26.38,
-          "areaCm2": 115.96,
-          "estGrams": 15.9
-        },
-        {
-          "file": "balloon_envelope.stl",
-          "solidCm3": 53.15,
-          "areaCm2": 500.48,
-          "estGrams": 57.4
-        },
-        {
-          "file": "burner_rigging.stl",
-          "solidCm3": 2.21,
-          "areaCm2": 30.58,
-          "estGrams": 2.7
-        },
-        {
-          "file": "clinging_cat.stl",
-          "solidCm3": 1.52,
-          "areaCm2": 11.44,
-          "estGrams": 1.4
-        },
-        {
-          "file": "cloud_rope_base.stl",
-          "solidCm3": 69.17,
-          "areaCm2": 149.58,
-          "estGrams": 27.1
-        },
-        {
-          "file": "mooring_rope_riser.stl",
-          "solidCm3": 2.01,
-          "areaCm2": 21.4,
-          "estGrams": 2.4
-        },
-        {
-          "file": "wicker_basket.stl",
-          "solidCm3": 18.01,
-          "areaCm2": 94.34,
-          "estGrams": 12.3
-        }
-      ],
-      "scannedGrams": 119.2,
-      "scannedPrintHours": 6.3
-    },
-    {
       "id": "layeredPot",
       "slug": "layeredPot",
       "name": "Layeredpot",
@@ -847,7 +751,7 @@
           "file": "middle_tier.stl",
           "solidCm3": 281.46,
           "areaCm2": 723.78,
-          "estGrams": 121.0
+          "estGrams": 121
         },
         {
           "file": "planter_bowl.stl",
@@ -905,25 +809,25 @@
       "scannedParts": [
         {
           "file": "base_plinth.stl",
-          "solidCm3": 72.11,
-          "areaCm2": 489.41,
-          "estGrams": 59.8
+          "solidCm3": 100.14,
+          "areaCm2": 590.43,
+          "estGrams": 74.6
         },
         {
           "file": "presence_marbles.stl",
-          "solidCm3": 15.2,
-          "areaCm2": 130.87,
-          "estGrams": 15.2
+          "solidCm3": 9.23,
+          "areaCm2": 107.02,
+          "estGrams": 11.4
         },
         {
           "file": "top_deck.stl",
-          "solidCm3": 155.52,
-          "areaCm2": 521.99,
-          "estGrams": 78.4
+          "solidCm3": 157.03,
+          "areaCm2": 604.22,
+          "estGrams": 86.5
         }
       ],
-      "scannedGrams": 153.4,
-      "scannedPrintHours": 7.3
+      "scannedGrams": 172.5,
+      "scannedPrintHours": 8.2
     },
     {
       "id": "puzzle_piece_e8",
@@ -1078,80 +982,140 @@
       "variants": [],
       "scannedParts": [
         {
+          "file": "actuator_sled_sg90.stl",
+          "solidCm3": 10.83,
+          "areaCm2": 61.5,
+          "estGrams": 7.8
+        },
+        {
           "file": "baby_sprout.stl",
-          "solidCm3": 1.13,
-          "areaCm2": 9.63,
-          "estGrams": 1.1
+          "solidCm3": 1,
+          "areaCm2": 8.88,
+          "estGrams": 1
+        },
+        {
+          "file": "blush_cheek.stl",
+          "solidCm3": 0.19,
+          "areaCm2": 1.98,
+          "estGrams": 0.2
         },
         {
           "file": "bottom_plunger.stl",
-          "solidCm3": 1.96,
-          "areaCm2": 15.33,
-          "estGrams": 1.8
+          "solidCm3": 4.2,
+          "areaCm2": 30.73,
+          "estGrams": 3.7
+        },
+        {
+          "file": "cat_mouth.stl",
+          "solidCm3": 0.19,
+          "areaCm2": 2.44,
+          "estGrams": 0.2
+        },
+        {
+          "file": "core_cartridge.stl",
+          "solidCm3": 52.19,
+          "areaCm2": 435.05,
+          "estGrams": 51
+        },
+        {
+          "file": "eye_faceplate.stl",
+          "solidCm3": 0.79,
+          "areaCm2": 22.71,
+          "estGrams": 1
+        },
+        {
+          "file": "eye_slider.stl",
+          "solidCm3": 1.36,
+          "areaCm2": 28.32,
+          "estGrams": 1.7
         },
         {
           "file": "flower_stem.stl",
-          "solidCm3": 20.2,
-          "areaCm2": 121.8,
-          "estGrams": 15.3
+          "solidCm3": 16,
+          "areaCm2": 112.21,
+          "estGrams": 13.6
         },
         {
-          "file": "leaf_collar.stl",
-          "solidCm3": 0.52,
-          "areaCm2": 10.24,
-          "estGrams": 0.6
+          "file": "leaf_slider.stl",
+          "solidCm3": 0.34,
+          "areaCm2": 7.81,
+          "estGrams": 0.4
+        },
+        {
+          "file": "moss_inlay.stl",
+          "solidCm3": 2.43,
+          "areaCm2": 20.55,
+          "estGrams": 2.4
         },
         {
           "file": "petal_inner.stl",
-          "solidCm3": 1.22,
-          "areaCm2": 17.03,
+          "solidCm3": 1.18,
+          "areaCm2": 16.75,
           "estGrams": 1.5
         },
         {
           "file": "petal_outer.stl",
-          "solidCm3": 1.54,
-          "areaCm2": 21.39,
-          "estGrams": 1.9
+          "solidCm3": 1.49,
+          "areaCm2": 21.04,
+          "estGrams": 1.8
         },
         {
           "file": "pot_base.stl",
-          "solidCm3": 216.2,
-          "areaCm2": 543.08,
-          "estGrams": 91.7
+          "solidCm3": 149.02,
+          "areaCm2": 531.05,
+          "estGrams": 78.1
+        },
+        {
+          "file": "pushrod.stl",
+          "solidCm3": 0.92,
+          "areaCm2": 12.03,
+          "estGrams": 1.1
         },
         {
           "file": "sensor_toadstool.stl",
-          "solidCm3": 5.61,
-          "areaCm2": 29.36,
-          "estGrams": 3.8
-        },
-        {
-          "file": "servo_link.stl",
-          "solidCm3": 0.21,
-          "areaCm2": 2.96,
-          "estGrams": 0.3
+          "solidCm3": 1.79,
+          "areaCm2": 22.59,
+          "estGrams": 2.2
         },
         {
           "file": "soil_lid.stl",
-          "solidCm3": 66.23,
-          "areaCm2": 196.33,
-          "estGrams": 30.9
+          "solidCm3": 48.48,
+          "areaCm2": 169.14,
+          "estGrams": 25.1
         },
         {
-          "file": "stamen_piston.stl",
-          "solidCm3": 3.15,
-          "areaCm2": 21.18,
-          "estGrams": 2.6
+          "file": "stamen_crown.stl",
+          "solidCm3": 1.44,
+          "areaCm2": 14.22,
+          "estGrams": 1.6
+        },
+        {
+          "file": "stamen_hub.stl",
+          "solidCm3": 1.18,
+          "areaCm2": 14.96,
+          "estGrams": 1.5
         },
         {
           "file": "stem_leaf.stl",
+          "solidCm3": 1.52,
+          "areaCm2": 13.83,
+          "estGrams": 1.6
+        },
+        {
+          "file": "switch_carrier.stl",
           "solidCm3": 1.2,
-          "areaCm2": 10.69,
-          "estGrams": 1.2
+          "areaCm2": 15.64,
+          "estGrams": 1.5
+        },
+        {
+          "file": "toadstool_spots.stl",
+          "solidCm3": 3.48,
+          "areaCm2": 17.52,
+          "estGrams": 2.3
         }
       ],
-      "scannedGrams": 152.7,
-      "scannedPrintHours": 8.4
+      "scannedGrams": 201.3,
+      "scannedPrintHours": 11.8
     },
     {
       "id": "wall_station",
@@ -1348,7 +1312,7 @@
       "dimensions": "—",
       "filamentGrams": 80.6,
       "filamentRatePerKg": 1350,
-      "printHours": 4.0,
+      "printHours": 4,
       "plateSwaps": 3,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -1386,11 +1350,11 @@
           "file": "wake_pebble_half.stl",
           "solidCm3": 4.74,
           "areaCm2": 22.53,
-          "estGrams": 3.0
+          "estGrams": 3
         }
       ],
       "scannedGrams": 80.6,
-      "scannedPrintHours": 4.0
+      "scannedPrintHours": 4
     },
     {
       "id": "acacia_vinyl_gramophone",
@@ -1402,7 +1366,7 @@
       "dimensions": "—",
       "filamentGrams": 141.7,
       "filamentRatePerKg": 1350,
-      "printHours": 7.0,
+      "printHours": 7,
       "plateSwaps": 5,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -1456,7 +1420,7 @@
         }
       ],
       "scannedGrams": 141.7,
-      "scannedPrintHours": 7.0
+      "scannedPrintHours": 7
     },
     {
       "id": "bambu_a1_peel_farm",
@@ -1510,9 +1474,15 @@
       "scannedParts": [
         {
           "file": "a1_cam_led_frame_clip.stl",
-          "solidCm3": 23.63,
-          "areaCm2": 107.16,
-          "estGrams": 14.6
+          "solidCm3": 36.4,
+          "areaCm2": 151.94,
+          "estGrams": 21.2
+        },
+        {
+          "file": "a1_gantry_clip_fit_test_10mm.stl",
+          "solidCm3": 5.38,
+          "areaCm2": 35.96,
+          "estGrams": 4.4
         },
         {
           "file": "pei_arch_peel_ramp.stl",
@@ -1533,8 +1503,8 @@
           "estGrams": 40.9
         }
       ],
-      "scannedGrams": 159.2,
-      "scannedPrintHours": 7.7
+      "scannedGrams": 170.2,
+      "scannedPrintHours": 8.3
     },
     {
       "id": "banyan_root_propagator",
@@ -1635,6 +1605,18 @@
           "label": "Bird And Nest Closeup",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/baya_nest_lamp/previews/exploded_cad_render.png",
+          "label": "Exploded Cad Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/baya_nest_lamp/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -1642,9 +1624,9 @@
       "scannedParts": [
         {
           "file": "acacia_pebble_plinth.stl",
-          "solidCm3": 200.97,
-          "areaCm2": 351.17,
-          "estGrams": 70.7
+          "solidCm3": 194.4,
+          "areaCm2": 343.12,
+          "estGrams": 68.7
         },
         {
           "file": "baya_arch_bough.stl",
@@ -1672,8 +1654,8 @@
         },
         {
           "file": "baya_bird_body.stl",
-          "solidCm3": 9.8,
-          "areaCm2": 27.83,
+          "solidCm3": 9.78,
+          "areaCm2": 28.07,
           "estGrams": 4.5
         },
         {
@@ -1683,20 +1665,26 @@
           "estGrams": 0.6
         },
         {
+          "file": "baya_eye_cassette.stl",
+          "solidCm3": 0.82,
+          "areaCm2": 16.15,
+          "estGrams": 1
+        },
+        {
           "file": "baya_nest_cap.stl",
-          "solidCm3": 24.58,
-          "areaCm2": 85.36,
-          "estGrams": 12.7
+          "solidCm3": 25.54,
+          "areaCm2": 93.36,
+          "estGrams": 13.6
         },
         {
           "file": "baya_woven_nest.stl",
-          "solidCm3": 47.67,
-          "areaCm2": 296.76,
-          "estGrams": 37.0
+          "solidCm3": 46.2,
+          "areaCm2": 293.95,
+          "estGrams": 36.5
         }
       ],
-      "scannedGrams": 143.2,
-      "scannedPrintHours": 7.6
+      "scannedGrams": 142.6,
+      "scannedPrintHours": 7.7
     },
     {
       "id": "chai_ketli_lamp",
@@ -1743,6 +1731,18 @@
           "label": "Exploded Cad Render",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/chai_ketli_lamp/previews/ketli_pour_closeup.png",
+          "label": "Ketli Pour Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/chai_ketli_lamp/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -1762,9 +1762,9 @@
         },
         {
           "file": "chai_ketli_body.stl",
-          "solidCm3": 77.6,
-          "areaCm2": 168.47,
-          "estGrams": 30.4
+          "solidCm3": 77.61,
+          "areaCm2": 168.95,
+          "estGrams": 30.5
         },
         {
           "file": "chai_ketli_handle.stl",
@@ -1782,7 +1782,7 @@
           "file": "chai_kulhad_cup.stl",
           "solidCm3": 58.76,
           "areaCm2": 201.57,
-          "estGrams": 30.0
+          "estGrams": 30
         },
         {
           "file": "chai_pour_stream.stl",
@@ -1797,7 +1797,7 @@
           "estGrams": 63.2
         }
       ],
-      "scannedGrams": 143.7,
+      "scannedGrams": 143.8,
       "scannedPrintHours": 7.5
     },
     {
@@ -1918,7 +1918,7 @@
         },
         {
           "file": "key_rocker.stl",
-          "solidCm3": 27.0,
+          "solidCm3": 27,
           "areaCm2": 107.91,
           "estGrams": 15.3
         },
@@ -1932,7 +1932,7 @@
           "file": "komorebi_jaali_dome.stl",
           "solidCm3": 57.71,
           "areaCm2": 509.24,
-          "estGrams": 59.0
+          "estGrams": 59
         },
         {
           "file": "lotus_vault.stl",
@@ -1966,7 +1966,7 @@
       "dimensions": "—",
       "filamentGrams": 137.1,
       "filamentRatePerKg": 1350,
-      "printHours": 7.0,
+      "printHours": 7,
       "plateSwaps": 6,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -2001,6 +2001,18 @@
           "label": "Hampi Cv Sentinel Proof",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/hampi_living_ruin/previews/hampi_daylight_hero.png",
+          "label": "Hampi Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/hampi_living_ruin/previews/hampi_twilight_hero.png",
+          "label": "Hampi Twilight Hero",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2020,8 +2032,8 @@
         },
         {
           "file": "sandstone_arch_colonnade.stl",
-          "solidCm3": 62.56,
-          "areaCm2": 159.42,
+          "solidCm3": 62.55,
+          "areaCm2": 159.41,
           "estGrams": 26.8
         },
         {
@@ -2044,7 +2056,7 @@
         }
       ],
       "scannedGrams": 137.1,
-      "scannedPrintHours": 7.0
+      "scannedPrintHours": 7
     },
     {
       "id": "kagaz_kashti_lamp",
@@ -2056,7 +2068,7 @@
       "dimensions": "—",
       "filamentGrams": 74.6,
       "filamentRatePerKg": 1350,
-      "printHours": 4.0,
+      "printHours": 4,
       "plateSwaps": 5,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -2122,7 +2134,7 @@
         }
       ],
       "scannedGrams": 74.6,
-      "scannedPrintHours": 4.0
+      "scannedPrintHours": 4
     },
     {
       "id": "kalachakra_desk_sanctuary",
@@ -2238,7 +2250,7 @@
           "file": "kaveri_service_cap.stl",
           "solidCm3": 26.77,
           "areaCm2": 84.3,
-          "estGrams": 13.0
+          "estGrams": 13
         },
         {
           "file": "kaveri_wave_basin.stl",
@@ -2316,13 +2328,13 @@
           "file": "peel_wedge_r230_left.stl",
           "solidCm3": 55.16,
           "areaCm2": 144.88,
-          "estGrams": 24.0
+          "estGrams": 24
         },
         {
           "file": "peel_wedge_r230_right.stl",
           "solidCm3": 55.16,
           "areaCm2": 144.88,
-          "estGrams": 24.0
+          "estGrams": 24
         },
         {
           "file": "ridge_mag_plunger.stl",
@@ -2469,6 +2481,84 @@
           "label": "Studio Closeup Joint",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/a1_3mf_plates_sheet.png",
+          "label": "A1 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/carton_pack.png",
+          "label": "Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/carton_plan_tier1.png",
+          "label": "Carton Plan Tier1",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/edition_duo.png",
+          "label": "Edition Duo",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/epe_dielines_preview.png",
+          "label": "Epe Dielines Preview",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/ipomoea_closeup_leaf.png",
+          "label": "Ipomoea Closeup Leaf",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/ipomoea_closeup_tonearm.png",
+          "label": "Ipomoea Closeup Tonearm",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/ipomoea_hero.png",
+          "label": "Ipomoea Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/ipomoea_profile.png",
+          "label": "Ipomoea Profile",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/studio_closeup_label.png",
+          "label": "Studio Closeup Label",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/studio_closeup_tonearm.png",
+          "label": "Studio Closeup Tonearm",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/studio_profile.png",
+          "label": "Studio Profile",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/morning_glory_gramophone_v4/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2482,8 +2572,8 @@
         },
         {
           "file": "heart_leaf_clip.stl",
-          "solidCm3": 1.36,
-          "areaCm2": 19.82,
+          "solidCm3": 1.38,
+          "areaCm2": 19.18,
           "estGrams": 1.7
         },
         {
@@ -2494,15 +2584,15 @@
         },
         {
           "file": "model_ipomoea.stl",
-          "solidCm3": 92.1,
-          "areaCm2": 932.23,
-          "estGrams": 105.6
+          "solidCm3": 92.61,
+          "areaCm2": 936.24,
+          "estGrams": 106
         },
         {
           "file": "morning_glory_bloom.stl",
           "solidCm3": 31.47,
           "areaCm2": 448.53,
-          "estGrams": 39.0
+          "estGrams": 39
         },
         {
           "file": "record_platter.stl",
@@ -2518,12 +2608,12 @@
         },
         {
           "file": "tonearm.stl",
-          "solidCm3": 1.14,
-          "areaCm2": 9.76,
-          "estGrams": 1.1
+          "solidCm3": 1.49,
+          "areaCm2": 13.14,
+          "estGrams": 1.5
         }
       ],
-      "scannedGrams": 240.3,
+      "scannedGrams": 241.1,
       "scannedPrintHours": 11.9
     },
     {
@@ -2534,7 +2624,7 @@
       "category": "Drafts",
       "inDeck": false,
       "dimensions": "—",
-      "filamentGrams": 80.0,
+      "filamentGrams": 80,
       "filamentRatePerKg": 1350,
       "printHours": 4.1,
       "plateSwaps": 4,
@@ -2574,7 +2664,7 @@
           "file": "sign_ink_stamp_jig.stl",
           "solidCm3": 0.82,
           "areaCm2": 10.95,
-          "estGrams": 1.0
+          "estGrams": 1
         },
         {
           "file": "snap_awning_and_sign.stl",
@@ -2583,7 +2673,7 @@
           "estGrams": 1.9
         }
       ],
-      "scannedGrams": 80.0,
+      "scannedGrams": 80,
       "scannedPrintHours": 4.1
     },
     {
@@ -2646,7 +2736,7 @@
           "file": "turntable_base.stl",
           "solidCm3": 121.87,
           "areaCm2": 699.08,
-          "estGrams": 89.0
+          "estGrams": 89
         }
       ],
       "scannedGrams": 289.8,
@@ -2697,6 +2787,72 @@
           "label": "Hero Day Moss Espresso",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_day_v47_narrow_cradle.png",
+          "label": "Hero Day V47 Narrow Cradle",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_day_v48_rear_foot.png",
+          "label": "Hero Day V48 Rear Foot",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_day_walnut.png",
+          "label": "Hero Day Walnut",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening.png",
+          "label": "Hero Evening",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening_fuji_yoshida.png",
+          "label": "Hero Evening Fuji Yoshida",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening_mono_moss.png",
+          "label": "Hero Evening Mono Moss",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening_moss_espresso.png",
+          "label": "Hero Evening Moss Espresso",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening_v47_narrow_cradle.png",
+          "label": "Hero Evening V47 Narrow Cradle",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/hero_evening_walnut.png",
+          "label": "Hero Evening Walnut",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/rear_turn_buttons_locked_vs_swap.png",
+          "label": "Rear Turn Buttons Locked Vs Swap",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sahyadri_relief_plaque/previews/side_v48_rear_foot.png",
+          "label": "Side V48 Rear Foot",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2704,15 +2860,15 @@
       "scannedParts": [
         {
           "file": "sahyadri_desk_easel.stl",
-          "solidCm3": 18.4,
-          "areaCm2": 106.67,
-          "estGrams": 13.5
+          "solidCm3": 11.84,
+          "areaCm2": 77.47,
+          "estGrams": 9.6
         },
         {
           "file": "sahyadri_edge_lit_frame.stl",
           "solidCm3": 89.97,
           "areaCm2": 297.96,
-          "estGrams": 45.0
+          "estGrams": 45
         },
         {
           "file": "sahyadri_relief_tile_kudremukh.stl",
@@ -2722,13 +2878,13 @@
         },
         {
           "file": "sahyadri_turn_button.stl",
-          "solidCm3": 0.19,
-          "areaCm2": 2.76,
-          "estGrams": 0.2
+          "solidCm3": 0.21,
+          "areaCm2": 2.94,
+          "estGrams": 0.3
         }
       ],
-      "scannedGrams": 95.9,
-      "scannedPrintHours": 4.8
+      "scannedGrams": 92.1,
+      "scannedPrintHours": 4.7
     },
     {
       "id": "shila_cairn_lamp",
@@ -2775,6 +2931,12 @@
           "label": "Shila Twilight Glow",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/shila_cairn_lamp/previews/shila_vision_sentinel_proof.png",
+          "label": "Shila Vision Sentinel Proof",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2782,55 +2944,55 @@
       "scannedParts": [
         {
           "file": "cairn_dock_saddle.stl",
-          "solidCm3": 30.38,
-          "areaCm2": 98.6,
-          "estGrams": 15.0
+          "solidCm3": 16.01,
+          "areaCm2": 66.72,
+          "estGrams": 9.3
         },
         {
           "file": "shila_1_lower.stl",
-          "solidCm3": 58.22,
-          "areaCm2": 141.45,
-          "estGrams": 24.2
+          "solidCm3": 55.95,
+          "areaCm2": 153.87,
+          "estGrams": 25
         },
         {
           "file": "shila_1_upper.stl",
-          "solidCm3": 60.42,
-          "areaCm2": 143.43,
-          "estGrams": 24.8
+          "solidCm3": 26.43,
+          "areaCm2": 189.38,
+          "estGrams": 22.9
         },
         {
           "file": "shila_2_lower.stl",
-          "solidCm3": 39.38,
-          "areaCm2": 105.34,
-          "estGrams": 17.3
+          "solidCm3": 30.56,
+          "areaCm2": 100.32,
+          "estGrams": 15.2
         },
         {
           "file": "shila_2_upper.stl",
-          "solidCm3": 40.36,
-          "areaCm2": 104.74,
-          "estGrams": 17.4
+          "solidCm3": 17.86,
+          "areaCm2": 129.35,
+          "estGrams": 15.6
         },
         {
           "file": "shila_3_lower.stl",
-          "solidCm3": 24.62,
-          "areaCm2": 77.49,
-          "estGrams": 11.9
+          "solidCm3": 11.69,
+          "areaCm2": 56.64,
+          "estGrams": 7.5
         },
         {
           "file": "shila_3_upper.stl",
-          "solidCm3": 30.46,
-          "areaCm2": 71.37,
-          "estGrams": 12.4
+          "solidCm3": 15.43,
+          "areaCm2": 65.48,
+          "estGrams": 9.1
         },
         {
           "file": "slate_plinth_base.stl",
-          "solidCm3": 125.34,
-          "areaCm2": 427.64,
-          "estGrams": 63.9
+          "solidCm3": 97.58,
+          "areaCm2": 360.13,
+          "estGrams": 52.3
         }
       ],
-      "scannedGrams": 186.9,
-      "scannedPrintHours": 9.5
+      "scannedGrams": 156.9,
+      "scannedPrintHours": 8.1
     },
     {
       "id": "sloth_hydro_lamp",
@@ -2877,6 +3039,24 @@
           "label": "Hugger Side",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/sloth_hydro_lamp/previews/loris_face.png",
+          "label": "Loris Face",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sloth_hydro_lamp/previews/loris_front34.png",
+          "label": "Loris Front34",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/sloth_hydro_lamp/previews/loris_side.png",
+          "label": "Loris Side",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2884,42 +3064,42 @@
       "scannedParts": [
         {
           "file": "loris_face_mask.stl",
-          "solidCm3": 0.79,
-          "areaCm2": 8.89,
-          "estGrams": 1.0
+          "solidCm3": 0.86,
+          "areaCm2": 9.34,
+          "estGrams": 1
         },
         {
           "file": "loris_hugger.stl",
-          "solidCm3": 27.81,
-          "areaCm2": 91.21,
-          "estGrams": 13.8
+          "solidCm3": 27.79,
+          "areaCm2": 92.76,
+          "estGrams": 14
         },
         {
           "file": "sloth_face_mask.stl",
-          "solidCm3": 0.88,
-          "areaCm2": 9.59,
-          "estGrams": 1.1
+          "solidCm3": 0.85,
+          "areaCm2": 9.22,
+          "estGrams": 1
         },
         {
           "file": "sloth_hugger.stl",
-          "solidCm3": 41.7,
-          "areaCm2": 116.72,
-          "estGrams": 18.8
+          "solidCm3": 41.59,
+          "areaCm2": 117.55,
+          "estGrams": 18.9
         },
         {
           "file": "twist_cam_puck_cap.stl",
           "solidCm3": 5.5,
           "areaCm2": 31.27,
-          "estGrams": 4.0
+          "estGrams": 4
         },
         {
           "file": "vase_collar.stl",
-          "solidCm3": 72.2,
-          "areaCm2": 189.93,
-          "estGrams": 31.4
+          "solidCm3": 72.78,
+          "areaCm2": 188.89,
+          "estGrams": 31.5
         }
       ],
-      "scannedGrams": 70.1,
+      "scannedGrams": 70.4,
       "scannedPrintHours": 3.9
     },
     {
@@ -2967,6 +3147,18 @@
           "label": "Soma Twilight Glow",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/soma_horizon_lamp/previews/soma_vision_sentinel_proof.png",
+          "label": "Soma Vision Sentinel Proof",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/soma_horizon_lamp/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -2974,26 +3166,26 @@
       "scannedParts": [
         {
           "file": "blobguard_a1_mount.stl",
-          "solidCm3": 40.29,
-          "areaCm2": 152.27,
-          "estGrams": 21.9
+          "solidCm3": 39.69,
+          "areaCm2": 151.59,
+          "estGrams": 21.8
         },
         {
           "file": "co_molded_emblem.stl",
-          "solidCm3": 2.14,
-          "areaCm2": 11.37,
+          "solidCm3": 2.15,
+          "areaCm2": 11.35,
           "estGrams": 1.5
         },
         {
           "file": "co_molded_emblem_cassette.stl",
-          "solidCm3": 10.21,
-          "areaCm2": 71.07,
+          "solidCm3": 10.25,
+          "areaCm2": 70.98,
           "estGrams": 8.6
         },
         {
           "file": "horizon_arch.stl",
-          "solidCm3": 196.16,
-          "areaCm2": 382.71,
+          "solidCm3": 195.8,
+          "areaCm2": 383.31,
           "estGrams": 72.8
         },
         {
@@ -3004,13 +3196,13 @@
         },
         {
           "file": "sensor_plinth.stl",
-          "solidCm3": 155.63,
-          "areaCm2": 354.82,
-          "estGrams": 62.6
+          "solidCm3": 173.46,
+          "areaCm2": 367.65,
+          "estGrams": 67.1
         }
       ],
-      "scannedGrams": 281.8,
-      "scannedPrintHours": 13.5
+      "scannedGrams": 286.2,
+      "scannedPrintHours": 13.7
     },
     {
       "id": "vanajhoola_branch_lantern",
@@ -3022,7 +3214,7 @@
       "dimensions": "—",
       "filamentGrams": 284.3,
       "filamentRatePerKg": 1350,
-      "printHours": 14.0,
+      "printHours": 14,
       "plateSwaps": 9,
       "assemblyMins": 10,
       "paintingMins": 0,
@@ -3060,7 +3252,7 @@
           "file": "gnarled_vine_arch.stl",
           "solidCm3": 59.56,
           "areaCm2": 167.33,
-          "estGrams": 27.0
+          "estGrams": 27
         },
         {
           "file": "moss_pebble_valet.stl",
@@ -3072,13 +3264,13 @@
           "file": "peel_wedge_r230_left.stl",
           "solidCm3": 55.16,
           "areaCm2": 144.88,
-          "estGrams": 24.0
+          "estGrams": 24
         },
         {
           "file": "peel_wedge_r230_right.stl",
           "solidCm3": 55.16,
           "areaCm2": 144.88,
-          "estGrams": 24.0
+          "estGrams": 24
         },
         {
           "file": "soma_v2_sail.stl",
@@ -3100,7 +3292,7 @@
         }
       ],
       "scannedGrams": 284.3,
-      "scannedPrintHours": 14.0
+      "scannedPrintHours": 14
     },
     {
       "id": "yuzu_capybara_pond_lamp",
@@ -3147,6 +3339,24 @@
           "label": "Hero Daylight",
           "kind": "render",
           "isDiagnostic": false
+        },
+        {
+          "url": "/media/yuzu_capybara_pond_lamp/previews/hero_night_glow.png",
+          "label": "Hero Night Glow",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/yuzu_capybara_pond_lamp/previews/onsen_towel_edition.png",
+          "label": "Onsen Towel Edition",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/yuzu_capybara_pond_lamp/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
         }
       ],
       "excludedMedia": [],
@@ -3161,7 +3371,7 @@
         {
           "file": "floating_yuzu_cassette.stl",
           "solidCm3": 10.61,
-          "areaCm2": 91.0,
+          "areaCm2": 91,
           "estGrams": 10.6
         },
         {
@@ -3227,6 +3437,3676 @@
       ],
       "scannedGrams": 152.2,
       "scannedPrintHours": 8.4
+    },
+    {
+      "id": "bloomcore_bird_of_paradise",
+      "slug": "bloomcore_bird_of_paradise",
+      "name": "Bloomcore Bird Of Paradise",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 103.2,
+      "filamentRatePerKg": 1350,
+      "printHours": 5.4,
+      "plateSwaps": 6,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_bird_of_paradise/previews/bloomcore_bop_3mf_plates_sheet.png",
+          "label": "Bloomcore Bop 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bird_of_paradise/previews/bloomcore_bop_cutaway.png",
+          "label": "Bloomcore Bop Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bird_of_paradise/previews/bloomcore_bop_hero.png",
+          "label": "Bloomcore Bop Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bird_of_paradise/previews/bloomcore_bop_single.png",
+          "label": "Bloomcore Bop Single",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "bop_boat_spathe.stl",
+          "solidCm3": 15.31,
+          "areaCm2": 76.59,
+          "estGrams": 10.1
+        },
+        {
+          "file": "bop_core_cartridge.stl",
+          "solidCm3": 63.57,
+          "areaCm2": 465.49,
+          "estGrams": 56
+        },
+        {
+          "file": "bop_helical_cam.stl",
+          "solidCm3": 8.33,
+          "areaCm2": 29.14,
+          "estGrams": 4.3
+        },
+        {
+          "file": "bop_pebble_lid.stl",
+          "solidCm3": 18.98,
+          "areaCm2": 152.23,
+          "estGrams": 18
+        },
+        {
+          "file": "bop_plume_hub.stl",
+          "solidCm3": 0.55,
+          "areaCm2": 4.93,
+          "estGrams": 0.6
+        },
+        {
+          "file": "bop_shadow_plinth.stl",
+          "solidCm3": 24.74,
+          "areaCm2": 100.89,
+          "estGrams": 14.2
+        }
+      ],
+      "scannedGrams": 103.2,
+      "scannedPrintHours": 5.4
+    },
+    {
+      "id": "bloomcore_bowing_tulip",
+      "slug": "bloomcore_bowing_tulip",
+      "name": "Bloomcore Bowing Tulip",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 78.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 4.2,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_bowing_tulip/previews/bow_and_bloom_states.png",
+          "label": "Bow And Bloom States",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bowing_tulip/previews/mechatronics_cutaway.png",
+          "label": "Mechatronics Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bowing_tulip/previews/packed_carton_cutaway.png",
+          "label": "Packed Carton Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_bowing_tulip/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "calyx_receptacle.stl",
+          "solidCm3": 3.01,
+          "areaCm2": 21.53,
+          "estGrams": 2.6
+        },
+        {
+          "file": "petal_vein_shell.stl",
+          "solidCm3": 1.74,
+          "areaCm2": 19.54,
+          "estGrams": 2.2
+        },
+        {
+          "file": "puck_chassis.stl",
+          "solidCm3": 77.51,
+          "areaCm2": 413.24,
+          "estGrams": 53.6
+        },
+        {
+          "file": "puck_moss_lid.stl",
+          "solidCm3": 37.25,
+          "areaCm2": 130.34,
+          "estGrams": 19.3
+        },
+        {
+          "file": "tendon_capstan.stl",
+          "solidCm3": 0.55,
+          "areaCm2": 5.96,
+          "estGrams": 0.7
+        }
+      ],
+      "scannedGrams": 78.4,
+      "scannedPrintHours": 4.2
+    },
+    {
+      "id": "bloomcore_brahma_kamal",
+      "slug": "bloomcore_brahma_kamal",
+      "name": "Bloomcore Brahma Kamal",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_brahma_kamal/previews/bambu_a1_plate.png",
+          "label": "Bambu A1 Plate",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_brahma_kamal/previews/carton_pack_cutaway.png",
+          "label": "Carton Pack Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_brahma_kamal/previews/craft_jigs_and_parts.png",
+          "label": "Craft Jigs And Parts",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_brahma_kamal/previews/cutaway_xray.png",
+          "label": "Cutaway Xray",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "bloomcore_dancing_plant",
+      "slug": "bloomcore_dancing_plant",
+      "name": "Bloomcore Dancing Plant",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_dancing_plant/previews/bambu_a1_plate.png",
+          "label": "Bambu A1 Plate",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dancing_plant/previews/carton_pack_cutaway.png",
+          "label": "Carton Pack Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dancing_plant/previews/craft_jigs_and_parts.png",
+          "label": "Craft Jigs And Parts",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dancing_plant/previews/cutaway_xray.png",
+          "label": "Cutaway Xray",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "bloomcore_dandelion_breath",
+      "slug": "bloomcore_dandelion_breath",
+      "name": "Bloomcore Dandelion Breath",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_dandelion_breath/previews/bambu_a1_plate.png",
+          "label": "Bambu A1 Plate",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dandelion_breath/previews/carton_pack_cutaway.png",
+          "label": "Carton Pack Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dandelion_breath/previews/craft_jigs_and_parts.png",
+          "label": "Craft Jigs And Parts",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_dandelion_breath/previews/cutaway_xray.png",
+          "label": "Cutaway Xray",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "bloomcore_fern_fiddlehead",
+      "slug": "bloomcore_fern_fiddlehead",
+      "name": "Bloomcore Fern Fiddlehead",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_fern_fiddlehead/previews/fern_curled.png",
+          "label": "Fern Curled",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_fern_fiddlehead/previews/fern_cutaway.png",
+          "label": "Fern Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_fern_fiddlehead/previews/fern_hero.png",
+          "label": "Fern Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_fern_fiddlehead/previews/fern_triptych.png",
+          "label": "Fern Triptych",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "bloomcore_monsoon_pinecone",
+      "slug": "bloomcore_monsoon_pinecone",
+      "name": "Bloomcore Monsoon Pinecone",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 122,
+      "filamentRatePerKg": 1350,
+      "printHours": 6.7,
+      "plateSwaps": 10,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_monsoon_pinecone/previews/mechatronics_cutaway.png",
+          "label": "Mechatronics Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_monsoon_pinecone/previews/packed_carton_cutaway.png",
+          "label": "Packed Carton Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_monsoon_pinecone/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_monsoon_pinecone/previews/weather_states_triptych.png",
+          "label": "Weather States Triptych",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "cam_shuttle_shaft.stl",
+          "solidCm3": 3.36,
+          "areaCm2": 28.26,
+          "estGrams": 3.3
+        },
+        {
+          "file": "cam_whorl_disc.stl",
+          "solidCm3": 1.51,
+          "areaCm2": 22.54,
+          "estGrams": 1.9
+        },
+        {
+          "file": "moss_weather_lid.stl",
+          "solidCm3": 34.37,
+          "areaCm2": 245.1,
+          "estGrams": 29.6
+        },
+        {
+          "file": "rachis_apex_cap.stl",
+          "solidCm3": 4.39,
+          "areaCm2": 26.88,
+          "estGrams": 3.4
+        },
+        {
+          "file": "rachis_base_stator.stl",
+          "solidCm3": 9.27,
+          "areaCm2": 44.53,
+          "estGrams": 5.9
+        },
+        {
+          "file": "scale_laminating_jig.stl",
+          "solidCm3": 8.21,
+          "areaCm2": 44.77,
+          "estGrams": 5.8
+        },
+        {
+          "file": "stoneware_core_chassis.stl",
+          "solidCm3": 76.13,
+          "areaCm2": 534.46,
+          "estGrams": 64.9
+        },
+        {
+          "file": "whorl_stator_0.stl",
+          "solidCm3": 1.93,
+          "areaCm2": 22.98,
+          "estGrams": 2.4
+        },
+        {
+          "file": "whorl_stator_40.stl",
+          "solidCm3": 1.93,
+          "areaCm2": 22.98,
+          "estGrams": 2.4
+        },
+        {
+          "file": "whorl_stator_80.stl",
+          "solidCm3": 1.93,
+          "areaCm2": 22.98,
+          "estGrams": 2.4
+        }
+      ],
+      "scannedGrams": 122,
+      "scannedPrintHours": 6.7
+    },
+    {
+      "id": "bloomcore_oxalis_shamrock",
+      "slug": "bloomcore_oxalis_shamrock",
+      "name": "Bloomcore Oxalis Shamrock",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 192.6,
+      "filamentRatePerKg": 1350,
+      "printHours": 8.9,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_oxalis_shamrock/previews/oxalis_a1_3mf_plates.png",
+          "label": "Oxalis A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_oxalis_shamrock/previews/oxalis_cutaway_mechatronics.png",
+          "label": "Oxalis Cutaway Mechatronics",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_oxalis_shamrock/previews/oxalis_hero_dual_state.png",
+          "label": "Oxalis Hero Dual State",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_oxalis_shamrock/previews/oxalis_wave_and_touch_closeup.png",
+          "label": "Oxalis Wave And Touch Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "model.stl",
+          "solidCm3": 308.77,
+          "areaCm2": 1424.73,
+          "estGrams": 192.6
+        }
+      ],
+      "scannedGrams": 192.6,
+      "scannedPrintHours": 8.9
+    },
+    {
+      "id": "bloomcore_peepal_air",
+      "slug": "bloomcore_peepal_air",
+      "name": "Bloomcore Peepal Air",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 132.1,
+      "filamentRatePerKg": 1350,
+      "printHours": 7,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_peepal_air/previews/peepal_a1_3mf_plates.png",
+          "label": "Peepal A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_peepal_air/previews/peepal_air_droop_alert.png",
+          "label": "Peepal Air Droop Alert",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_peepal_air/previews/peepal_air_exploded.png",
+          "label": "Peepal Air Exploded",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_peepal_air/previews/peepal_air_hero.png",
+          "label": "Peepal Air Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "peepal_base_plinth.stl",
+          "solidCm3": 112.61,
+          "areaCm2": 571.24,
+          "estGrams": 75.1
+        },
+        {
+          "file": "peepal_bend_jig.stl",
+          "solidCm3": 48.02,
+          "areaCm2": 118.53,
+          "estGrams": 20.2
+        },
+        {
+          "file": "peepal_branch_hub.stl",
+          "solidCm3": 11.46,
+          "areaCm2": 40.32,
+          "estGrams": 6
+        },
+        {
+          "file": "peepal_calyx_cap.stl",
+          "solidCm3": 1.27,
+          "areaCm2": 9.45,
+          "estGrams": 1.1
+        },
+        {
+          "file": "peepal_cap_collar.stl",
+          "solidCm3": 37.71,
+          "areaCm2": 190.94,
+          "estGrams": 25.1
+        },
+        {
+          "file": "peepal_leaf_spine_lg.stl",
+          "solidCm3": 0.37,
+          "areaCm2": 5.68,
+          "estGrams": 0.5
+        },
+        {
+          "file": "peepal_leaf_spine_sm.stl",
+          "solidCm3": 0.26,
+          "areaCm2": 4.32,
+          "estGrams": 0.3
+        },
+        {
+          "file": "peepal_tendon_drum.stl",
+          "solidCm3": 5.99,
+          "areaCm2": 27.94,
+          "estGrams": 3.8
+        }
+      ],
+      "scannedGrams": 132.1,
+      "scannedPrintHours": 7
+    },
+    {
+      "id": "bloomcore_pitcher_valet",
+      "slug": "bloomcore_pitcher_valet",
+      "name": "Bloomcore Pitcher Valet",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 299.8,
+      "filamentRatePerKg": 1350,
+      "printHours": 13.7,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_pitcher_valet/previews/pitcher_a1_3mf_plates.png",
+          "label": "Pitcher A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_pitcher_valet/previews/pitcher_cutaway_mechatronics.png",
+          "label": "Pitcher Cutaway Mechatronics",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_pitcher_valet/previews/pitcher_hero_dual_state.png",
+          "label": "Pitcher Hero Dual State",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_pitcher_valet/previews/pitcher_valet_closeup.png",
+          "label": "Pitcher Valet Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "model.stl",
+          "solidCm3": 537.82,
+          "areaCm2": 2105.89,
+          "estGrams": 299.8
+        }
+      ],
+      "scannedGrams": 299.8,
+      "scannedPrintHours": 13.7
+    },
+    {
+      "id": "bloomcore_shy_mimosa",
+      "slug": "bloomcore_shy_mimosa",
+      "name": "Bloomcore Shy Mimosa",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 97.6,
+      "filamentRatePerKg": 1350,
+      "printHours": 5.2,
+      "plateSwaps": 6,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_shy_mimosa/previews/bloomcore_mimosa_3mf_plates_sheet.png",
+          "label": "Bloomcore Mimosa 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_shy_mimosa/previews/bloomcore_shy_mimosa_cutaway.png",
+          "label": "Bloomcore Shy Mimosa Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_shy_mimosa/previews/bloomcore_shy_mimosa_hero.png",
+          "label": "Bloomcore Shy Mimosa Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_shy_mimosa/previews/bloomcore_shy_mimosa_states.png",
+          "label": "Bloomcore Shy Mimosa States",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "base_cable_ring.stl",
+          "solidCm3": 24.74,
+          "areaCm2": 100.89,
+          "estGrams": 14.2
+        },
+        {
+          "file": "brass_stem_knuckle.stl",
+          "solidCm3": 3.71,
+          "areaCm2": 20.03,
+          "estGrams": 2.6
+        },
+        {
+          "file": "mimosa_core_cartridge.stl",
+          "solidCm3": 67.49,
+          "areaCm2": 474.14,
+          "estGrams": 57.5
+        },
+        {
+          "file": "mimosa_leaflet_hinge_clip.stl",
+          "solidCm3": 0.23,
+          "areaCm2": 3.64,
+          "estGrams": 0.3
+        },
+        {
+          "file": "pebble_tray_lid.stl",
+          "solidCm3": 21.61,
+          "areaCm2": 181.41,
+          "estGrams": 21.2
+        },
+        {
+          "file": "tendon_capstan_drum.stl",
+          "solidCm3": 2.42,
+          "areaCm2": 14.25,
+          "estGrams": 1.8
+        }
+      ],
+      "scannedGrams": 97.6,
+      "scannedPrintHours": 5.2
+    },
+    {
+      "id": "bloomcore_thirst_sprig",
+      "slug": "bloomcore_thirst_sprig",
+      "name": "Bloomcore Thirst Sprig",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 46.8,
+      "filamentRatePerKg": 1350,
+      "printHours": 2.8,
+      "plateSwaps": 6,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_thirst_sprig/previews/sprig_3mf_plates_sheet.png",
+          "label": "Sprig 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_thirst_sprig/previews/sprig_cutaway.png",
+          "label": "Sprig Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_thirst_sprig/previews/sprig_states.png",
+          "label": "Sprig States",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_thirst_sprig/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "sprig_botanical_leaf.stl",
+          "solidCm3": 1.8,
+          "areaCm2": 21.85,
+          "estGrams": 2.2
+        },
+        {
+          "file": "sprig_calyx_hub.stl",
+          "solidCm3": 2.57,
+          "areaCm2": 14.14,
+          "estGrams": 1.8
+        },
+        {
+          "file": "sprig_nut_sled.stl",
+          "solidCm3": 1.66,
+          "areaCm2": 11.89,
+          "estGrams": 1.4
+        },
+        {
+          "file": "sprig_stone_base.stl",
+          "solidCm3": 33.87,
+          "areaCm2": 191.46,
+          "estGrams": 24.5
+        },
+        {
+          "file": "sprig_stone_lid.stl",
+          "solidCm3": 35.85,
+          "areaCm2": 93,
+          "estGrams": 15.5
+        },
+        {
+          "file": "sprig_tpu_gasket.stl",
+          "solidCm3": 1.13,
+          "areaCm2": 22.33,
+          "estGrams": 1.4
+        }
+      ],
+      "scannedGrams": 46.8,
+      "scannedPrintHours": 2.8
+    },
+    {
+      "id": "bloomcore_travelers_palm",
+      "slug": "bloomcore_travelers_palm",
+      "name": "Bloomcore Travelers Palm",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 117.6,
+      "filamentRatePerKg": 1350,
+      "printHours": 6.2,
+      "plateSwaps": 7,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_travelers_palm/previews/bloomcore_palm_3mf_plates_sheet.png",
+          "label": "Bloomcore Palm 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_travelers_palm/previews/bloomcore_palm_cutaway.png",
+          "label": "Bloomcore Palm Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_travelers_palm/previews/bloomcore_palm_hero.png",
+          "label": "Bloomcore Palm Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_travelers_palm/previews/bloomcore_palm_single.png",
+          "label": "Bloomcore Palm Single",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "palm_core_cartridge.stl",
+          "solidCm3": 63.87,
+          "areaCm2": 467.55,
+          "estGrams": 56.2
+        },
+        {
+          "file": "palm_fan_crown.stl",
+          "solidCm3": 30.58,
+          "areaCm2": 160.11,
+          "estGrams": 20.9
+        },
+        {
+          "file": "palm_fan_yoke.stl",
+          "solidCm3": 4.09,
+          "areaCm2": 30.47,
+          "estGrams": 3.7
+        },
+        {
+          "file": "palm_frond_hub.stl",
+          "solidCm3": 0.38,
+          "areaCm2": 4.03,
+          "estGrams": 0.5
+        },
+        {
+          "file": "palm_helical_cam.stl",
+          "solidCm3": 7.37,
+          "areaCm2": 26.67,
+          "estGrams": 3.9
+        },
+        {
+          "file": "palm_pebble_lid.stl",
+          "solidCm3": 19.57,
+          "areaCm2": 153.24,
+          "estGrams": 18.2
+        },
+        {
+          "file": "palm_shadow_plinth.stl",
+          "solidCm3": 24.74,
+          "areaCm2": 100.89,
+          "estGrams": 14.2
+        }
+      ],
+      "scannedGrams": 117.6,
+      "scannedPrintHours": 6.2
+    },
+    {
+      "id": "bloomcore_urli_lotus",
+      "slug": "bloomcore_urli_lotus",
+      "name": "Bloomcore Urli Lotus",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 157.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 8.1,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_urli_lotus/previews/urli_a1_3mf_plates.png",
+          "label": "Urli A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_urli_lotus/previews/urli_lotus_closed_bud.png",
+          "label": "Urli Lotus Closed Bud",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_urli_lotus/previews/urli_lotus_exploded_mag.png",
+          "label": "Urli Lotus Exploded Mag",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_urli_lotus/previews/urli_lotus_hero.png",
+          "label": "Urli Lotus Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "lotus_craft_jig.stl",
+          "solidCm3": 42.68,
+          "areaCm2": 104.36,
+          "estGrams": 17.8
+        },
+        {
+          "file": "lotus_crown_carrier.stl",
+          "solidCm3": 1.89,
+          "areaCm2": 18.44,
+          "estGrams": 2.1
+        },
+        {
+          "file": "lotus_float_hull.stl",
+          "solidCm3": 92.28,
+          "areaCm2": 238,
+          "estGrams": 39.7
+        },
+        {
+          "file": "lotus_follower_cam.stl",
+          "solidCm3": 4.9,
+          "areaCm2": 31.01,
+          "estGrams": 3.9
+        },
+        {
+          "file": "lotus_petal_inner.stl",
+          "solidCm3": 0.21,
+          "areaCm2": 3.49,
+          "estGrams": 0.3
+        },
+        {
+          "file": "lotus_petal_outer.stl",
+          "solidCm3": 0.23,
+          "areaCm2": 3.78,
+          "estGrams": 0.3
+        },
+        {
+          "file": "urli_base_pedestal.stl",
+          "solidCm3": 148.86,
+          "areaCm2": 650.28,
+          "estGrams": 89.4
+        },
+        {
+          "file": "urli_mag_drive_rotor.stl",
+          "solidCm3": 6.21,
+          "areaCm2": 28.91,
+          "estGrams": 3.9
+        }
+      ],
+      "scannedGrams": 157.4,
+      "scannedPrintHours": 8.1
+    },
+    {
+      "id": "bloomcore_v3_coupons",
+      "slug": "bloomcore_v3_coupons",
+      "name": "Bloomcore V3 Coupons",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 33.8,
+      "filamentRatePerKg": 1350,
+      "printHours": 2,
+      "plateSwaps": 4,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_v3_coupons/previews/diagnostic_views.png",
+          "label": "Diagnostic Views",
+          "kind": "render",
+          "isDiagnostic": true
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "coupon_02mm_hinge_and_glow.stl",
+          "solidCm3": 7.45,
+          "areaCm2": 68.66,
+          "estGrams": 7.9
+        },
+        {
+          "file": "coupon_02mm_pivot_wand.stl",
+          "solidCm3": 0.28,
+          "areaCm2": 4.15,
+          "estGrams": 0.3
+        },
+        {
+          "file": "coupon_04mm_collet_gauge.stl",
+          "solidCm3": 19.75,
+          "areaCm2": 74.9,
+          "estGrams": 10.8
+        },
+        {
+          "file": "coupon_04mm_fuzzy_ceramic.stl",
+          "solidCm3": 20.3,
+          "areaCm2": 116.72,
+          "estGrams": 14.8
+        }
+      ],
+      "scannedGrams": 33.8,
+      "scannedPrintHours": 2
+    },
+    {
+      "id": "bloomcore_venus_flytrap",
+      "slug": "bloomcore_venus_flytrap",
+      "name": "Bloomcore Venus Flytrap",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 133.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.3,
+      "plateSwaps": 10,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_venus_flytrap/previews/flytrap_3mf_plates_sheet.png",
+          "label": "Flytrap 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_venus_flytrap/previews/flytrap_cutaway.png",
+          "label": "Flytrap Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_venus_flytrap/previews/flytrap_states.png",
+          "label": "Flytrap States",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_venus_flytrap/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "flytrap_base_collar.stl",
+          "solidCm3": 76.83,
+          "areaCm2": 243.8,
+          "estGrams": 37.4
+        },
+        {
+          "file": "flytrap_calyx_cup.stl",
+          "solidCm3": 11.25,
+          "areaCm2": 45.01,
+          "estGrams": 6.4
+        },
+        {
+          "file": "flytrap_cam_follower.stl",
+          "solidCm3": 2.08,
+          "areaCm2": 13.73,
+          "estGrams": 1.7
+        },
+        {
+          "file": "flytrap_core_chassis.stl",
+          "solidCm3": 51.59,
+          "areaCm2": 388.63,
+          "estGrams": 46.5
+        },
+        {
+          "file": "flytrap_lobe_shell_L.stl",
+          "solidCm3": 4.18,
+          "areaCm2": 35.59,
+          "estGrams": 4.2
+        },
+        {
+          "file": "flytrap_lobe_shell_R.stl",
+          "solidCm3": 4.18,
+          "areaCm2": 35.59,
+          "estGrams": 4.2
+        },
+        {
+          "file": "flytrap_lobe_velvet_L.stl",
+          "solidCm3": 2.31,
+          "areaCm2": 28.93,
+          "estGrams": 2.9
+        },
+        {
+          "file": "flytrap_lobe_velvet_R.stl",
+          "solidCm3": 2.31,
+          "areaCm2": 28.93,
+          "estGrams": 2.9
+        },
+        {
+          "file": "flytrap_moss_deck.stl",
+          "solidCm3": 42.73,
+          "areaCm2": 171.34,
+          "estGrams": 24.2
+        },
+        {
+          "file": "flytrap_snail_cam.stl",
+          "solidCm3": 4.97,
+          "areaCm2": 21.42,
+          "estGrams": 3
+        }
+      ],
+      "scannedGrams": 133.4,
+      "scannedPrintHours": 7.3
+    },
+    {
+      "id": "bloomcore_watcher_flower",
+      "slug": "bloomcore_watcher_flower",
+      "name": "Bloomcore Watcher Flower",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 142.8,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.5,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_watcher_flower/previews/watcher_a1_3mf_plates.png",
+          "label": "Watcher A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_watcher_flower/previews/watcher_flower_exploded_mech.png",
+          "label": "Watcher Flower Exploded Mech",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_watcher_flower/previews/watcher_flower_hero.png",
+          "label": "Watcher Flower Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_watcher_flower/previews/watcher_flower_privacy_shutter.png",
+          "label": "Watcher Flower Privacy Shutter",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "watcher_calyx_cup.stl",
+          "solidCm3": 13.29,
+          "areaCm2": 69.39,
+          "estGrams": 9.1
+        },
+        {
+          "file": "watcher_craft_bend_jig.stl",
+          "solidCm3": 49.9,
+          "areaCm2": 112.96,
+          "estGrams": 20
+        },
+        {
+          "file": "watcher_pan_turret.stl",
+          "solidCm3": 19.06,
+          "areaCm2": 63.97,
+          "estGrams": 9.6
+        },
+        {
+          "file": "watcher_petal_inner_frame.stl",
+          "solidCm3": 0.28,
+          "areaCm2": 4.38,
+          "estGrams": 0.3
+        },
+        {
+          "file": "watcher_petal_outer_frame.stl",
+          "solidCm3": 0.29,
+          "areaCm2": 4.47,
+          "estGrams": 0.4
+        },
+        {
+          "file": "watcher_pot_cradle.stl",
+          "solidCm3": 266,
+          "areaCm2": 532.33,
+          "estGrams": 100
+        },
+        {
+          "file": "watcher_shutter_spider.stl",
+          "solidCm3": 1.41,
+          "areaCm2": 14.8,
+          "estGrams": 1.7
+        },
+        {
+          "file": "watcher_stigma_bezel.stl",
+          "solidCm3": 1.67,
+          "areaCm2": 14.45,
+          "estGrams": 1.7
+        }
+      ],
+      "scannedGrams": 142.8,
+      "scannedPrintHours": 7.5
+    },
+    {
+      "id": "bloomcore_wind_reeds",
+      "slug": "bloomcore_wind_reeds",
+      "name": "Bloomcore Wind Reeds",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/bloomcore_wind_reeds/previews/control_simulation.png",
+          "label": "Control Simulation",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_wind_reeds/previews/root_section.png",
+          "label": "Root Section",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_wind_reeds/previews/wind_reeds_hero.png",
+          "label": "Wind Reeds Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/bloomcore_wind_reeds/previews/wind_reeds_sway.png",
+          "label": "Wind Reeds Sway",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "boulangerie_croissant_lamp",
+      "slug": "boulangerie_croissant_lamp",
+      "name": "Boulangerie Croissant Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 128.9,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.1,
+      "plateSwaps": 10,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/boulangerie_croissant_lamp/previews/boulangerie_3mf_plates_sheet.png",
+          "label": "Boulangerie 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/boulangerie_croissant_lamp/previews/boulangerie_carton_pack.png",
+          "label": "Boulangerie Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/boulangerie_croissant_lamp/previews/boulangerie_closeup.png",
+          "label": "Boulangerie Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/boulangerie_croissant_lamp/previews/boulangerie_vision_sentinel_proof.png",
+          "label": "Boulangerie Vision Sentinel Proof",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "patisserie_acacia_cradle.stl",
+          "solidCm3": 112.63,
+          "areaCm2": 284.24,
+          "estGrams": 47.9
+        },
+        {
+          "file": "patisserie_custom_plaque.stl",
+          "solidCm3": 0.48,
+          "areaCm2": 4.88,
+          "estGrams": 0.6
+        },
+        {
+          "file": "patisserie_dial_knob.stl",
+          "solidCm3": 2.23,
+          "areaCm2": 13.31,
+          "estGrams": 1.7
+        },
+        {
+          "file": "patisserie_front_panel.stl",
+          "solidCm3": 25.33,
+          "areaCm2": 98.46,
+          "estGrams": 14.1
+        },
+        {
+          "file": "patisserie_golden_croissant.stl",
+          "solidCm3": 3.67,
+          "areaCm2": 15.49,
+          "estGrams": 2.2
+        },
+        {
+          "file": "patisserie_hearth_diffuser.stl",
+          "solidCm3": 3.81,
+          "areaCm2": 39.79,
+          "estGrams": 4.5
+        },
+        {
+          "file": "patisserie_hearth_tray.stl",
+          "solidCm3": 2.87,
+          "areaCm2": 22.93,
+          "estGrams": 2.7
+        },
+        {
+          "file": "patisserie_oven_shell.stl",
+          "solidCm3": 73.88,
+          "areaCm2": 367.02,
+          "estGrams": 48.6
+        },
+        {
+          "file": "patisserie_puck_door.stl",
+          "solidCm3": 7.34,
+          "areaCm2": 36.22,
+          "estGrams": 4.8
+        },
+        {
+          "file": "patisserie_shutter_vane.stl",
+          "solidCm3": 1.48,
+          "areaCm2": 18.87,
+          "estGrams": 1.8
+        }
+      ],
+      "scannedGrams": 128.9,
+      "scannedPrintHours": 7.1
+    },
+    {
+      "id": "brass_pivot_hourglass_timer",
+      "slug": "brass_pivot_hourglass_timer",
+      "name": "Brass Pivot Hourglass Timer",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 121.7,
+      "filamentRatePerKg": 1350,
+      "printHours": 6,
+      "plateSwaps": 4,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/brass_pivot_hourglass_timer/previews/hourglass_a1_3mf_plates.png",
+          "label": "Hourglass A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/brass_pivot_hourglass_timer/previews/hourglass_carton_pack.png",
+          "label": "Hourglass Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/brass_pivot_hourglass_timer/previews/hourglass_daylight_hero.png",
+          "label": "Hourglass Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/brass_pivot_hourglass_timer/previews/hourglass_detail_view.png",
+          "label": "Hourglass Detail View",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "hourglass_base_block.stl",
+          "solidCm3": 163.75,
+          "areaCm2": 441.9,
+          "estGrams": 72.4
+        },
+        {
+          "file": "hourglass_end_cap.stl",
+          "solidCm3": 14.5,
+          "areaCm2": 107.84,
+          "estGrams": 12.9
+        },
+        {
+          "file": "hourglass_gimbal_ring.stl",
+          "solidCm3": 31.51,
+          "areaCm2": 117.25,
+          "estGrams": 17
+        },
+        {
+          "file": "hourglass_yoke_pillar.stl",
+          "solidCm3": 36.98,
+          "areaCm2": 131.53,
+          "estGrams": 19.4
+        }
+      ],
+      "scannedGrams": 121.7,
+      "scannedPrintHours": 6
+    },
+    {
+      "id": "chowka_bara_slate_board",
+      "slug": "chowka_bara_slate_board",
+      "name": "Chowka Bara Slate Board",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 14.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 1,
+      "plateSwaps": 3,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/chowka_bara_slate_board/previews/corner_detail.png",
+          "label": "Corner Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/chowka_bara_slate_board/previews/packed_carton_cutaway.png",
+          "label": "Packed Carton Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/chowka_bara_slate_board/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/chowka_bara_slate_board/previews/top_view.png",
+          "label": "Top View",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "corner_foot.stl",
+          "solidCm3": 1.3,
+          "areaCm2": 8.91,
+          "estGrams": 1.1
+        },
+        {
+          "file": "grid_frame.stl",
+          "solidCm3": 10.15,
+          "areaCm2": 144.32,
+          "estGrams": 12.6
+        },
+        {
+          "file": "pawn_cone.stl",
+          "solidCm3": 0.6,
+          "areaCm2": 7.96,
+          "estGrams": 0.7
+        }
+      ],
+      "scannedGrams": 14.4,
+      "scannedPrintHours": 1
+    },
+    {
+      "id": "crow_pebble_jar",
+      "slug": "crow_pebble_jar",
+      "name": "Crow Pebble Jar",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 13.6,
+      "filamentRatePerKg": 1350,
+      "printHours": 0.7,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/crow_pebble_jar/previews/crow_from_behind.png",
+          "label": "Crow From Behind",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/crow_pebble_jar/previews/crow_on_glass.png",
+          "label": "Crow On Glass",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/crow_pebble_jar/previews/crow_side.png",
+          "label": "Crow Side",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/crow_pebble_jar/previews/fable_three_steps.png",
+          "label": "Fable Three Steps",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "crow_rim_sitter.stl",
+          "solidCm3": 32.93,
+          "areaCm2": 79.07,
+          "estGrams": 13.6
+        }
+      ],
+      "scannedGrams": 13.6,
+      "scannedPrintHours": 0.7
+    },
+    {
+      "id": "desk_book_tablet_stand",
+      "slug": "desk_book_tablet_stand",
+      "name": "Desk Book Tablet Stand",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 417.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 19.9,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/desk_book_tablet_stand/previews/book_carton_pack.png",
+          "label": "Book Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/desk_book_tablet_stand/previews/book_exploded_mech.png",
+          "label": "Book Exploded Mech",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/desk_book_tablet_stand/previews/book_open_hero.png",
+          "label": "Book Open Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/desk_book_tablet_stand/previews/book_tablet_stowed.png",
+          "label": "Book Tablet Stowed",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "bookstand_ballast_cover.stl",
+          "solidCm3": 3.96,
+          "areaCm2": 37.32,
+          "estGrams": 4.3
+        },
+        {
+          "file": "bookstand_base.stl",
+          "solidCm3": 196.56,
+          "areaCm2": 652.54,
+          "estGrams": 98.5
+        },
+        {
+          "file": "bookstand_clip_left.stl",
+          "solidCm3": 1.57,
+          "areaCm2": 11.8,
+          "estGrams": 1.4
+        },
+        {
+          "file": "bookstand_clip_right.stl",
+          "solidCm3": 1.57,
+          "areaCm2": 11.8,
+          "estGrams": 1.4
+        },
+        {
+          "file": "bookstand_easel.stl",
+          "solidCm3": 76.01,
+          "areaCm2": 311.65,
+          "estGrams": 43.7
+        },
+        {
+          "file": "bookstand_epe_lower_cradle.stl",
+          "solidCm3": 150.18,
+          "areaCm2": 844.89,
+          "estGrams": 108.1
+        },
+        {
+          "file": "bookstand_epe_upper_pad.stl",
+          "solidCm3": 274.81,
+          "areaCm2": 1055.13,
+          "estGrams": 151.2
+        },
+        {
+          "file": "bookstand_strut.stl",
+          "solidCm3": 13.32,
+          "areaCm2": 66.61,
+          "estGrams": 8.8
+        }
+      ],
+      "scannedGrams": 417.4,
+      "scannedPrintHours": 19.9
+    },
+    {
+      "id": "espresso_tamping_station",
+      "slug": "espresso_tamping_station",
+      "name": "Espresso Tamping Station",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 172.9,
+      "filamentRatePerKg": 1350,
+      "printHours": 8.6,
+      "plateSwaps": 6,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/espresso_tamping_station/previews/espresso_a1_3mf_plates.png",
+          "label": "Espresso A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/espresso_tamping_station/previews/espresso_barista_top_view.png",
+          "label": "Espresso Barista Top View",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/espresso_tamping_station/previews/espresso_carton_pack.png",
+          "label": "Espresso Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/espresso_tamping_station/previews/espresso_daylight_hero.png",
+          "label": "Espresso Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "espresso_anvil_rest.stl",
+          "solidCm3": 2.9,
+          "areaCm2": 19.01,
+          "estGrams": 2.3
+        },
+        {
+          "file": "espresso_base_block.stl",
+          "solidCm3": 141.07,
+          "areaCm2": 464.31,
+          "estGrams": 70.3
+        },
+        {
+          "file": "espresso_fork_51mm.stl",
+          "solidCm3": 25.37,
+          "areaCm2": 84.43,
+          "estGrams": 12.7
+        },
+        {
+          "file": "espresso_fork_54mm.stl",
+          "solidCm3": 24.31,
+          "areaCm2": 82.76,
+          "estGrams": 12.4
+        },
+        {
+          "file": "espresso_fork_58mm.stl",
+          "solidCm3": 22.64,
+          "areaCm2": 80.19,
+          "estGrams": 11.8
+        },
+        {
+          "file": "espresso_tool_bridge.stl",
+          "solidCm3": 128.81,
+          "areaCm2": 416,
+          "estGrams": 63.4
+        }
+      ],
+      "scannedGrams": 172.9,
+      "scannedPrintHours": 8.6
+    },
+    {
+      "id": "family_tree_name_leaves",
+      "slug": "family_tree_name_leaves",
+      "name": "Family Tree Name Leaves",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/family_tree_name_leaves/previews/iyer_base.png",
+          "label": "Iyer Base",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/family_tree_name_leaves/previews/iyer_closeup_crown.png",
+          "label": "Iyer Closeup Crown",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/family_tree_name_leaves/previews/iyer_hero.png",
+          "label": "Iyer Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/family_tree_name_leaves/previews/iyer_joint.png",
+          "label": "Iyer Joint",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "folding_dice_tower",
+      "slug": "folding_dice_tower",
+      "name": "Folding Dice Tower",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 147.3,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.4,
+      "plateSwaps": 6,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/folding_dice_tower/previews/dice_a1_3mf_plates.png",
+          "label": "Dice A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/folding_dice_tower/previews/dice_carton_pack.png",
+          "label": "Dice Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/folding_dice_tower/previews/dice_folded_hero.png",
+          "label": "Dice Folded Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/folding_dice_tower/previews/dice_open_hero.png",
+          "label": "Dice Open Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "folding_tower_ballast_cover.stl",
+          "solidCm3": 5.23,
+          "areaCm2": 49.43,
+          "estGrams": 5.7
+        },
+        {
+          "file": "folding_tower_base_tray.stl",
+          "solidCm3": 96.53,
+          "areaCm2": 386.46,
+          "estGrams": 54.6
+        },
+        {
+          "file": "folding_tower_left.stl",
+          "solidCm3": 28.78,
+          "areaCm2": 302.24,
+          "estGrams": 34
+        },
+        {
+          "file": "folding_tower_right.stl",
+          "solidCm3": 28.78,
+          "areaCm2": 302.24,
+          "estGrams": 34
+        },
+        {
+          "file": "folding_tower_top_funnel.stl",
+          "solidCm3": 17.01,
+          "areaCm2": 95.35,
+          "estGrams": 12.2
+        },
+        {
+          "file": "folding_tower_tray_liner.stl",
+          "solidCm3": 5.52,
+          "areaCm2": 65.85,
+          "estGrams": 6.8
+        }
+      ],
+      "scannedGrams": 147.3,
+      "scannedPrintHours": 7.4
+    },
+    {
+      "id": "fountain_pen_inkwell_stand",
+      "slug": "fountain_pen_inkwell_stand",
+      "name": "Fountain Pen Inkwell Stand",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 112.5,
+      "filamentRatePerKg": 1350,
+      "printHours": 5.7,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/fountain_pen_inkwell_stand/previews/exploded_cad_render.png",
+          "label": "Exploded Cad Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/fountain_pen_inkwell_stand/previews/pen_3mf_plates_sheet.png",
+          "label": "Pen 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/fountain_pen_inkwell_stand/previews/pen_carton_pack.png",
+          "label": "Pen Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/fountain_pen_inkwell_stand/previews/pen_closeup.png",
+          "label": "Pen Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "pen_base_tray.stl",
+          "solidCm3": 129.71,
+          "areaCm2": 337.43,
+          "estGrams": 56.1
+        },
+        {
+          "file": "pen_cradle_arch.stl",
+          "solidCm3": 61.76,
+          "areaCm2": 220.72,
+          "estGrams": 32.4
+        },
+        {
+          "file": "pen_front_badge.stl",
+          "solidCm3": 0.49,
+          "areaCm2": 4.65,
+          "estGrams": 0.5
+        },
+        {
+          "file": "pen_ink_collar.stl",
+          "solidCm3": 26.45,
+          "areaCm2": 101.67,
+          "estGrams": 14.6
+        },
+        {
+          "file": "pen_swatch_easel.stl",
+          "solidCm3": 9.17,
+          "areaCm2": 75.39,
+          "estGrams": 8.9
+        }
+      ],
+      "scannedGrams": 112.5,
+      "scannedPrintHours": 5.7
+    },
+    {
+      "id": "katha_typewriter_lamp",
+      "slug": "katha_typewriter_lamp",
+      "name": "Katha Typewriter Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 122.5,
+      "filamentRatePerKg": 1350,
+      "printHours": 6.4,
+      "plateSwaps": 7,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/katha_typewriter_lamp/previews/katha_a1_3mf_plates.png",
+          "label": "Katha A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/katha_typewriter_lamp/previews/katha_carton_pack.png",
+          "label": "Katha Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/katha_typewriter_lamp/previews/katha_daylight_hero.png",
+          "label": "Katha Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/katha_typewriter_lamp/previews/katha_twilight_glow.png",
+          "label": "Katha Twilight Glow",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "katha_cream_keys.stl",
+          "solidCm3": 5.08,
+          "areaCm2": 42.85,
+          "estGrams": 5
+        },
+        {
+          "file": "katha_led_reflector_tray.stl",
+          "solidCm3": 7.68,
+          "areaCm2": 49.31,
+          "estGrams": 6.1
+        },
+        {
+          "file": "katha_parchment_page.stl",
+          "solidCm3": 8.34,
+          "areaCm2": 105.44,
+          "estGrams": 10.3
+        },
+        {
+          "file": "katha_platen_carriage.stl",
+          "solidCm3": 24.96,
+          "areaCm2": 97.26,
+          "estGrams": 13.9
+        },
+        {
+          "file": "katha_platen_knob.stl",
+          "solidCm3": 2.47,
+          "areaCm2": 12.23,
+          "estGrams": 1.6
+        },
+        {
+          "file": "katha_sage_chassis.stl",
+          "solidCm3": 65.42,
+          "areaCm2": 241.55,
+          "estGrams": 35.1
+        },
+        {
+          "file": "katha_wood_cradle.stl",
+          "solidCm3": 94.17,
+          "areaCm2": 347.7,
+          "estGrams": 50.5
+        }
+      ],
+      "scannedGrams": 122.5,
+      "scannedPrintHours": 6.4
+    },
+    {
+      "id": "komorebi_canopy_lamp",
+      "slug": "komorebi_canopy_lamp",
+      "name": "Komorebi Canopy Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 97.7,
+      "filamentRatePerKg": 1350,
+      "printHours": 5,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/komorebi_canopy_lamp/previews/komorebi_a1_3mf_plates.png",
+          "label": "Komorebi A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/komorebi_canopy_lamp/previews/komorebi_acacia_detail.png",
+          "label": "Komorebi Acacia Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/komorebi_canopy_lamp/previews/komorebi_carton_pack.png",
+          "label": "Komorebi Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/komorebi_canopy_lamp/previews/komorebi_daylight_hero.png",
+          "label": "Komorebi Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "komorebi_acacia_cradle.stl",
+          "solidCm3": 16,
+          "areaCm2": 153.09,
+          "estGrams": 17.5
+        },
+        {
+          "file": "komorebi_canopy_shade.stl",
+          "solidCm3": 63.13,
+          "areaCm2": 430.1,
+          "estGrams": 52.5
+        },
+        {
+          "file": "komorebi_ceiling_gobo_banyan.stl",
+          "solidCm3": 3.47,
+          "areaCm2": 53.6,
+          "estGrams": 4.3
+        },
+        {
+          "file": "komorebi_crown_bezel_ring.stl",
+          "solidCm3": 7.35,
+          "areaCm2": 64.1,
+          "estGrams": 7.4
+        },
+        {
+          "file": "komorebi_optical_tower.stl",
+          "solidCm3": 26.92,
+          "areaCm2": 116.27,
+          "estGrams": 16
+        }
+      ],
+      "scannedGrams": 97.7,
+      "scannedPrintHours": 5
+    },
+    {
+      "id": "maker_logo_stamp",
+      "slug": "maker_logo_stamp",
+      "name": "Maker Logo Stamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 19.5,
+      "filamentRatePerKg": 1350,
+      "printHours": 1,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/maker_logo_stamp/previews/logo_vector_comparison.png",
+          "label": "Logo Vector Comparison",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "model.stl",
+          "solidCm3": 36.26,
+          "areaCm2": 134.87,
+          "estGrams": 19.5
+        }
+      ],
+      "scannedGrams": 19.5,
+      "scannedPrintHours": 1
+    },
+    {
+      "id": "matsya_koi_wave_lamp",
+      "slug": "matsya_koi_wave_lamp",
+      "name": "Matsya Koi Wave Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 84.3,
+      "filamentRatePerKg": 1350,
+      "printHours": 4.7,
+      "plateSwaps": 7,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/matsya_koi_wave_lamp/previews/carton_pack_view.png",
+          "label": "Carton Pack View",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/matsya_koi_wave_lamp/previews/hero_daylight.png",
+          "label": "Hero Daylight",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/matsya_koi_wave_lamp/previews/hero_night_glow.png",
+          "label": "Hero Night Glow",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/matsya_koi_wave_lamp/previews/koi_closeup.png",
+          "label": "Koi Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "matsya_eye_pins_cassette.stl",
+          "solidCm3": 0.13,
+          "areaCm2": 2.44,
+          "estGrams": 0.2
+        },
+        {
+          "file": "matsya_kohaku_crown.stl",
+          "solidCm3": 0.1,
+          "areaCm2": 1.3,
+          "estGrams": 0.1
+        },
+        {
+          "file": "matsya_koi_sculpture.stl",
+          "solidCm3": 35.64,
+          "areaCm2": 76.05,
+          "estGrams": 13.8
+        },
+        {
+          "file": "matsya_light_bayonet_cap.stl",
+          "solidCm3": 6.17,
+          "areaCm2": 48.55,
+          "estGrams": 5.8
+        },
+        {
+          "file": "matsya_lotus_blossom.stl",
+          "solidCm3": 3.48,
+          "areaCm2": 15.52,
+          "estGrams": 2.1
+        },
+        {
+          "file": "matsya_slate_cradle.stl",
+          "solidCm3": 55.56,
+          "areaCm2": 271.08,
+          "estGrams": 36
+        },
+        {
+          "file": "matsya_wave_diffuser.stl",
+          "solidCm3": 52.78,
+          "areaCm2": 173.45,
+          "estGrams": 26.3
+        }
+      ],
+      "scannedGrams": 84.3,
+      "scannedPrintHours": 4.7
+    },
+    {
+      "id": "mixtape_ribbon_lamp",
+      "slug": "mixtape_ribbon_lamp",
+      "name": "Mixtape Ribbon Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 131.4,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.2,
+      "plateSwaps": 10,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/mixtape_ribbon_lamp/previews/exploded_cad_render.png",
+          "label": "Exploded Cad Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/mixtape_ribbon_lamp/previews/mixtape_3mf_plates_sheet.png",
+          "label": "Mixtape 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/mixtape_ribbon_lamp/previews/mixtape_carton_pack.png",
+          "label": "Mixtape Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/mixtape_ribbon_lamp/previews/mixtape_closeup.png",
+          "label": "Mixtape Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "acacia_plinth_cradle.stl",
+          "solidCm3": 139.3,
+          "areaCm2": 306.64,
+          "estGrams": 55
+        },
+        {
+          "file": "bayonet_puck_door.stl",
+          "solidCm3": 6.48,
+          "areaCm2": 34.77,
+          "estGrams": 4.5
+        },
+        {
+          "file": "cassette_glow_window.stl",
+          "solidCm3": 2.17,
+          "areaCm2": 22.48,
+          "estGrams": 2.5
+        },
+        {
+          "file": "headphone_arch.stl",
+          "solidCm3": 5.02,
+          "areaCm2": 42.08,
+          "estGrams": 4.9
+        },
+        {
+          "file": "mixtape_body_shell.stl",
+          "solidCm3": 95.62,
+          "areaCm2": 186.4,
+          "estGrams": 35.5
+        },
+        {
+          "file": "mixtape_cassette_faceplate.stl",
+          "solidCm3": 1.95,
+          "areaCm2": 24.66,
+          "estGrams": 2.4
+        },
+        {
+          "file": "mixtape_coral_cassette.stl",
+          "solidCm3": 19.98,
+          "areaCm2": 146.45,
+          "estGrams": 17.6
+        },
+        {
+          "file": "mixtape_custom_plaque.stl",
+          "solidCm3": 0.52,
+          "areaCm2": 4.92,
+          "estGrams": 0.6
+        },
+        {
+          "file": "mixtape_play_keys.stl",
+          "solidCm3": 0.71,
+          "areaCm2": 7.63,
+          "estGrams": 0.9
+        },
+        {
+          "file": "ribbon_cantilever.stl",
+          "solidCm3": 8.57,
+          "areaCm2": 62.02,
+          "estGrams": 7.5
+        }
+      ],
+      "scannedGrams": 131.4,
+      "scannedPrintHours": 7.2
+    },
+    {
+      "id": "passive_phone_amplifier",
+      "slug": "passive_phone_amplifier",
+      "name": "Passive Phone Amplifier",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 149.9,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.3,
+      "plateSwaps": 4,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/passive_phone_amplifier/previews/amp_carton_pack.png",
+          "label": "Amp Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/passive_phone_amplifier/previews/amp_daylight_hero.png",
+          "label": "Amp Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/passive_phone_amplifier/previews/amp_exploded_diagram.png",
+          "label": "Amp Exploded Diagram",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/passive_phone_amplifier/previews/amp_in_use_setup.png",
+          "label": "Amp In Use Setup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "acoustic_horn_body.stl",
+          "solidCm3": 138.67,
+          "areaCm2": 292.71,
+          "estGrams": 53.6
+        },
+        {
+          "file": "amplifier_base_tray.stl",
+          "solidCm3": 104.87,
+          "areaCm2": 478.02,
+          "estGrams": 64.9
+        },
+        {
+          "file": "front_acoustic_grille.stl",
+          "solidCm3": 6.12,
+          "areaCm2": 60.7,
+          "estGrams": 6.9
+        },
+        {
+          "file": "phone_cradle_saddle.stl",
+          "solidCm3": 43.1,
+          "areaCm2": 173.84,
+          "estGrams": 24.5
+        }
+      ],
+      "scannedGrams": 149.9,
+      "scannedPrintHours": 7.3
+    },
+    {
+      "id": "perpetual_desk_calendar",
+      "slug": "perpetual_desk_calendar",
+      "name": "Perpetual Desk Calendar",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 484.3,
+      "filamentRatePerKg": 1350,
+      "printHours": 23.1,
+      "plateSwaps": 9,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/perpetual_desk_calendar/previews/calendar_a1_3mf_plates.png",
+          "label": "Calendar A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/perpetual_desk_calendar/previews/calendar_carton_pack.png",
+          "label": "Calendar Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/perpetual_desk_calendar/previews/calendar_closeup_detail.png",
+          "label": "Calendar Closeup Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/perpetual_desk_calendar/previews/calendar_daylight_hero.png",
+          "label": "Calendar Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "perpetual_calendar_ballast_cover.stl",
+          "solidCm3": 5.94,
+          "areaCm2": 54.66,
+          "estGrams": 6.3
+        },
+        {
+          "file": "perpetual_calendar_drum_month.stl",
+          "solidCm3": 39.8,
+          "areaCm2": 87.03,
+          "estGrams": 15.7
+        },
+        {
+          "file": "perpetual_calendar_drum_ones.stl",
+          "solidCm3": 37.17,
+          "areaCm2": 84.74,
+          "estGrams": 15
+        },
+        {
+          "file": "perpetual_calendar_drum_tens.stl",
+          "solidCm3": 37.62,
+          "areaCm2": 84.91,
+          "estGrams": 15.1
+        },
+        {
+          "file": "perpetual_calendar_drum_weekday.stl",
+          "solidCm3": 39.64,
+          "areaCm2": 87,
+          "estGrams": 15.6
+        },
+        {
+          "file": "perpetual_calendar_epe_lower_cradle.stl",
+          "solidCm3": 126.29,
+          "areaCm2": 571.69,
+          "estGrams": 77.7
+        },
+        {
+          "file": "perpetual_calendar_epe_upper_pad.stl",
+          "solidCm3": 806.13,
+          "areaCm2": 1029.15,
+          "estGrams": 247.6
+        },
+        {
+          "file": "perpetual_calendar_housing.stl",
+          "solidCm3": 129.22,
+          "areaCm2": 569.18,
+          "estGrams": 78
+        },
+        {
+          "file": "perpetual_calendar_visor.stl",
+          "solidCm3": 15.52,
+          "areaCm2": 110.28,
+          "estGrams": 13.3
+        }
+      ],
+      "scannedGrams": 484.3,
+      "scannedPrintHours": 23.1
+    },
+    {
+      "id": "quartz_desk_clock",
+      "slug": "quartz_desk_clock",
+      "name": "Quartz Desk Clock",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 124.9,
+      "filamentRatePerKg": 1350,
+      "printHours": 6.6,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/quartz_desk_clock/previews/exploded_cad_render.png",
+          "label": "Exploded Cad Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/quartz_desk_clock/previews/quartz_3mf_plates_sheet.png",
+          "label": "Quartz 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/quartz_desk_clock/previews/quartz_carton_pack.png",
+          "label": "Quartz Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/quartz_desk_clock/previews/quartz_closeup.png",
+          "label": "Quartz Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "clock_12_pip.stl",
+          "solidCm3": 0.03,
+          "areaCm2": 0.65,
+          "estGrams": 0
+        },
+        {
+          "file": "clock_12_pip_cassette.stl",
+          "solidCm3": 0.65,
+          "areaCm2": 10.25,
+          "estGrams": 0.8
+        },
+        {
+          "file": "clock_back_cover.stl",
+          "solidCm3": 15.5,
+          "areaCm2": 111.38,
+          "estGrams": 13.4
+        },
+        {
+          "file": "clock_body_case.stl",
+          "solidCm3": 78.08,
+          "areaCm2": 250.33,
+          "estGrams": 38.3
+        },
+        {
+          "file": "clock_chapter_ring.stl",
+          "solidCm3": 0.9,
+          "areaCm2": 18.59,
+          "estGrams": 1.1
+        },
+        {
+          "file": "clock_cradle_base.stl",
+          "solidCm3": 120.54,
+          "areaCm2": 326.56,
+          "estGrams": 53.4
+        },
+        {
+          "file": "clock_dial_plate.stl",
+          "solidCm3": 21.85,
+          "areaCm2": 140.58,
+          "estGrams": 17.4
+        },
+        {
+          "file": "clock_front_badge.stl",
+          "solidCm3": 0.49,
+          "areaCm2": 4.65,
+          "estGrams": 0.5
+        }
+      ],
+      "scannedGrams": 124.9,
+      "scannedPrintHours": 6.6
+    },
+    {
+      "id": "rotary_drum_desk_calendar",
+      "slug": "rotary_drum_desk_calendar",
+      "name": "Rotary Drum Desk Calendar",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 484.3,
+      "filamentRatePerKg": 1350,
+      "printHours": 23.1,
+      "plateSwaps": 9,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/rotary_drum_desk_calendar/previews/calendar_a1_3mf_plates.png",
+          "label": "Calendar A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/rotary_drum_desk_calendar/previews/calendar_carton_pack.png",
+          "label": "Calendar Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/rotary_drum_desk_calendar/previews/calendar_exploded_mech.png",
+          "label": "Calendar Exploded Mech",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/rotary_drum_desk_calendar/previews/calendar_open_hero.png",
+          "label": "Calendar Open Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "perpetual_calendar_ballast_cover.stl",
+          "solidCm3": 5.94,
+          "areaCm2": 54.66,
+          "estGrams": 6.3
+        },
+        {
+          "file": "perpetual_calendar_drum_month.stl",
+          "solidCm3": 39.8,
+          "areaCm2": 87.03,
+          "estGrams": 15.7
+        },
+        {
+          "file": "perpetual_calendar_drum_ones.stl",
+          "solidCm3": 37.17,
+          "areaCm2": 84.74,
+          "estGrams": 15
+        },
+        {
+          "file": "perpetual_calendar_drum_tens.stl",
+          "solidCm3": 37.62,
+          "areaCm2": 84.91,
+          "estGrams": 15.1
+        },
+        {
+          "file": "perpetual_calendar_drum_weekday.stl",
+          "solidCm3": 39.64,
+          "areaCm2": 87,
+          "estGrams": 15.6
+        },
+        {
+          "file": "perpetual_calendar_epe_lower_cradle.stl",
+          "solidCm3": 126.29,
+          "areaCm2": 571.69,
+          "estGrams": 77.7
+        },
+        {
+          "file": "perpetual_calendar_epe_upper_pad.stl",
+          "solidCm3": 806.13,
+          "areaCm2": 1029.15,
+          "estGrams": 247.6
+        },
+        {
+          "file": "perpetual_calendar_housing.stl",
+          "solidCm3": 129.22,
+          "areaCm2": 569.18,
+          "estGrams": 78
+        },
+        {
+          "file": "perpetual_calendar_visor.stl",
+          "solidCm3": 15.52,
+          "areaCm2": 110.28,
+          "estGrams": 13.3
+        }
+      ],
+      "scannedGrams": 484.3,
+      "scannedPrintHours": 23.1
+    },
+    {
+      "id": "rotating_card_caddy",
+      "slug": "rotating_card_caddy",
+      "name": "Rotating Card Caddy",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 235.5,
+      "filamentRatePerKg": 1350,
+      "printHours": 11.3,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "bearing_bushing.stl",
+          "solidCm3": 0.91,
+          "areaCm2": 10.18,
+          "estGrams": 1.1
+        },
+        {
+          "file": "card_bail.stl",
+          "solidCm3": 12.48,
+          "areaCm2": 76.41,
+          "estGrams": 9.6
+        },
+        {
+          "file": "card_carriage.stl",
+          "solidCm3": 231.13,
+          "areaCm2": 692.24,
+          "estGrams": 108.7
+        },
+        {
+          "file": "plinth_base.stl",
+          "solidCm3": 120.45,
+          "areaCm2": 455.46,
+          "estGrams": 65.6
+        },
+        {
+          "file": "turntable_hub.stl",
+          "solidCm3": 126.07,
+          "areaCm2": 285.3,
+          "estGrams": 50.5
+        }
+      ],
+      "scannedGrams": 235.5,
+      "scannedPrintHours": 11.3
+    },
+    {
+      "id": "slate_sliding_calendar",
+      "slug": "slate_sliding_calendar",
+      "name": "Slate Sliding Calendar",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 134.9,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.1,
+      "plateSwaps": 8,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/slate_sliding_calendar/previews/calendar_a1_3mf_plates.png",
+          "label": "Calendar A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/slate_sliding_calendar/previews/calendar_carton_pack.png",
+          "label": "Calendar Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/slate_sliding_calendar/previews/calendar_closeup_detail.png",
+          "label": "Calendar Closeup Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/slate_sliding_calendar/previews/calendar_daylight_hero.png",
+          "label": "Calendar Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "calendar_back_plate.stl",
+          "solidCm3": 80.34,
+          "areaCm2": 348.16,
+          "estGrams": 48
+        },
+        {
+          "file": "calendar_base_plinth.stl",
+          "solidCm3": 93.73,
+          "areaCm2": 395.91,
+          "estGrams": 55
+        },
+        {
+          "file": "calendar_front_badge.stl",
+          "solidCm3": 0.78,
+          "areaCm2": 7.86,
+          "estGrams": 0.9
+        },
+        {
+          "file": "calendar_month_cursor.stl",
+          "solidCm3": 0.96,
+          "areaCm2": 9.55,
+          "estGrams": 1.1
+        },
+        {
+          "file": "calendar_right_cap.stl",
+          "solidCm3": 18.98,
+          "areaCm2": 65.65,
+          "estGrams": 9.8
+        },
+        {
+          "file": "calendar_today_ring.stl",
+          "solidCm3": 0.94,
+          "areaCm2": 9.13,
+          "estGrams": 1
+        },
+        {
+          "file": "calendar_weekday_bar.stl",
+          "solidCm3": 0.9,
+          "areaCm2": 9.37,
+          "estGrams": 1.1
+        },
+        {
+          "file": "calendar_window_slider.stl",
+          "solidCm3": 28.38,
+          "areaCm2": 134.16,
+          "estGrams": 18
+        }
+      ],
+      "scannedGrams": 134.9,
+      "scannedPrintHours": 7.1
+    },
+    {
+      "id": "stamp_maker",
+      "slug": "stamp_maker",
+      "name": "Stamp Maker",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 93.7,
+      "filamentRatePerKg": 1350,
+      "printHours": 4.4,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/stamp_maker/previews/diagnostic_views.png",
+          "label": "Diagnostic Views",
+          "kind": "render",
+          "isDiagnostic": true
+        },
+        {
+          "url": "/media/stamp_maker/previews/diagnostic_views_assembly.png",
+          "label": "Diagnostic Views Assembly",
+          "kind": "render",
+          "isDiagnostic": true
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "model.stl",
+          "solidCm3": 120.58,
+          "areaCm2": 751.28,
+          "estGrams": 93.7
+        }
+      ],
+      "scannedGrams": 93.7,
+      "scannedPrintHours": 4.4
+    },
+    {
+      "id": "trek_profile_bookends",
+      "slug": "trek_profile_bookends",
+      "name": "Trek Profile Bookends",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 60,
+      "filamentRatePerKg": 1350,
+      "printHours": 1.5,
+      "plateSwaps": 1,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/trek_profile_bookends/previews/bookends_kudremukh_left.png",
+          "label": "Bookends Kudremukh Left",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/trek_profile_bookends/previews/bookends_kudremukh_left_v13.png",
+          "label": "Bookends Kudremukh Left V13",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/trek_profile_bookends/previews/bookends_kudremukh_left_v14.png",
+          "label": "Bookends Kudremukh Left V14",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/trek_profile_bookends/previews/bookends_kudremukh_right.png",
+          "label": "Bookends Kudremukh Right",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [],
+      "scannedGrams": 0,
+      "scannedPrintHours": 1.5
+    },
+    {
+      "id": "v60_filter_dispenser",
+      "slug": "v60_filter_dispenser",
+      "name": "V60 Filter Dispenser",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 138.3,
+      "filamentRatePerKg": 1350,
+      "printHours": 6.9,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/v60_filter_dispenser/previews/exploded_cad_render.png",
+          "label": "Exploded Cad Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/v60_filter_dispenser/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/v60_filter_dispenser/previews/v60_3mf_plates_sheet.png",
+          "label": "V60 3Mf Plates Sheet",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/v60_filter_dispenser/previews/v60_carton_pack.png",
+          "label": "V60 Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "v60_base_tray.stl",
+          "solidCm3": 130.37,
+          "areaCm2": 347.11,
+          "estGrams": 57.2
+        },
+        {
+          "file": "v60_divider_wedge.stl",
+          "solidCm3": 6.16,
+          "areaCm2": 51.84,
+          "estGrams": 6.1
+        },
+        {
+          "file": "v60_dust_door_frame.stl",
+          "solidCm3": 17.54,
+          "areaCm2": 140.11,
+          "estGrams": 16.6
+        },
+        {
+          "file": "v60_filter_vault.stl",
+          "solidCm3": 62.66,
+          "areaCm2": 487.27,
+          "estGrams": 57.9
+        },
+        {
+          "file": "v60_front_badge.stl",
+          "solidCm3": 0.49,
+          "areaCm2": 4.67,
+          "estGrams": 0.5
+        }
+      ],
+      "scannedGrams": 138.3,
+      "scannedPrintHours": 6.9
+    },
+    {
+      "id": "vani_rotary_lamp",
+      "slug": "vani_rotary_lamp",
+      "name": "Vani Rotary Lamp",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 138.1,
+      "filamentRatePerKg": 1350,
+      "printHours": 7.4,
+      "plateSwaps": 9,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/vani_rotary_lamp/previews/vani_a1_3mf_plates.png",
+          "label": "Vani A1 3Mf Plates",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vani_rotary_lamp/previews/vani_carton_pack.png",
+          "label": "Vani Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vani_rotary_lamp/previews/vani_daylight_hero.png",
+          "label": "Vani Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/vani_rotary_lamp/previews/vani_dial_detail.png",
+          "label": "Vani Dial Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "vani_acacia_cradle_plinth.stl",
+          "solidCm3": 27.09,
+          "areaCm2": 231.28,
+          "estGrams": 27
+        },
+        {
+          "file": "vani_bakelite_housing.stl",
+          "solidCm3": 184.78,
+          "areaCm2": 299.83,
+          "estGrams": 62.8
+        },
+        {
+          "file": "vani_cord_arch_left.stl",
+          "solidCm3": 4.86,
+          "areaCm2": 35.87,
+          "estGrams": 4.3
+        },
+        {
+          "file": "vani_cord_arch_right.stl",
+          "solidCm3": 4.86,
+          "areaCm2": 35.87,
+          "estGrams": 4.3
+        },
+        {
+          "file": "vani_dial_finger_wheel.stl",
+          "solidCm3": 7.02,
+          "areaCm2": 51.23,
+          "estGrams": 6.2
+        },
+        {
+          "file": "vani_handset_cups.stl",
+          "solidCm3": 24.07,
+          "areaCm2": 100.79,
+          "estGrams": 14
+        },
+        {
+          "file": "vani_handset_lens.stl",
+          "solidCm3": 1.5,
+          "areaCm2": 12.64,
+          "estGrams": 1.5
+        },
+        {
+          "file": "vani_handset_spine.stl",
+          "solidCm3": 29.04,
+          "areaCm2": 81.99,
+          "estGrams": 13.2
+        },
+        {
+          "file": "vani_luminous_dial_diffuser.stl",
+          "solidCm3": 3.9,
+          "areaCm2": 50.33,
+          "estGrams": 4.8
+        }
+      ],
+      "scannedGrams": 138.1,
+      "scannedPrintHours": 7.4
+    },
+    {
+      "id": "watch_eyeglass_stand",
+      "slug": "watch_eyeglass_stand",
+      "name": "Watch Eyeglass Stand",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 110.8,
+      "filamentRatePerKg": 1350,
+      "printHours": 5.6,
+      "plateSwaps": 5,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/watch_eyeglass_stand/previews/watch_brass_felt_closeup.png",
+          "label": "Watch Brass Felt Closeup",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/watch_eyeglass_stand/previews/watch_carton_pack.png",
+          "label": "Watch Carton Pack",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/watch_eyeglass_stand/previews/watch_daylight_hero.png",
+          "label": "Watch Daylight Hero",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/watch_eyeglass_stand/previews/watch_exploded_diagram.png",
+          "label": "Watch Exploded Diagram",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "eyeglass_nose_cushion.stl",
+          "solidCm3": 12.44,
+          "areaCm2": 35.36,
+          "estGrams": 5.7
+        },
+        {
+          "file": "ring_cone_pedestal.stl",
+          "solidCm3": 13.92,
+          "areaCm2": 32.79,
+          "estGrams": 5.7
+        },
+        {
+          "file": "watch_stand_pillar_and_wing.stl",
+          "solidCm3": 26.23,
+          "areaCm2": 101.42,
+          "estGrams": 14.5
+        },
+        {
+          "file": "watch_tbar_cushion.stl",
+          "solidCm3": 45.84,
+          "areaCm2": 100.92,
+          "estGrams": 18.1
+        },
+        {
+          "file": "watch_valet_base.stl",
+          "solidCm3": 102.77,
+          "areaCm2": 502.31,
+          "estGrams": 66.8
+        }
+      ],
+      "scannedGrams": 110.8,
+      "scannedPrintHours": 5.6
+    },
+    {
+      "id": "weighted_headphone_stand",
+      "slug": "weighted_headphone_stand",
+      "name": "Weighted Headphone Stand",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 106.7,
+      "filamentRatePerKg": 1350,
+      "printHours": 5.2,
+      "plateSwaps": 3,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/weighted_headphone_stand/previews/packed_carton_cutaway.png",
+          "label": "Packed Carton Cutaway",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/weighted_headphone_stand/previews/saddle_detail.png",
+          "label": "Saddle Detail",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/weighted_headphone_stand/previews/stand_solo.png",
+          "label": "Stand Solo",
+          "kind": "render",
+          "isDiagnostic": false
+        },
+        {
+          "url": "/media/weighted_headphone_stand/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "cable_hook_clip.stl",
+          "solidCm3": 9.86,
+          "areaCm2": 53.51,
+          "estGrams": 6.9
+        },
+        {
+          "file": "headphone_base.stl",
+          "solidCm3": 123.64,
+          "areaCm2": 461.21,
+          "estGrams": 66.7
+        },
+        {
+          "file": "headphone_saddle.stl",
+          "solidCm3": 82.11,
+          "areaCm2": 187.93,
+          "estGrams": 33.1
+        }
+      ],
+      "scannedGrams": 106.7,
+      "scannedPrintHours": 5.2
+    },
+    {
+      "id": "zephyr_laptop_dock",
+      "slug": "zephyr_laptop_dock",
+      "name": "Zephyr Laptop Dock",
+      "summary": "",
+      "category": "Drafts",
+      "inDeck": false,
+      "dimensions": "—",
+      "filamentGrams": 502.6,
+      "filamentRatePerKg": 1350,
+      "printHours": 23.3,
+      "plateSwaps": 4,
+      "assemblyMins": 10,
+      "paintingMins": 0,
+      "batchSize": 1,
+      "bom": [],
+      "price": 799,
+      "swatches": [
+        "matte-cream",
+        "charcoal-slate"
+      ],
+      "media": [
+        {
+          "url": "/media/zephyr_laptop_dock/previews/studio_render.png",
+          "label": "Studio Render",
+          "kind": "render",
+          "isDiagnostic": false
+        }
+      ],
+      "excludedMedia": [],
+      "variants": [],
+      "scannedParts": [
+        {
+          "file": "cable_dividers.stl",
+          "solidCm3": 16.87,
+          "areaCm2": 214.13,
+          "estGrams": 20.9
+        },
+        {
+          "file": "multi_cable_lid.stl",
+          "solidCm3": 63.02,
+          "areaCm2": 332.34,
+          "estGrams": 43.2
+        },
+        {
+          "file": "multi_cable_tub.stl",
+          "solidCm3": 86.35,
+          "areaCm2": 762.8,
+          "estGrams": 88.4
+        },
+        {
+          "file": "zephyr_dock_base.stl",
+          "solidCm3": 606.31,
+          "areaCm2": 2501.45,
+          "estGrams": 350.1
+        }
+      ],
+      "scannedGrams": 502.6,
+      "scannedPrintHours": 23.3
     }
   ],
   "orders": []
