@@ -871,7 +871,7 @@ def sculpt_sleepy_frog_in_blender():
 
     # STAGE 2: Crisp Sculptural Features Added AFTER Primary Smoothing
     bpy.ops.mesh.primitive_uv_sphere_add(
-        segments=48, ring_count=32, radius=1.0,
+        segments=64, ring_count=48, radius=1.0,
         location=to_global(0.0, 7.6, 15.6),
         rotation=(0, 0, yaw)
     )
@@ -883,7 +883,7 @@ def sculpt_sleepy_frog_in_blender():
     for sign in (-1.0, 1.0):
         eye_center = to_global(sign * 6.4, 5.6, 26.6)
         bpy.ops.mesh.primitive_uv_sphere_add(
-            segments=48, ring_count=32, radius=3.55,
+            segments=64, ring_count=48, radius=3.55,
             location=eye_center,
             rotation=(0, 0, yaw)
         )
@@ -891,7 +891,7 @@ def sculpt_sleepy_frog_in_blender():
         apply_boolean(frog_obj, eyeball, 'UNION')
 
         bpy.ops.mesh.primitive_cylinder_add(
-            vertices=48,
+            vertices=96,
             radius=4.2,
             depth=0.68,
             location=(eye_center[0], eye_center[1], eye_center[2] - 0.10),
@@ -899,31 +899,24 @@ def sculpt_sleepy_frog_in_blender():
         )
         eye_slit_disc = bpy.context.active_object
         bpy.ops.mesh.primitive_uv_sphere_add(
-            segments=32, ring_count=24, radius=2.75,
+            segments=48, ring_count=32, radius=2.75,
             location=eye_center
         )
         eye_core_keep = bpy.context.active_object
         apply_boolean(eye_slit_disc, eye_core_keep, 'DIFFERENCE')
         apply_boolean(frog_obj, eye_slit_disc, 'DIFFERENCE')
 
-    for sign in (-1.0, 1.0):
-        nostril_pos = to_global(sign * 1.45, 10.65, 24.8)
-        bpy.ops.mesh.primitive_uv_sphere_add(
-            segments=24, ring_count=16, radius=0.48,
-            location=nostril_pos
-        )
-        nostril = bpy.context.active_object
-        apply_boolean(frog_obj, nostril, 'DIFFERENCE')
+    # Clean minimalist mochi face: omit sub-nozzle nostril pinholes (Iteration 8.0)
 
     smile_center = to_global(0.0, 11.4, 23.9)
     bpy.ops.mesh.primitive_cylinder_add(
-        vertices=48, radius=2.65, depth=3.2,
+        vertices=96, radius=2.65, depth=3.2,
         location=smile_center,
         rotation=(math.radians(90), 0, yaw)
     )
     smile_outer = bpy.context.active_object
     bpy.ops.mesh.primitive_cylinder_add(
-        vertices=48, radius=1.85, depth=6.0,
+        vertices=96, radius=1.85, depth=6.0,
         location=smile_center,
         rotation=(math.radians(90), 0, yaw)
     )
@@ -939,14 +932,14 @@ def sculpt_sleepy_frog_in_blender():
 
     remesh2 = frog_obj.modifiers.new(name="VoxelRemeshFine", type='REMESH')
     remesh2.mode = 'VOXEL'
-    remesh2.voxel_size = 0.22
+    remesh2.voxel_size = 0.13
     remesh2.use_smooth_shade = True
     bpy.context.view_layer.objects.active = frog_obj
     bpy.ops.object.modifier_apply(modifier=remesh2.name)
 
     smooth2 = frog_obj.modifiers.new(name="SmoothFine", type='SMOOTH')
-    smooth2.factor = 0.35
-    smooth2.iterations = 1
+    smooth2.factor = 0.40
+    smooth2.iterations = 2
     bpy.ops.object.modifier_apply(modifier=smooth2.name)
 
     # STAGE 3: Apply Exact Mechanical CAD Cuts
@@ -1083,18 +1076,27 @@ def sculpt_leaf_hat_in_blender():
             ly = rr * math.sin(th)
             zz = z_top_center * (1.0 - s_in) + (z_e + r_lip) * s_in + cushion
 
-            # Smooth organic central midrib + 3 pairs of curved lateral veins (in mm local coords)
+            # Smooth 360-deg organic peltate leaf venation (gentle <=22-deg ridge flanks for zero added supports)
             if vein_env > 1e-3:
-                # Softly raised midrib running toward the front leaf tip (+ly) with gentle flanking cushion dimple
-                fwd_gate = 1.0 / (1.0 + math.exp(-(ly + 1.5) / 1.4))
-                midrib = (0.34 * math.exp(-(lx / 0.92) ** 2) - 0.08 * math.exp(-(lx / 2.40) ** 2)) * fwd_gate
+                # Continuous central midrib: bolder toward front leaf tip (+ly), softer along rear (-ly)
+                w_fwd = 1.0 / (1.0 + math.exp(-ly / 1.6))
+                mid_amp = 0.34 + 0.14 * w_fwd   # 0.34 mm rear -> 0.48 mm front
+                mid_dip = 0.07 + 0.03 * w_fwd   # soft flanking cushion dimple for light catch
+                midrib = mid_amp * math.exp(-(lx / 1.02) ** 2) - mid_dip * math.exp(-(lx / 2.55) ** 2)
+
                 lat_vein = 0.0
                 abs_x = abs(lx)
                 side_gate = 1.0 / (1.0 + math.exp(-(abs_x - 0.85) / 0.55))
-                for y0 in (-2.8, 2.2, 6.8):
-                    y_v = y0 + 0.44 * abs_x + 0.016 * (abs_x ** 2)
-                    d_v = abs(ly - y_v) / 1.10
-                    lat_vein = max(lat_vein, 0.22 * math.exp(-(d_v / 0.78) ** 2) * side_gate)
+                # 3 front/side curved lateral vein pairs
+                for y0 in (-1.6, 2.6, 6.8):
+                    y_v = y0 + 0.44 * abs_x + 0.015 * (abs_x ** 2)
+                    d_v = abs(ly - y_v) / 1.15
+                    lat_vein = max(lat_vein, 0.34 * math.exp(-(d_v / 0.84) ** 2) * side_gate)
+                # 2 back-swept lateral vein pairs completing the rear half of the leaf
+                for y0, k1, k2 in ((-2.6, -0.14, -0.008), (-5.6, -0.44, -0.012)):
+                    y_v = y0 + k1 * abs_x + k2 * (abs_x ** 2)
+                    d_v = abs(ly - y_v) / 1.15
+                    lat_vein = max(lat_vein, 0.29 * math.exp(-(d_v / 0.84) ** 2) * side_gate)
                 zz += vein_env * (midrib + lat_vein)
 
             ring.append(bm.verts.new(to_global(lx, ly, zz)))
