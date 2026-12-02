@@ -3,9 +3,9 @@
 ## 1. Goal & Requirements
 - **Purpose**: 26th birthday gift diorama combining elephants and painting — a plump, designer-toy-grade baby elephant wearing a snug slouchy French artist beret, holding a miniature paintbrush in its J-curled trunk in front of a working A-frame mini easel with a swappable 3D-printed blank canvas tile and a raised `"No. 26"` studio plaque.
 - **Key Dimensions / Envelopes**:
-  - Assembled diorama: `140.0 × 104.0 × 106.0 mm` (fits easily inside Bambu Lab A1 `256 × 256 × 256 mm` build volume).
-  - Swappable canvas tile: `54.0 × 58.0 × 4.6 mm` (compact gallery-beveled square-ish canvas w/ miniature wooden stretcher-bar recess on back).
-  - Total solid volume: `299.1 cm³` (~`165–193 g` PLA at 3 walls / 10–12% gyroid infill).
+  - Assembled diorama: `145.5 × 99.1 × 107.0 mm` (organic river-pebble studio tray — fits easily inside Bambu Lab A1 `256 × 256 × 256 mm` build volume).
+  - Swappable canvas tile: `54.0 × 58.0 × 4.6 mm` (gallery-beveled `0.95 mm` wrapped canvas w/ miniature wooden stretcher-bar recess on back).
+  - Total solid volume: `313.1 cm³` (~`175–202 g` PLA at 3 walls / 10–12% gyroid infill).
 - **Target Printer**: Bambu Lab A1 (`0.40 mm` nozzle, `0.42 mm` line width, textured PEI plate).
 - **Target Material (3 Staple Spools — Zero Niche Filaments)**:
   - **Plate 1 — Matte Ash Grey PLA:** `elephant_body.stl`
@@ -15,20 +15,20 @@
 
 ---
 
-## 2. Component Breakdown (10 Print-Ready Parts — v6 Final Edition)
+## 2. Component Breakdown (10 Print-Ready Parts — v7 Sculptural Overhaul)
 
 | Plate / Spool | STL File | Dimensions (mm) | Triangles | Overhang / Supports | Notes |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| **1 · Ash Grey** | `parts/elephant_body.stl` | `84.5 × 70.5 × 78.5` | `480,540` | Minimal `Tree Slim` (build-plate only under trunk curl; `OH > 55° = 1.4%`) | Hybrid Metaball + parametric butterfly-wing ears + proud forearms + splayed hind legs + **floor-resting lower-bum baby tail w/ plump teardrop tuft (`Z = 0`, 100% support-free!)** → `0.31 mm` Voxel `REMESH` + crisp front toe arches, rimmed circular hind sole pads, smile, `Ø6.7 mm` eye sockets, `18°` beret seat & twin `40°` bottom sockets |
-| **2 · Latte Brown** | `parts/plinth_base.stl` | `140.0 × 104.0 × 15.6` | `5,972` | **0 supports** (2-layer cartouche bridge) | Seamless hole-free oval wood-style plinth w/ `1.0 mm × 45°` bottom chamfer, `2.8 mm` top fillet, hidden rump anti-rotation key peg, **3 shallow `0.30 mm` inset easel glue-alignment marks** (completely hidden under glued feet!), and `Z=0` Maker's Mark cartouche |
-| **2 · Latte Brown** | `parts/easel_front_frame.stl` | `43.5 × 94.0 × 8.4` | `812` | **0 supports** (`1.0%` bridged mortise) | Flat-bottomed `5.6 mm` A-frame legs (trimmed flush at plinth deck), dual top mast tips, horizontal wooden top cross-pin, twin front mounting tenons |
-| **2 · Latte Brown** | `parts/easel_ledge_plaque.stl` | `56.0 × 11.8 × 10.9` | `6,484` | **0 supports** (`45°` lip ramp) | Prints back-down so OpenCASCADE B-Rep serif `"No. 26"` plaque (`25.5 × 5.2 mm`) prints razor-sharp on `+Z` top face |
-| **2 · Latte Brown** | `parts/easel_rear_leg.stl` | `35.4 × 74.8 × 5.0` | `106` | **0 supports** (`max 0.0°`) | Flat-bottomed kickstand strut (`16°` tilt, `22°` splay) gluing flush onto the rear alignment guide |
-| **2 · Latte Brown** | `parts/brush_handle.stl` | `51.0 × 4.1 × 3.6` | `908` | **0 supports** | Chunkier wooden artist handle (`Ø4.1 mm`) w/ `0.45 mm` hidden underside print flat & `Ø2.3 mm` coupling pin |
-| **3 · Matte White** | `parts/canvas_tile.stl` | `54.0 × 58.0 × 4.6` | `172` | **0 supports** (`max 22.5°`) | Front face down at `Z=0` on Textured PEI for real linen tooth; authentic miniature stretcher-bar recess on back |
-| **3 · Matte White** | `parts/artist_beret.stl` | `41.6 × 39.2 × 19.5` | `3,898` | **0 supports** (`max 42.5°`, `0.0% OH > 46°`) | Snug `Ø32.8 mm`-base plush domed wool-style French beret hugging the cranium seamlessly; paint terracotta/burgundy |
-| **3 · Matte White** | `parts/brush_ferrule_tip.stl` | `20.4 × 5.4 × 4.4` | `1,592` | **0 supports** | Stepped double-crimp gold-paintable ferrule + full sculpted flame/teardrop artist bristle tuft |
-| **3 · Matte White** | `parts/eye_pegs_pair.stl` | `19.3 × 6.3 × 6.1` | `2,400` | **0 supports** (`max 44.9°`, `0.0% OH > 46°`) | 2× `Ø6.3 mm` domed pegs w/ `45°` collar; paint black + gloss drop (or swap for `6 mm` beads) |
+| **1 · Ash Grey** | `parts/elephant_body.stl` | `88.5 × 72.3 × 79.2` | `651,356` | Minimal `Tree Slim` (build-plate only; `OH > 55° = 2.5%`) | Hybrid Metaball (contoured brow/cheek cushions, chin-to-chest neck tuck, clay cheek smile, fluted floor-resting tail) + **deeply cupped rolled-helix S-curved ears** + **wrinkled tapered `@`-curled trunk w/ tip dimple** + **draped A-stance forearms w/ ankle creases** → `0.28 mm` Voxel `REMESH` (2-pass smooth) + **flush scalloped toenails**, bold rimmed hind sole pads, `Ø6.7 mm` eye sockets, snug `18°` beret seat & twin `40°` bottom sockets |
+| **2 · Latte Brown** | `parts/plinth_base.stl` | `145.5 × 99.1 × 15.6` | `7,222` | **0 supports** (2-layer cartouche bridge) | **Organic river-pebble / studio-tray silhouette** w/ `1.0 mm × 45°` bottom chamfer, `3.2 mm` pillowed turned-wood top fillet, hidden rump anti-rotation key peg, 3 shallow `0.30 mm` inset easel glue-alignment marks, and `Z=0` Maker's Mark cartouche |
+| **2 · Latte Brown** | `parts/easel_front_frame.stl` | `43.3 × 93.8 × 8.4` | `2,192` | **0 supports** (`OH > 55° = 0.8%`) | **Sanded-wood `0.78 mm` rounded A-frame legs**, visible support-free D-profile wooden top dowel pin peeking out both sides, twin front mounting tenons |
+| **2 · Latte Brown** | `parts/easel_ledge_plaque.stl` | `56.0 × 11.8 × 10.9` | `6,682` | **0 supports** (`45°` lip ramp) | **Sanded-wood `0.62 mm` rounded corners**; prints back-down so OpenCASCADE B-Rep serif `"No. 26"` plaque (`25.5 × 5.2 mm`) prints razor-sharp on `+Z` top face |
+| **2 · Latte Brown** | `parts/easel_rear_leg.stl` | `35.4 × 74.6 × 5.0` | `246` | **0 supports** (`OH > 55° = 0.0%`) | **Sanded-wood `0.68 mm` rounded kickstand strut** (`16°` tilt, `22°` splay) gluing flush onto the rear alignment guide |
+| **2 · Latte Brown** | `parts/brush_handle.stl` | `51.0 × 4.5 × 4.0` | `990` | **0 supports** | Ergonomic artist wooden handle swell (`Ø4.5 mm`) w/ `0.45 mm` hidden underside print flat & `Ø2.4 mm` coupling pin |
+| **3 · Matte White** | `parts/canvas_tile.stl` | `54.0 × 58.0 × 4.6` | `252` | **0 supports** | Soft `0.95 mm` gallery-wrapped corners; print front-face down at `Z=0` on Textured PEI for real linen tooth; stretcher-bar recess on back |
+| **3 · Matte White** | `parts/artist_beret.stl` | `43.3 × 40.5 × 19.9` | `4,426` | **0 supports** (`OH > 55° = 0.0%`) | **Slouchy draped wool-style French beret** w/ tucked `Ø33.6 mm` headband cuff, asymmetric tilt fullness & 5 soft fabric drape ripples |
+| **3 · Matte White** | `parts/brush_ferrule_tip.stl` | `20.9 × 5.8 × 4.8` | `1,806` | **0 supports** | Stepped double-crimp gold-paintable ferrule (`Ø4.76 mm`) + fuller curved calligraphic flame bristle tuft |
+| **3 · Matte White** | `parts/eye_pegs_pair.stl` | `19.3 × 6.3 × 6.1` | `2,400` | **0 supports** (`0.0% OH > 46°`) | 2× `Ø6.3 mm` domed pegs w/ `45°` collar; paint black + gloss drop (or swap for `6 mm` beads) |
 
 ---
 
@@ -57,11 +57,11 @@
 ---
 
 ## 5. Current Status
-- **Current Phase**: v6 Final Edition Modeled, Verified & Ready to Slice / Print
+- **Current Phase**: v7 Sculptural Overhaul Modeled, Verified, Packed into 3-Plate `.3mf` & Ready to Slice / Print
 - **Active Files**:
   - Generator Script: [design_blender.py](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/design_blender.py)
   - 3MF Plate Packer: [export_elephant_3mf.py](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/export_elephant_3mf.py)
-  - Bambu Studio 3-Plate Project: [elephant_easel_26_a1_plates.3mf](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/elephant_easel_26_a1_plates.3mf) (`6.31 MiB`, 3 plates, `min_gap = 12.5 mm`, Tree Slim pre-configured on Plate 1 only)
+  - Bambu Studio 3-Plate Project: [elephant_easel_26_a1_plates.3mf](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/elephant_easel_26_a1_plates.3mf) (`8.48 MiB`, 3 plates, `min_gap = 18.6 mm`, Tree Slim pre-configured on Plate 1 only)
   - Blender Source: [model.blend](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/model.blend)
   - FreeCAD Document: [model.FCStd](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/model.FCStd)
   - Assembled Preview Mesh: [model.stl](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/model.stl)
@@ -106,4 +106,19 @@
   - **All-Pairs Exact Boolean Collision Simulation (`55 / 55` pairs):** `0.0000 mm³` interference.
   - **Kinematic Canvas Tile Swap Simulation (`0 → 75 mm`):** `0.0000 mm³` interference.
 - **Next Steps**:
-  - Slice Plates 1–3 in Bambu Studio, run physical fit test on Bambu Lab A1, and log print times & fit feedback here.
+  - Review v7 renders (`model_showcase.md`), then re-pack `elephant_easel_26_a1_plates.3mf` once approved.
+
+### Iteration 7.0 - 2026-12-02 (Sculptural Overhaul: Folded Ears, Wrinkled Trunk, Draped Arms, Slouchy Beret, Sanded Easel & Organic Pebble Base)
+- **Changes Made**:
+  - **Sculpted Folded Ears (`build_sculpted_ear_mesh`)**: Added proud `~6.2 mm` rolled outer helix rim, deep `5.6 mm` concave inner concha bowl, organic tragus root fold, and S-curved lower cheek wave matching `concept_1_easel_color_1795955893605.jpg`.
+  - **Wrinkled Tapered Trunk (`build_sculpted_trunk_mesh`)**: Replaced metaball trunk with a custom parametric swept mesh featuring broad oval cheek bridge, 4 tactile sculpted horizontal skin folds across the visible front bend, tighter `@`-spiral brush grip curl, and pinched cute trunk-tip dimple.
+  - **Contoured Face & Draped Forearms**: Added soft baby brow arches, lower-eye cheek cushions, chin-to-chest neck tuck crease, plush pre-remesh clay cheek smile, relaxed A-stance draped forearms (`build_sculpted_forearm_mesh`) with subtle ankle creases, flush clay-sculpted scalloped toenails, bolder rimmed hind sole pads, and sculpted tail-tuft flutes.
+  - **Slouchy Draped Beret**: Added tucked `Ø33.6 mm` headband cuff (hiding the crown terrace seam cleanly), asymmetric tilted slouch, and 5 soft wool drape ripples (`OH > 55° = 0.0%`).
+  - **Sanded-Wood Easel & Organic Pebble Base**: Rounded all exposed easel edges (`0.62–0.78 mm` 3-segment bevels while keeping bed faces flat), added a support-free D-profile wooden dowel pin visibly peeking out both sides of the top header, upgraded the paintbrush swell & curved flame tip, and reshaped `plinth_base.stl` into an asymmetric organic river-pebble studio tray (`145.5 × 99.1 × 15.6 mm`, `3.2 mm` top fillet) with clean planar bottom cap for zero-coincidence Maker's Mark Boolean.
+  - **Mesh Resolution & Speed**: Tightened `elephant_body` remesh to `0.28 mm` (`smooth_iters = 2`, `651,356` tris) and batched post-remesh Booleans into 2 passes (`14` cuts + `9` adds) with a `0.12 mm` non-coplanar bottom trim.
+- **Final Verification Results**:
+  - **`10 / 10` part STLs + post-mark `plinth_base.stl`:** `0` non-manifold edges, `0` boundary edges, `Z_min = 0.000 mm` (`tools/mesh_audit.py` PASS on all 10).
+  - **All-Pairs Exact Boolean Collision Simulation (`55 / 55` pairs):** `0.0000 mm³` interference.
+  - **Kinematic Canvas Tile Swap Simulation (`0 → 75 mm`):** `0.0000 mm³` interference.
+  - **Overhang Audit:** `artist_beret.stl` `0.0% OH > 55°`, `easel_rear_leg.stl` `0.0%`, `easel_front_frame.stl` `0.8%`, `elephant_body.stl` `2.5%` (Tree Slim build-plate only).
+  - **Bambu Studio 3-Plate `.3mf`:** Re-packed [`elephant_easel_26_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/elephant_easel_26/elephant_easel_26_a1_plates.3mf) (`8.48 MiB`, `3` plates, `10` unique meshes, `min_gap = 18.6 mm`, `Tree Slim` strictly on Plate 1, ZIP CRC & XML verified).

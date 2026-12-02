@@ -92,7 +92,7 @@ ROOT_RELS_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 def _det_uuid(tag: str) -> str:
-    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"elephant_easel_26.v6.{tag}"))
+    return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"elephant_easel_26.v7.{tag}"))
 
 
 def parse_binary_stl(stl_path: str) -> Tuple[np.ndarray, np.ndarray]:
@@ -270,7 +270,7 @@ def save_contact_sheet(path_3mf: str, plates: List[Dict], out_png: str) -> None:
 
     draw.text(
         (pad, 14),
-        "Baby Elephant at Mini-Easel ('No. 26', v6) — Bambu Lab A1 3-Plate Project (.3mf)",
+        "Baby Elephant at Mini-Easel ('No. 26', v7) — Bambu Lab A1 3-Plate Project (.3mf)",
         fill=(240, 242, 246),
         font=font_title,
     )
@@ -425,11 +425,11 @@ def build_elephant_3mf(parts_dir: str = PARTS_DIR, out_3mf: str = OUT_3MF) -> Di
             "short_title": "Plate 2: Warm Latte Brown PLA",
             "subtitle": "Plinth + Easel (3) + Brush Handle · 0 Supports",
             "instances": [
-                make_inst("Plinth_Base",         90.0,  82.0),
+                make_inst("Plinth_Base",         86.0,  82.0),
                 make_inst("Easel_Front_Frame",   52.0, 198.0),
                 make_inst("Easel_Rear_Leg",     110.0, 195.0),
                 make_inst("Easel_Ledge_Plaque", 184.0, 198.0),
-                make_inst("Brush_Handle",       198.0, 110.0),
+                make_inst("Brush_Handle",       204.0, 110.0),
             ],
         },
         {
@@ -591,7 +591,7 @@ def build_elephant_3mf(parts_dir: str = PARTS_DIR, out_3mf: str = OUT_3MF) -> Di
         "version": "01.09.07.52",
     }
 
-    fixed_dt = (2026, 11, 30, 0, 0, 0)
+    fixed_dt = (2026, 12, 2, 0, 0, 0)
 
     def _write(zf: zipfile.ZipFile, name: str, data: bytes):
         zi = zipfile.ZipInfo(name, date_time=fixed_dt)
