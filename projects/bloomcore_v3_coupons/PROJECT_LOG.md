@@ -44,3 +44,6 @@
   - Pending physical Bambu A1 print. Recommended slicing: `0.10 mm` layer height (`0.2 mm` nozzle) for Plate A; `0.20 mm` layer height (`0.4 mm` nozzle) + Contour Fuzzy Skin (`0.12 / 0.12 mm`) on `coupon_04mm_fuzzy_ceramic.stl` outer wall for Plate B.
 - **Learnings & Next Steps**:
   - Record winning socket bore (`2.00/2.10/2.20 mm`), winning stem collet bore, and preferred glow wall thickness here before printing Unit #001 of `bloomcore_slim_lotus`.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `bloomcore_v3_coupons_a1_plates.3mf` (2 nozzle plates (P1 0.4 mm collet/fuzzy cup, P2 0.2 mm hinge/wand, 0 supports)).

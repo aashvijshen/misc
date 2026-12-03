@@ -88,3 +88,6 @@
   - `0.20 mm Standard` (or `0.16 mm Optimal` on `tray`, `plug`, and `top_cap`), `3` wall loops (`1.26 mm`), `15%` Gyroid infill, **Supports: OFF** on all 5 parts.
   - For `tray.stl` (`249.89 mm` OD): set **Skirt Loops = `0`** and **Brim Type = `No-brim`** so it centers cleanly with `>3 mm` margin on all sides of the `256 × 256 mm` A1 PEI plate.
   - For `pipe.stl` (`215.60 mm` tall): enable an `8 mm` **Outer Brim only** for rock-solid tall-print insurance on the bed-slinger A1.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `rotating_organizer_a1_plates.3mf` (3 plates (P1 250 mm tray, P2 200 mm base, P3 pipe + 2x plugs + cap; 0 supports)).

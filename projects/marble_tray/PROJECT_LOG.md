@@ -107,3 +107,6 @@ All models were built and audited programmatically via [`build_marble_tray.py`](
   - **Center-Top Maker's Mark (`tools/maker_mark.py`)**: Engraved a crisp **`30.0 mm`-wide × `0.60 mm`-deep (`3` PEI layers) `subtractive` Maker Logo** centered at `(X = 0.0, Y = +39.8 mm)` on the primary stone deck (`2.00 mm` of opaque solid stone underneath so zero internal light bleeds through).
   - **Dual Flat Cut-Breadboard Floors & `17.20 mm` Jumper Headroom Vaults**: Cleared the secondary rails/blocks from `base_plinth` to open two flat **`36.0 × 46.5 mm` (`Z = 2.20 mm`) breadboard zones** flanking the central `ESP32-C3` cradle, and carved skyward **`Z = 10.00..19.40 mm` (`17.20 mm` internal height) headroom pockets** into the solid inter-channel & rear zones of `top_deck` (`Supports = OFF` preserved; saves `20.1 cm³` of filament).
   - **35-Pair Verification**: Verified **`0.000000 mm³`** collision including a virtual `22 × 42 × 16.0 mm` cut breadboard + jumper-wire envelope, `0` overhang violations, and `100%` watertight manifoldness across all `4` STLs.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `marble_tray_a1_plates.3mf` (3 plates (P1 top deck face-down, P2 base plinth, P3 optional test marbles; 0 supports)).

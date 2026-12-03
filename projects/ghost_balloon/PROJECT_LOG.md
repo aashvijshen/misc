@@ -127,3 +127,6 @@
 
 ### Iteration 2.2 - 2026-10-14 (Naturally Fallen Floor Loops & Concealed Joint)
 - Replaced rigid 8-turn concentric coil with 2.5 loose fallen floor loops ($64.2 \times 65.0\text{ mm}$) and concealed internal dowel joint at $Z = 30.0\text{ mm}$.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `ghost_balloon_a1_plates.3mf` (4 plates (White ghost, Red balloon, 2-piece twisted rope, optional smooth/monolithic ropes)).

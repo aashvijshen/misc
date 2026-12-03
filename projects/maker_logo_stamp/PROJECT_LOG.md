@@ -59,3 +59,6 @@
 - **Learnings & Next Steps**:
   - Print `parts/swatch_coin.stl` first (`~6 mins`, `~2.5 g` PLA) if you want to inspect the physical `28 mm` underside deboss and top emboss before printing the full stamp plate (`model.stl`).
   - Once happy with the physical mark proportions, we can promote `build_logo_shapely` into a shared `tools/maker_mark.py` utility or apply it to specific projects on request.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `maker_logo_stamp_a1_plates.3mf` (2 plates (P1 stamp handle/die/flex insert, P2 6-min swatch coin, 0 supports)).

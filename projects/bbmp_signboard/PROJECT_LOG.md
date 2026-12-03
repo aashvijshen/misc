@@ -77,3 +77,6 @@ python3 projects/bbmp_signboard/build_bbmp.py \
   - Upgraded `sign_customizer.py` into a live 3D-Bold Signboard Studio (`--serve 8085` + CLI) with real-time stroke/wall diagnostics and 1-click `.stl` export.
 - **2026-11-18 — Iteration 2.0 (Heritage Kempegowda Arch Redesign @ `96.0 × 60.5 mm`)**:
   - Replaced Iteration 1.0 thick rectangular plaque with photometrically traced **Heritage Kempegowda *Gopura* Arch** matching `original.webp` (`96.0 × 60.5 mm`, slender `4.2 mm` signplate web, `7.6 × 7.2 mm` domed fluted pillars, 3-tier *Gopura* watchtower, crescent garland, twin Baroque scroll volutes, and separate `14.8 × 14.8 × 5.2 mm` 2-step square pedestal feet + Traffic Red pillar flute inlays).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `bbmp_signboard_a1_plates.3mf` (2 color plates (P1 Yellow arch + 2x feet, P2 Red 2x pillar flutes, 0 supports)).

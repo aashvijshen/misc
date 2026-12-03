@@ -69,3 +69,6 @@ Verified in [`build_storefront_cloche.py`](file:///usr/local/google/home/aashvij
 - **Engineering Fixes During Verification**:
   1. Steepened pointed Darshini/bookshop arch rise to `1.35 × half_width` (`<= 38°` overhang) and set relief signboard bevels to `41.8°` (`0.68 mm` height over `0.76 mm` bevel), reducing `>45°` overhang area on `SnapAwningAndSign` from `111.05 mm²` to **`0.00 mm²`**.
   2. Thickened `SignInkStampJig` perimeter frame cheeks from `0.45 mm` to **`1.68 mm`** (`4` perimeters) after `dfm_audit.py` raycast wall check flagged thin side margins.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `nocturne_storefront_cloche_a1_plates.3mf` (3 color plates (plinth, facade shell, awning + stamp jig; 0 supports)).

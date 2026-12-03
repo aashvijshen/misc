@@ -69,3 +69,6 @@ Verified via [automation/a1_lan_sentinel.py](file:///usr/local/google/home/aashv
   - **Base SKU (`₹1,999` GST-incl., `ex_gst = ₹1,694.07`):** **`₹759.66` Net Profit (`44.8%` Margin | `₹97.5 / printer-hr`)**.
   - **Custom Heirloom Tier (`₹2,299` GST-incl., underside engraved `BLR-26` / `HOME` / `SHANTI`):** **`₹976.39` Net Profit (`50.1%` Margin)**.
 - **Sole Remaining Gate (`<= 88.0` Pre-Print Cap):** Physical Bambu Lab A1 bench print of the zero-brim plates to empirically verify quarter-turn bayonet lock torque (`Nest <-> Cap`), pressed eye-pin friction fit, underside keepsake clearance, USB-C puck pads, `1 m` concrete drop survival in the `250 × 150 × 120 mm` EPE box, and warm `2200K` shadow throw.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `baya_nest_lamp_a1_plates.3mf` (6 single-unit color plates (all 9 lamp parts, 0 supports); removed mass-production/automation/orders clutter).

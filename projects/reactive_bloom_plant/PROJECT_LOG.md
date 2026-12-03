@@ -91,3 +91,6 @@
     - Caught and resolved 4 real physical interferences before printing: (1) `0.20 mm³` overlap between `actuator_sled_sg90` and the `ESP32-C3 SuperMini` rail; (2) `eye_slider` drive-lug grip converted to a bi-directional C-jaw; (3) mid-stem leaf lever adjusted ($L = 8.60\text{ mm}$, $+19^\circ$ posture) so wilted leaves clear `sensor_toadstool` (`183 mm³` $\rightarrow$ `0.0000 mm³`) and perked leaves clear `petal_outer_180` (`0.58 mm³` $\rightarrow$ `0.0000 mm³`); (4) widened `stamen_crown` inner swan-neck notches (`0.018 mm³` $\rightarrow$ `0.0000 mm³`).
   - **Firmware & Web Companion (`firmware/reactive_bloom.ino`)**:
     - Upgraded to `ESP32-C3 SuperMini` USB-C pinout with exact inverse-sine Scotch-Yoke linearization, standalone multi-click toadstool rituals (`1x` feed/start, `2x` cycle timer preset, `hold` sleep), discrete silent-detach wilting steps, selectable **Plant Personality Profiles** (*Graceful Lotus, Snappy Flytrap, Shy Mimosa*), I2C expansion bus, and an embedded mobile Web UI (`http://bloom.local`).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `reactive_bloom_plant_a1_plates.3mf` (6 Zero-AMS color plates (all 22 unique parts / 28 instances re-oriented flat on Z=0 incl. flat pushrod)).

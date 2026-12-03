@@ -244,3 +244,6 @@ v4.2 adds 4.3 g and 0.19 h over v4.1 in exchange for correct bonding, registrati
   - The bloom wall went from 1.5 to 1.35 mm and the mouth from Ø121 to Ø114 mm.
   - Mass and time dropped from 96.7 g / 5.0 h to 89.5 g / 4.67 h.
   - VHB 4910 replaced gel pads, and the 8 mm neck brim was specified.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `morning_glory_gramophone_v4_a1_plates.3mf` (5 single-unit plates (core + Classic & Ipomoea horns, 8 mm brim on swan neck, 0 supports); removed mass-production/carton clutter).

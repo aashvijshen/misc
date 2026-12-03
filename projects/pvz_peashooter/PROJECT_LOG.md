@@ -76,3 +76,6 @@ All anatomical zones are fused via Blender 5.0 `EXACT` 3D Booleans into **one si
 
 ### Iteration 1.2 - 2026-11-02
 - Initial `80.00 mm` 1-piece potted Peashooter with capillary paint-stop moats and raised eye catchlight pads.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `pvz_peashooter_a1_plates.3mf` (1 plate (0.12 mm Fine, Tree Slim build-plate-only Top Z=0.20 mm)).

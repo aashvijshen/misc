@@ -106,3 +106,6 @@
   2. **Kinematic Assembly Simulation**: Simulated the hinge across $0^\circ, 15^\circ, 30^\circ, 45^\circ, 60^\circ, 75^\circ$ tilt. Verified **0.000 mm³ collision throughout the entire range of motion**.
   3. **Mandatory Collision Rule**: Updated `GEMINI.md` to require programmatic 3D CAD collision and trajectory simulations for all multi-part assemblies.
   4. **Git Amended & Pushed**: Updated `.gitignore` to strictly scope 3D files to `projects/`, amended the commit, and force-pushed to `git@github.com:aashvijshen/misc.git`.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `big_e_paper_a1_plates.3mf` (2 plates (P1 frame + 2x top caps + thumb knob, P2 kiosk stand + backpack)).

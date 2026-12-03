@@ -9,6 +9,7 @@
 # Allow tools hierarchy
 !tools/
 !tools/**/
+!tools/bambu_3mf_packager.py
 !tools/maker_logo.svg
 !tools/maker_mark.py
 !tools/mapmaker/**

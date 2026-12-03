@@ -58,3 +58,6 @@
 
 ### Iteration 2.0 & 1.0 - 2026-11-04 (Superseded)
 - V2.0 introduced 2-piece Contrail Swoosh architecture; V1.0 monolithic Y-fork superseded.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `boeing_747_stand_a1_plates.3mf` (1 plate (`swoosh_pedestal` + `belly_cradle` v2.3, 0 supports)).

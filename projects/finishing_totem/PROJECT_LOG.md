@@ -66,3 +66,6 @@
   3. **Kinematic Collision Simulation**: Verified **`0.000000 mm³` Boolean intersection** across all 12 rotation angles ($0^\circ, 30^\circ, \dots, 330^\circ$) and **`0` non-manifold edges** (`100%` watertight) across `totem_shell.stl`, `watchmaker_gear.stl`, and `model.stl`.
 - **Recommended First Slicer Run**:
   - Place `totem_shell.stl` and `watchmaker_gear.stl` flat on one plate (or slice separately if testing Top Ironing on `watchmaker_gear.stl` while testing Adaptive Layer Height on `totem_shell.stl`—in Bambu Studio you can also set **Per-Object settings** on the same plate!).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `finishing_totem_a1_plates.3mf` (1 plate (`totem_shell` Tree Slim alcove + `watchmaker_gear` 0 supports)).

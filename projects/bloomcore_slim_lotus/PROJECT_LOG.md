@@ -93,3 +93,6 @@ Every part passed single-solid (`len(Solids) == 1`) & watertight (`0` non-manifo
   1. Print the 30-minute test coupons in [`../bloomcore_v3_coupons/`](../bloomcore_v3_coupons/PROJECT_LOG.md) today and record winning clearances.
   2. Order the Starter Prototype Cart from [`BOM_BANGALORE.md`](BOM_BANGALORE.md) (Robu.in + Probots Bangalore + Amazon.in).
   3. Print & burn-in **Unit #001** (200+ bloom cycles), log physical fit notes here, then build **SKU #2 (*Sprouts* Snappy Venus Flytrap)** onto this exact same 3-puck chassis!
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `bloomcore_slim_lotus_a1_plates.3mf` (4 plates (0.4 mm stoneware, 0.4 mm chassis, 0.2 mm 6x petals/calyx/dome, optional LiPo/MG90S variants)).

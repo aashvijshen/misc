@@ -88,3 +88,6 @@
 
 ### Iteration 1.0 - 2026-11-10
 - Initial `FolloUp`-inspired two-tone parametric enclosure (`10a7ce0`).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `wall_station_a1_plates.3mf` (4 plates (Bone White back plate, front bezel face-down, 3x retainers + Bambu Orange 3x accents; 0 supports)).

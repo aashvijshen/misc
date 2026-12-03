@@ -50,3 +50,6 @@ All **`13 / 13` STL artifacts** pass `orion_briefs/dfm_audit.py --strict --json`
 
 ## 4. Pending Physical Bambu Lab A1 Validation (`-12.0` Reserve Held)
 First physical Bambu Lab A1 6-plate print, `ER308L` slip fit + C-90 faceplate snap fit, `72 hr @ 40°C` creep check, frosted spoked-reel `2200K` lux measurement, `NTAG215` Spotify NFC tap check, and `1 m` concrete drop test in the `159 × 149 × 99 mm` (`0.480 kg`) EPE carton.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `mixtape_ribbon_lamp_a1_plates.3mf` (3 single-unit color plates (9 lamp parts, 0 supports); removed mass-production/automation/orders clutter).

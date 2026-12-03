@@ -46,3 +46,6 @@
 ### 5. Cycles Renders & Pre-Physical Status (`5/5` PNGs Visually Inspected)
 - `previews/komorebi_daylight_hero.png` (`lap=0.889`), `previews/komorebi_twilight_hero.png` (`lap=2.436`), `previews/komorebi_acacia_detail.png` (`lap=1.032`), `previews/komorebi_carton_pack.png` (`lap=1.252`, zero corner Z-fighting), `previews/komorebi_a1_3mf_plates.png` (`lap=3.247`, 6/6 Bambu A1 plates).
 - All PLA/Acacia/EPE materials enforce `Emission Strength = 0.0` (`SCORE < 88.0` pre-physical ceiling active pending real Bambu A1 hardware print & thermal/projection bench validation).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `komorebi_canopy_lamp_a1_plates.3mf` (2 single-unit color plates (5 lamp parts, 0 supports); removed mass-production/eval/carton/orders clutter).

@@ -413,3 +413,6 @@ Implemented and verified via `--write-recipe --export-cv-proof --self-test --jso
 3. **Immutable `8/8` Verified Geometry + Calibrated Pre-Physical Gate ([`evaluate_node204.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/hampi_living_ruin/evaluate_node204.py)):**
    - Exact SHA-256 lock preserved across all `8/8` STLs + `model.blend`, alongside strict DFM/mesh audit (`0/0/0`), `audit_all_faces.py` (`0` hits `< 1.20 mm` across `192,252` tris), [`previews/hampi_a1_3mf_plates.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/hampi_living_ruin/previews/hampi_a1_3mf_plates.png) (`v3.8 / Node 204`, `2,931,750 B`), `1.51 hrs/SKU`, D2C `43.5% / 52.7%`, and zero edits to `bambu_a1_peel_farm/`.
    - **Pre-Physical Honest Ceiling (`87.9999 < 88.0`):** Strictly held `< 88.0` pending real Bambu Lab A1 multi-plate print, caliper/VHB peel shear test, `2200K`/`TTP223` bench test, and carton drop verification.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `hampi_living_ruin_a1_plates.3mf` (2 single-unit color plates (5 lamp parts, 0 supports); removed mass-production/eval/automation/orders clutter).

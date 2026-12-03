@@ -59,3 +59,6 @@
 - **Learnings & Next Steps**:
   - Print `punch_comb` and `die_plate` at `0.16 mm` layer height (3–4 wall loops, Arachne wall generator enabled) for maximum tooth edge crispness; print main plate at `0.20 mm` Standard Bambu A1 profile with 0 supports.
   - Physical test note: evaluate `Ø8.0 mm` and `Ø7.0 mm` split-barb snap-pins under repeated cardstock punching; if axial barb creep occurs, use the built-in `Ø3.20 mm` center bores with M3 screws + locknuts.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `stamp_maker_a1_plates.3mf` (2 plates (all 12 printable parts seated flat on Z=0; P2 0.16 mm die/comb + springs; 0 supports)).

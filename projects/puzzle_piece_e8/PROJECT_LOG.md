@@ -62,3 +62,6 @@
   - After test-fitting into the puzzle:
     - If the fit is slightly too tight in the mating slots, set `xy_fit_offset = -0.05` (or `-0.08`) in `design.py` and re-run.
     - If the bottom legs need inward flex to click past a retention lip, set `enable_leg_slits = True` in `design.py`.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `puzzle_piece_e8_a1_plates.3mf` (1 plate (0.10 mm High Quality, 4 walls, 100% infill, 0 supports)).

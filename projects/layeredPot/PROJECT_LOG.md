@@ -74,3 +74,6 @@
   - Bottom Shell Layers: **`6` layers** (`≥ 1.2 mm`) on `reservoir_base`.
   - Infill: `15%` Gyroid.
   - Supports: **OFF** on all parts (`0 g` support waste).
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `layeredPot_a1_plates.3mf` (3 plates (base, middle tier, planter bowl; 6 watertight walls, 0 supports)).

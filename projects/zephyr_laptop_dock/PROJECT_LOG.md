@@ -69,3 +69,6 @@ Verified via [`build_zephyr.py`](file:///usr/local/google/home/aashvij/playgroun
   - Reoriented vertical laptop stand `90°` along the back row, added Mid-Century tambour reeding, colonnade arch feet, MacBook charger vault (`145.6 × 91 × 64.5 mm`) with sunken EDC valet-dish lid, and dual Maker's Marks.
 - **2026-11-24 — Iteration 1.0 (Initial Sideways "Zephyr Skeletal Crest" Prototype)**:
   - Initial sideways wave-fin laptop dock with side-clipped gullwing cable pod and 10-brush Calla amphitheater.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `zephyr_laptop_dock_a1_plates.3mf` (3 plates (P1 Ivory dock chassis w/ Tree Slim arch feet, P2 Terracotta vault tub + lid, P3 Ivory 3x dividers)).

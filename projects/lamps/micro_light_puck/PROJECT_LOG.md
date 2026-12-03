@@ -42,3 +42,6 @@
   - Designed all bayonet lugs, helical V-tracks, and retention nibs with $\le 45^\circ$ slopes for 100% zero-support printing.
 - **Verification**:
   - Programmatic OpenCASCADE Boolean collision checks verified across full operational rotation (`-70° INSERT`, `-45° OFF`, `-36°`, `-27°`, `-18°`, `-9°`, `0° ON`) against virtual `CR2032` and `5mm` LED solids (`0.0000 mm³` overlap), plus Blender 5.0 manifold (`0` non-manifold edges) and slicer overhang audit.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `micro_light_puck_a1_plates.3mf` (1 plate (`puck_base` upright + `puck_top` flipped 180° onto flat roof, 0 supports)).

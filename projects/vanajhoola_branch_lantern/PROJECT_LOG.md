@@ -90,3 +90,6 @@ Verified with `python3 blobguard_peel_suite.py --self-test` -> **`5/5` unit test
 
 - **Physical Print Pending (`-12.0` pre-print calibration held back):** Physical Bambu Lab A1 `0.4 mm` test prints, Bangalore `30°C` ambient bed-cooldown cycle time, and `Ø6.0 mm` brass rod + `M3/M4` real tolerance squeeze checks remain unexecuted in plastic until hardware bench validation.
 - **Courtyard Base Print Layout:** `moss_pebble_valet.stl` (`120.4 × 119.0 mm`) packs **4/plate** cleanly with **`0.0 mm² OH45`**. `deep_audit.py` flags 5 tiny `0.09–0.32 mm` sharp crease contacts where internal `BallBallast` floor meets the outer stone wall / cylinder bevel — all solid backing (`wall_p05 = 6.12 mm`, `opp_p01 = 4.10 mm`) slices cleanly at `0.2 mm` layer height.
+
+### Bambu A1 `.3mf` Packaging — 2026-12-03
+- Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `vanajhoola_branch_lantern_a1_plates.3mf` (3 single-unit color plates (6 unique lantern parts / 8 instances incl. 2x yokes & 2x acorns, 0 supports)).
