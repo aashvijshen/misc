@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Bambu Lab A1 `.3mf` plate project for `zephyr_laptop_dock`."""
+"""Export Bambu Lab A1 `.3mf` plate project for `zephyr_laptop_dock` (Iteration 3.0)."""
 
 import os
 import sys
@@ -20,24 +20,54 @@ FILAMENTS = [
 def main() -> None:
     div_shells = split_connected_shells(*parse_stl(os.path.join(PROJECT_DIR, "cable_dividers.stl")))
 
+    # Fast, material-efficient Bambu A1 overrides for the large 237x161x108 mm dock base:
+    # - 2 wall loops (1.68 mm combined shell across 3.2-3.5 mm vertical walls — stiff for a MacBook)
+    # - 5% gyroid infill + 5 top shell layers (prevents pillowing on flat bookcase/cup floors)
+    # - 160 mm/s outer wall speed (instead of throttled 55 mm/s) for ~5.5-7 hr / ~300-330g print!
+    chassis_overrides = {
+        **TREE_SLIM_PLATE_ONLY,
+        "wall_loops": "2",
+        "sparse_infill_pattern": "gyroid",
+        "sparse_infill_density": "5%",
+        "top_shell_layers": "5",
+        "outer_wall_speed": "160",
+    }
+
+    # Crisp 3-wall overrides for the removable MacBook Charger Vault & Valet Lid (sharp Maker's Mark & 45° hinge)
+    vault_overrides = {
+        **ZERO_SUPPORT,
+        "wall_loops": "3",
+        "sparse_infill_pattern": "gyroid",
+        "sparse_infill_density": "10%",
+        "top_shell_layers": "4",
+        "outer_wall_speed": "120",
+    }
+
+    divider_overrides = {
+        **ZERO_SUPPORT,
+        "wall_loops": "2",
+        "sparse_infill_density": "15%",
+        "outer_wall_speed": "150",
+    }
+
     part_specs = [
         {
             "name": "Zephyr_Dock_Base_Chassis",
             "stl": "zephyr_dock_base.stl",
             "extruder": 1,
-            "overrides": {**TREE_SLIM_PLATE_ONLY, "wall_loops": "4"},
+            "overrides": chassis_overrides,
         },
         {
             "name": "Multi_Cable_Vault_Tub",
             "stl": "multi_cable_tub.stl",
             "extruder": 2,
-            "overrides": {**ZERO_SUPPORT, "wall_loops": "4"},
+            "overrides": vault_overrides,
         },
         {
             "name": "Multi_Cable_Valet_Lid",
             "stl": "multi_cable_lid.stl",
             "extruder": 2,
-            "overrides": {**ZERO_SUPPORT, "wall_loops": "4"},
+            "overrides": vault_overrides,
         },
     ]
     div_names = []
@@ -50,7 +80,7 @@ def main() -> None:
             "tris": dt,
             "source_file": "cable_dividers.stl",
             "extruder": 1,
-            "overrides": {**ZERO_SUPPORT, "wall_loops": "4"},
+            "overrides": divider_overrides,
         })
 
     plates = [
@@ -58,7 +88,7 @@ def main() -> None:
             "plate_id": 1,
             "name": "P1_Ivory_Zephyr_Dock_Chassis",
             "short_title": "Plate 1: Atelier Dock Chassis",
-            "subtitle": "Warm Ivory PLA | 237 x 161 x 108 mm | Tree Slim Arch Feet",
+            "subtitle": "Warm Ivory PLA | 237x161x108 mm | 2 Walls, 5% Gyroid, Tree Slim Feet",
             "auto_items": ["Zephyr_Dock_Base_Chassis"],
             "margin_mm": 8.0,
         },
@@ -66,7 +96,7 @@ def main() -> None:
             "plate_id": 2,
             "name": "P2_Terracotta_Cable_Vault_and_Lid",
             "short_title": "Plate 2: Cable Vault Tub + Lid",
-            "subtitle": "Terracotta Accent PLA | Captive 45° Hinge | 0 Supports",
+            "subtitle": "Terracotta Accent PLA | 3 Walls, 10% Gyroid | Captive 45° Hinge, 0 Supports",
             "auto_items": ["Multi_Cable_Vault_Tub", "Multi_Cable_Valet_Lid"],
             "gap_mm": 14.0,
         },
@@ -80,16 +110,28 @@ def main() -> None:
         },
     ]
 
+    project_overrides = {
+        "print_settings_id": "0.24mm Draft @BBL A1",
+        "layer_height": "0.24",
+        "initial_layer_print_height": "0.24",
+        "wall_loops": "2",
+        "outer_wall_speed": "160",
+        "sparse_infill_density": "5%",
+        "sparse_infill_pattern": "gyroid",
+        "top_shell_layers": "5",
+    }
+
     pack_bambu_3mf(
-        namespace_tag="zephyr_laptop_dock.v30",
+        namespace_tag="zephyr_laptop_dock.v31",
         title="Atelier Tambour & Arch 4-Zone Desk Organizer — Bambu Lab A1 Project",
-        subtitle="3 Color-Grouped Plates | Chassis + Cable Vault + 3x Dividers",
+        subtitle="3 Color-Grouped Plates | Fast 0.24mm Draft | Chassis + Mac Charger Vault + 3x Dividers",
         filaments=FILAMENTS,
         part_specs=part_specs,
         plate_defs=plates,
         parts_dir=PROJECT_DIR,
         out_3mf=os.path.join(PROJECT_DIR, "zephyr_laptop_dock_a1_plates.3mf"),
         out_sheet=os.path.join(PROJECT_DIR, "previews", "a1_3mf_plates_sheet.png"),
+        project_settings_overrides=project_overrides,
     )
 
 

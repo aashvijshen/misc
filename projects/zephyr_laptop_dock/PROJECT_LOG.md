@@ -61,6 +61,9 @@ Verified via [`build_zephyr.py`](file:///usr/local/google/home/aashvij/playgroun
 ---
 
 ## 6. Iteration Log & Learnings
+- **2026-12-06 — Iteration 3.1 (Fast `.3mf` Slicer Profile Optimization — `zephyr_laptop_dock_a1_plates.3mf`)**:
+  - Updated [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/zephyr_laptop_dock/export_3mf.py) and repacked [`zephyr_laptop_dock_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/zephyr_laptop_dock/zephyr_laptop_dock_a1_plates.3mf) after noticing the default object overrides (`wall_loops=4`, `15% gyroid`, `outer_wall_speed=55 mm/s`) forced `14h / 475g` even under `0.28mm Extra Draft`.
+  - Tuned `Zephyr_Dock_Base_Chassis` object overrides to **`wall_loops=2`, `5% gyroid`, `top_shell_layers=5`, `outer_wall_speed=160 mm/s`** (with `0.24mm Draft @BBL A1` project default), keeping `3` walls & `120 mm/s` on the MacBook Cable Vault + Valet Lid for crisp Maker's Mark cartouche & `45°` conical hinge detail.
 - **2026-11-30 — Iteration 3.0 (Full-Width Bookcase Gallery + Streamlined Twin Front Pen Cups)**:
   - Removed the rear pen cup and expanded the S-wave Bookcase Gallery to the full `229.2 × 38.0 mm` span matching the laptop stand directly behind it (with closed left & right bookcase end walls and the signature calligraphic S-wave dip preserved).
   - Replaced the 3-cup pen stand with two spacious `38.1 × 89.4 mm` front cascade-sloped cups (`78.5 → 64.0 mm`), keeping the colonnade arch feet, convex tambour reeding, dual Maker's Marks, and 100% backwards-compatibility with Iteration 2.0's `multi_cable_tub`, `multi_cable_lid`, and `cable_dividers`.
