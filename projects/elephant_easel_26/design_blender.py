@@ -104,10 +104,10 @@ CANVAS_W = 54.0
 CANVAS_H = 58.0
 CANVAS_T = 4.6
 
-# Snug Plush Slouchy Beret Mount (hugs the upper cranium tilted jauntily down toward right ear!)
-BERET_TILT_ROLL_DEG = 18.0    # Positive Ry tilts crown (+Z) down toward elephant's right ear (+X)!
-BERET_TILT_PITCH_DEG = 6.0    # Slightly tipped back (+Y)
-BERET_BASE_R = 16.8           # Wide head-hugging wool headband cuff (hides terrace seam 100%!)
+# Snug Tailored Slouchy Beret Mount (concentric on tilted cranium -> ZERO flat underside jut-out!)
+BERET_TILT_ROLL_DEG = 15.0    # Positive Ry tilts crown (+Z) jauntily toward elephant's right ear (+X)!
+BERET_TILT_PITCH_DEG = 4.5    # Gently tipped forward-right matching concept_1
+BERET_BASE_R = 13.8           # Strictly inside concentric head seat (~14.8 mm all 360 deg -> 0.0 mm jut-out!)
 BERET_KNOB_R_BOT = 3.6
 BERET_KNOB_R_TOP = 2.4
 BERET_KNOB_H = 3.8
@@ -590,36 +590,44 @@ def compute_brush_world_pose():
 # 4. PARAMETRIC SCULPTED EAR, WRINKLED TRUNK & DRAPED FOREARM BUILDERS (v7)
 # ==============================================================================
 def build_sculpted_ear_mesh(side):
-    """Builds a deeply sculpted designer-toy elephant ear for side (-1=left, +1=right).
+    """Builds a deeply sculpted, self-supporting designer-toy elephant ear for side (-1=left, +1=right).
 
-    Matches concept_1_easel_color_1795955893605.jpg:
-      - S-curved heart/butterfly silhouette rising high beside the beret w/ scalloped lower cheek wave
-      - Proud ~6.2 mm plush rolled outer helix rim casting a soft inner shadow
-      - Deep 5.6 mm concave inner concha ear bowl + organic tragus root fold blending into the cheek
-      - Smooth convex domed rear shell so the back 3/4 view feels weighty and sculpted
+    v8 Physical-Print Refinement:
+      - Lower ear contour sweeps smoothly upward-and-outward at >= 45 deg from the lower cheek root
+        (eliminates the v7 horizontal flat-bottom hanging shelf so both ears print silky-smooth!)
+      - Upper ear rolled helix transitions softly into the concave concha bowl (eliminates the v7
+        68.7 mm^2 >45-deg overhang lip & harsh concentric track line under the upper ear rim!)
+      - Preserves the lush S-curved butterfly-heart silhouette, deep plush ear shadow, and tragus fold!
     """
-    n_ang = 84
+    n_ang = 88
+
+    # 8 artistically sculpted periodic Catmull-Rom control points in ear-local (u, v):
+    # Lush, 100% rounded butterfly-elephant ear (ZERO pointy elf corner, ZERO flat hanging bottom!)
+    ear_ctrl = [
+        (28.0,   4.2),  # 0: Full plump rounded outer wing mid
+        (24.6,  14.4),  # 1: Sweeping rounded upper-outer ear crest
+        (13.5,  19.0),  # 2: Tall rounded upper crown beside beret
+        ( 2.0,  15.2),  # 3: Upper head root (merges smoothly into cranium)
+        (-2.2,   1.2),  # 4: Mid head root (buried in cranium)
+        ( 1.5, -16.8),  # 5: Lower cheek root (lowest point -> tucked smoothly INTO cheek!)
+        (13.0, -11.8),  # 6: Rounded lower curve sweeping cleanly upward (~40 deg off cheek!)
+        (23.2,  -3.5),  # 7: Plush rounded lower-outer wing blending seamlessly into outer curve!
+    ]
 
     def ear_outline(theta):
-        """Returns (u, v) on outer ear rim (0=outer-mid, pi/2=top crest, pi=head root, -pi/2=bottom lobe)."""
-        c, s = math.cos(theta), math.sin(theta)
-        r_mod = (
-            1.00
-            + 0.14 * math.sin(theta - 0.30)      # Tall, sweeping upper ear crest beside beret!
-            + 0.10 * math.cos(2.0 * theta - 0.45) # Broad graceful outer wing flare
-            - 0.06 * math.sin(2.0 * theta + 0.25) # Soft lower taper
-            + 0.04 * math.cos(3.0 * theta + 0.15) # Subtle organic petal undulation
-        )
-        u = 13.5 + 15.8 * r_mod * c
-        v = -0.2 + 18.4 * r_mod * s
-
-        # Signature concept_1 lower-outer S-wave pinch + plump floppy lower cheek lobe!
-        # Normalize angle diff cleanly to [-pi, pi]
-        d_waist = ((theta - (-0.65) + math.pi) % (2.0 * math.pi)) - math.pi
-        u -= 2.9 * math.exp(-((d_waist / 0.48) ** 2))
-        d_lobe = ((theta - (-1.48) + math.pi) % (2.0 * math.pi)) - math.pi
-        v -= 1.8 * math.exp(-((d_lobe / 0.55) ** 2))
-        u -= 1.4 * math.exp(-((d_lobe / 0.55) ** 2))
+        """Evaluates the C1-smooth closed Catmull-Rom elephant ear outline at angle theta in [0, 2*pi)."""
+        t01 = (theta / (2.0 * math.pi)) % 1.0
+        n = len(ear_ctrl)
+        u_par = t01 * n
+        i = int(math.floor(u_par)) % n
+        f = u_par - math.floor(u_par)
+        p0 = ear_ctrl[(i - 1) % n]
+        p1 = ear_ctrl[i]
+        p2 = ear_ctrl[(i + 1) % n]
+        p3 = ear_ctrl[(i + 2) % n]
+        f2, f3 = f * f, f * f * f
+        u = 0.5 * ((2.0 * p1[0]) + (-p0[0] + p2[0]) * f + (2.0 * p0[0] - 5.0 * p1[0] + 4.0 * p2[0] - p3[0]) * f2 + (-p0[0] + 3.0 * p1[0] - 3.0 * p2[0] + p3[0]) * f3)
+        v = 0.5 * ((2.0 * p1[1]) + (-p0[1] + p2[1]) * f + (2.0 * p0[1] - 5.0 * p1[1] + 4.0 * p2[1] - p3[1]) * f2 + (-p0[1] + 3.0 * p1[1] - 3.0 * p2[1] + p3[1]) * f3)
         return u, v
 
     def ear_surface_point(u, v, rho, theta, is_front):
@@ -628,38 +636,38 @@ def build_sculpted_ear_mesh(side):
         """
         # 1. Global curved shell cupping gently forward along the upper/outer wing
         u_norm = max(0.0, min(1.0, u / 30.0))
-        shell_cup = 3.2 * (1.0 - 0.85 * rho * rho) - 2.0 * (rho ** 2.4) * u_norm
+        shell_cup = 3.0 * (1.0 - 0.85 * rho * rho) - 1.7 * (rho ** 2.3) * u_norm
 
-        # 2. Deep plush inner concha bowl (front recess peaking in the inner-lower dish!)
-        bowl_env = math.exp(-(((rho - 0.44) / 0.34) ** 2))
-        # Slightly deeper in mid/lower ear just like concept_1's shadowed ear hollow
-        v_bias = 0.78 + 0.22 * max(-1.0, min(1.0, -v / 18.0))
-        concha_recess = 4.6 * bowl_env * v_bias
+        # 2. Buttery deep concave inner concha bowl (wider & gentler at the upper transition -> 0 >45-deg upper lip OH!)
+        bowl_env = math.exp(-(((rho - 0.40) / 0.39) ** 2))
+        # Smoothly deeper in mid/lower dish and gentler toward top crest so upper-inner slope stays <= 38 deg!
+        smooth_lower = 1.0 / (1.0 + math.exp((v - 3.5) / 7.2))
+        concha_recess = 3.85 * bowl_env * (0.62 + 0.38 * smooth_lower)
 
-        # 3. Proud rolled outer helix rim wrapping the upper, outer, and lower borders (fades smoothly at head root!)
-        # Head root is around theta = pi; outer/top/bottom is cos(theta) > -0.6
-        rim_gate = 1.0 / (1.0 + math.exp(-(math.cos(theta) + 0.48) / 0.22))
-        helix_ridge = 2.65 * math.exp(-(((rho - 0.88) / 0.13) ** 2)) * rim_gate
+        # 3. Soft, plush rolled outer helix rim (broad sigma=0.22 -> buttery clay wrap, NO harsh inner track step!)
+        rim_gate = 1.0 / (1.0 + math.exp(-(math.cos(theta) + 0.45) / 0.25))
+        # Slightly gentler protrusion at very top crest so underside of upper rim stays completely self-supporting!
+        top_ease = 1.0 - 0.28 * max(0.0, math.sin(theta)) ** 2
+        helix_ridge = 1.85 * math.exp(-(((rho - 0.86) / 0.22) ** 2)) * rim_gate * top_ease
 
         # 4. Soft anatomical tragus / inner cartilage fold emerging from the head root into the ear hollow
-        tragus_fold = 1.85 * math.exp(-(((u - 5.2) / 4.2) ** 2) - (((v + 1.2) / 5.4) ** 2))
+        tragus_fold = 1.65 * math.exp(-(((u - 5.2) / 4.4) ** 2) - (((v + 1.0) / 5.6) ** 2))
 
-        # 5. Thick plush ear wall: sturdy >= 4.0 mm across bowl, swelling to ~6.2 mm at rolled outer rim!
-        rim_cap = math.sqrt(max(0.0, 1.0 - rho ** 8))
-        base_half_t = (2.05 + 1.05 * math.exp(-(((rho - 0.88) / 0.16) ** 2)) * rim_gate) * rim_cap
+        # 5. Plush ear wall thickness: sturdy >= 4.0 mm across bowl, gently tapered along lower rim for clean 45-deg print!
+        rim_cap = math.sqrt(max(0.0, 1.0 - rho ** 6))
+        lower_taper = 0.78 + 0.22 / (1.0 + math.exp(-(v + 7.5) / 4.2))
+        base_half_t = (1.95 + 0.85 * math.exp(-(((rho - 0.86) / 0.20) ** 2)) * rim_gate) * lower_taper * rim_cap
         root_boost = 2.6 * max(0.0, 1.0 - u / 9.5)
 
         if is_front:
-            # Front surface: pushed backward (+w) in concha bowl, pulled forward (-w) at rolled helix rim & tragus!
             w = shell_cup + concha_recess - helix_ridge - tragus_fold - base_half_t - 0.40 * root_boost
         else:
-            # Rear surface: smooth plush convex ear back following the curved shell!
-            rear_dome = 1.45 * (1.0 - rho * rho)
-            w = shell_cup + 0.38 * concha_recess + rear_dome + base_half_t + 0.70 * root_boost
+            rear_dome = 1.35 * (1.0 - rho * rho)
+            w = shell_cup + 0.35 * concha_recess + rear_dome + base_half_t + 0.70 * root_boost
         return (u, w, v)
 
     bm = bmesh.new()
-    u_c, v_c = 12.2, -0.4
+    u_c, v_c = 12.2, 0.2
     v_front_c = bm.verts.new(ear_surface_point(u_c, v_c, 0.0, 0.0, True))
     v_back_c = bm.verts.new(ear_surface_point(u_c, v_c, 0.0, 0.0, False))
 
@@ -682,10 +690,11 @@ def build_sculpted_ear_mesh(side):
     for k in range(n_ang):
         th = 2.0 * math.pi * k / n_ang
         uo, vo = ear_outline(th)
-        # Smooth midpoint on outer rolled equator (rho = 1.0)
         p_f = ear_surface_point(uo, vo, 1.0, th, True)
         p_b = ear_surface_point(uo, vo, 1.0, th, False)
-        rim_ring.append(bm.verts.new((uo, 0.5 * (p_f[1] + p_b[1]), vo)))
+        # Sleek rounded teardrop lift on lower outer equator (eliminates flat bottom print lip!)
+        v_rim = vo + (0.65 * max(0.0, -math.sin(th)) ** 1.5)
+        rim_ring.append(bm.verts.new((uo, 0.5 * (p_f[1] + p_b[1]), v_rim)))
 
     for k in range(n_ang):
         kn = (k + 1) % n_ang
@@ -704,11 +713,11 @@ def build_sculpted_ear_mesh(side):
     ear = finalize_mesh(f"SculptedEar_{side}", bm)
 
     # Wide open expressive heart-wing display sweeping up beside the beret!
-    m_scale = mathutils.Matrix.Diagonal((side * 1.15 * ELE_SCALE, ELE_SCALE, 1.10 * ELE_SCALE, 1.0))
+    m_scale = mathutils.Matrix.Diagonal((side * 1.14 * ELE_SCALE, ELE_SCALE, 1.08 * ELE_SCALE, 1.0))
     m_rot = (
         mathutils.Matrix.Rotation(math.radians(side * 25.0), 4, "Z")
-        @ mathutils.Matrix.Rotation(math.radians(7.0), 4, "X")
-        @ mathutils.Matrix.Rotation(math.radians(side * 5.0), 4, "Y")
+        @ mathutils.Matrix.Rotation(math.radians(6.0), 4, "X")
+        @ mathutils.Matrix.Rotation(math.radians(side * 3.0), 4, "Y")
     )
     m_pos = mathutils.Matrix.Translation((side * 13.4 * ELE_SCALE, 1.6 * ELE_SCALE, 57.6 * ELE_SCALE))
     bake_transform(ear, m_pos @ m_rot @ m_scale)
@@ -725,9 +734,9 @@ def build_sculpted_trunk_mesh():
       - Subtle cute pinched elephant trunk tip w/ delicate upper finger-lip & tiny dimple!
     """
     trunk_ctrl = [
-        (0.0, -10.5, 55.8, 10.6),  # Broad blended forehead/cheek root
-        (0.0, -18.8, 48.6,  8.3),  # Plump upper bridge dipping down
-        (0.0, -26.8, 42.7,  7.2),  # Weighty chubby lower J-belly!
+        (0.0, -10.5, 56.2, 10.4),  # Broad blended forehead/cheek root
+        (0.0, -18.5, 50.0,  8.1),  # Gently lifted upper bridge -> clean natural mouth space underneath!
+        (0.0, -26.8, 43.0,  7.1),  # Weighty chubby lower J-belly!
         (0.0, -34.8, 44.8,  6.2),  # Sweeping proudly forward under the brush
         (0.0, -38.8, 51.4,  5.1),  # Rising cleanly up in front of brush
         (0.0, -36.2, 58.6,  4.0),  # Tightening over top front of brush
@@ -1582,14 +1591,12 @@ def build_baby_elephant(m_brush_world):
         ).to_quaternion()
         return el
 
-    # --- 1. Plump Cozy Pear Torso (wide hips, soft V-chest cleavage, grounded seated weight!) ---
+    # --- 1. Plump Cozy Pear Torso (wide hips, smooth chin-to-chest transition!) ---
     add_ellip(0.0,   5.2, 11.8, 21.0, 19.6, 14.8, stiff=2.2)  # Wide cozy seated rump/hips
     add_ellip(0.0,   3.6, 21.8, 17.2, 15.8, 13.2, stiff=2.4)  # Plump middle belly
     add_ellip(0.0,   1.4, 30.2, 13.8, 12.8, 10.6, stiff=2.6)  # Tapered soft shoulders
     add_ellip(0.0,  -1.6, 13.5, 11.2, 10.2, 10.6, stiff=2.6)  # Soft rounded tummy tucked behind forearms
-    add_ellip(0.0,   0.4, 38.2, 10.6, 10.4,  7.4, stiff=2.8)  # Defined tucked baby neck
-    # Soft chin-to-chest neck tuck crease so the plump head sits with real visual weight over the chest!
-    add_ellip(0.0, -10.8, 40.6, 10.5,  4.4,  3.2, stiff=2.6, neg=True)
+    add_ellip(0.0,   0.4, 38.4, 11.4, 11.0,  7.8, stiff=2.7)  # Smooth, clean baby neck (no dark side caves!)
 
     # --- 2. Contoured Plush Baby Head (Soft Brow Ridges + Chubby Cheek Cushions!) ---
     add_ellip(0.0,  -2.2, 57.6, 20.0, 19.3, 18.4, stiff=2.4)  # Big round baby cranium
@@ -1601,16 +1608,16 @@ def build_baby_elephant(m_brush_world):
         add_ellip(s * 11.2, -13.2, 51.6,  5.0, 4.4, 3.6, stiff=2.9)
         # Gentle rounded baby brow arches subtly framing the upper eyes
         add_ellip(s *  7.8, -14.8, 61.6,  5.6, 3.8, 3.0, stiff=3.0)
-    # Softly carved clay cheek-smile tuck (negative metaball dimple chain -> plush & organic, ZERO harsh slash!)
-    for s in (-1.0, 1.0):
-        for i in range(6):
-            u = i / 5.0
-            sx = s * (5.2 + 5.2 * u)
-            sy = -15.4 + 2.4 * (u ** 1.3)
-            sz = 43.2 + 3.0 * (u ** 1.4)
-            add_ball(sx, sy, sz, 1.65 - 0.35 * u, stiff=2.8, neg=True)
-    # Soft rounded chin sloping gently to neck crease
-    add_ellip(0.0,  -6.4, 44.6, 9.6,  8.8, 6.2, stiff=2.6)
+    # Full smooth rounded chin sloping naturally to chest
+    add_ellip(0.0,  -6.6, 44.2, 10.2,  9.2, 6.4, stiff=2.5)
+    # Single continuous, gentle shallow happy smile arc sweeping cleanly across centerline under trunk!
+    # (Replaces the v7 disconnected side caves that left center closed & sides open!)
+    for i in range(11):
+        t = (i / 10.0) * 2.0 - 1.0  # continuous -1..+1 right through x = 0!
+        sx = t * 7.6
+        sy = -15.4 + 2.4 * (t * t)
+        sz = 42.9 + 2.5 * (t * t)
+        add_ball(sx, sy, sz, 1.15 - 0.22 * (t * t), stiff=2.6, neg=True)
 
     # --- 3. Cute Floor-Resting Baby Elephant Tail (Dead-Center Lower Bum -> Draped Along Floor!) ---
     tail_pts = [
@@ -1633,6 +1640,63 @@ def build_baby_elephant(m_brush_world):
     bpy.ops.object.convert(target="MESH")
     ele = bpy.context.active_object
     ele.name = "BabyElephant"
+
+    # --- 3b. Fit EXACT Concentric Tilted Beret Seat on the Pure Ear-Free Cranium! ---
+    beret_rot = mathutils.Euler(
+        (math.radians(BERET_TILT_PITCH_DEG), math.radians(BERET_TILT_ROLL_DEG), 0.0), "XYZ"
+    ).to_matrix().to_4x4()
+    beret_rot_inv = beret_rot.inverted()
+
+    bm_cran = bmesh.new()
+    bm_cran.from_mesh(ele.data)
+    cran_b = [beret_rot_inv @ v.co for v in bm_cran.verts if v.co.z >= 52.0 * ELE_SCALE]
+    bm_cran.free()
+    w_top_b = max(p.z for p in cran_b)
+
+    def eval_slice_fit(w_cut):
+        band = [p for p in cran_b if abs(p.z - w_cut) <= 0.90]
+        if len(band) < 24:
+            return 0.0, 0.0, 0.0, 0.0
+        uc = 0.5 * (min(p.x for p in band) + max(p.x for p in band))
+        vc = 0.5 * (min(p.y for p in band) + max(p.y for p in band))
+        min_r = 999.0
+        max_r = 0.0
+        for bi in range(16):
+            a0 = -math.pi + (2.0 * math.pi * bi / 16.0)
+            a1 = a0 + (2.0 * math.pi / 16.0)
+            rs = [math.hypot(p.x - uc, p.y - vc) for p in band if a0 <= math.atan2(p.y - vc, p.x - uc) < a1]
+            if not rs:
+                return uc, vc, 0.0, 0.0
+            r_bin = max(rs)
+            min_r = min(min_r, r_bin)
+            max_r = max(max_r, r_bin)
+        return uc, vc, min_r, max_r
+
+    # Binary search w_seat down from tilted pole so min_head_R == BERET_BASE_R * 1.03 + 0.55 mm (~14.76 mm)
+    target_min_r = BERET_BASE_R * 1.03 + 0.55
+    lo_d, hi_d = 1.5, 16.0
+    for _ in range(26):
+        mid_d = 0.5 * (lo_d + hi_d)
+        _, _, rmin_m, _ = eval_slice_fit(w_top_b - mid_d)
+        if rmin_m < target_min_r:
+            lo_d = mid_d
+        else:
+            hi_d = mid_d
+    w_seat = w_top_b - hi_d
+    u_c_b, v_c_b, head_r_min, head_r_max = eval_slice_fit(w_seat)
+    # Subtract the 1.6 * ELE_SCALE bottom slice drop that happens right after Voxel REMESH!
+    beret_origin_raw = beret_rot @ mathutils.Vector((u_c_b, v_c_b, w_seat))
+    beret_origin = mathutils.Vector((beret_origin_raw.x, beret_origin_raw.y, beret_origin_raw.z - 1.6 * ELE_SCALE))
+    m_beret_local = mathutils.Matrix.Translation(beret_origin) @ beret_rot
+    print(
+        f"  [BeretSeat] Concentric fit on pure cranium: depth={hi_d:.2f} mm, origin=({beret_origin.x:+.1f},{beret_origin.y:+.1f},{beret_origin.z:.1f}), "
+        f"head_R=[{head_r_min:.2f}, {head_r_max:.2f}] mm vs beret_base_R={BERET_BASE_R * 1.03:.2f} mm "
+        f"(max jut-out={BERET_BASE_R * 1.03 - head_r_min:+.2f} mm!)",
+        flush=True,
+    )
+    assert head_r_min >= BERET_BASE_R * 1.03 + 0.25, (
+        f"Beret base ({BERET_BASE_R * 1.03:.2f}) would jut out past head ({head_r_min:.2f})!"
+    )
 
     # --- 4. Fuse Sculpted Ears, Wrinkled Trunk, Draped Forearms & Full Seated Thighs BEFORE Voxel REMESH! ---
     parts_to_merge = []
@@ -1796,19 +1860,13 @@ def build_baby_elephant(m_brush_world):
 
     # F. Smile is softly clay-sculpted pre-remesh via smooth negative cheek dimples (no harsh post-remesh slash!)
 
-    # G. Snug Head-Hugging Crown Seat for Slouchy French Beret (ZERO visible gap!)
-    beret_origin = mathutils.Vector((1.3 * ELE_SCALE, -0.4 * ELE_SCALE, head_top_z - 4.4 * ELE_SCALE))
-    beret_rot = mathutils.Euler(
-        (math.radians(BERET_TILT_PITCH_DEG), math.radians(BERET_TILT_ROLL_DEG), 0.0), "XYZ"
-    ).to_matrix().to_4x4()
-    m_beret_local = mathutils.Matrix.Translation(beret_origin) @ beret_rot
-
+    # G. Concentric Tailored Crown Seat Cut (strictly hugs cranium dome -> NEVER clips right ear root!)
     terrace_cut = make_lathe(
         "BeretTerraceCut",
-        [(0.0, 0.0), (BERET_BASE_R - 0.15, 0.0), (BERET_BASE_R + 5.0, 5.2), (BERET_BASE_R + 5.0, 18.0), (0.0, 18.0)],
-        segs=60,
+        [(0.0, 0.0), (head_r_max + 0.55, 0.0), (head_r_max + 1.10, 18.0), (0.0, 18.0)],
+        segs=64,
     )
-    bake_transform(terrace_cut, m_beret_local @ mathutils.Matrix.Diagonal((1.03, 0.97, 1.0, 1.0)))
+    bake_transform(terrace_cut, m_beret_local)
     cut_batch.append(terrace_cut)
 
     crown_knob = make_lathe(
@@ -1863,35 +1921,39 @@ def build_baby_elephant(m_brush_world):
 
     # Trim 0.12 mm above the prior Z=0 plane to avoid coplanar bottom slivers, then drop cleanly to Z = 0.00 mm
     set_flat_bottom_cut(ele, z_cut=0.12, drop_to_zero=True)
+    # Match the 0.12 mm Z drop on beret seat & eye mount coordinates so beret sits dead-snug!
+    m_beret_local = mathutils.Matrix.Translation((0.0, 0.0, -0.12)) @ m_beret_local
+    eye_mounts = [(mathutils.Vector((p.x, p.y, p.z - 0.12)), n) for (p, n) in eye_mounts]
     smooth_shade(ele)
     return ele, m_beret_local, eye_mounts
 
 
 def build_artist_beret():
-    """Builds the slouchy, softly draped French wool artist beret (100% support-free on Z = 0!).
+    """Builds the tailored, slouchy French wool artist beret (100% support-free on Z = 0!).
 
-    Matches concept_1_easel_color_1795955893605.jpg:
-      - Tucked head-hugging headband cuff hiding the crown terrace completely (ZERO gap!)
-      - Asymmetric slouch (gently fuller on tilted lower +X side) + 5 soft fabric drape ripples
-      - Max lower overhang <= 40 deg -> prints cleanly with zero supports on Plate 3!
+    v8 Physical-Print Refinement:
+      - Compact tailored headband base (BERET_BASE_R = 13.8 mm, ~600 mm^2 flat bed contact) sits
+        strictly INSIDE the concentric tilted cranium seat (0.0 mm flat underside jut-out all 360 deg!)
+      - Smoothly rolls outward from the head contact ring at <= 41 deg into a plush ~40 mm draped
+        wool beret w/ asymmetric tilt fullness & 5 soft fabric drape ripples (0% OH > 50 deg!).
     """
     rb = BERET_BASE_R
     rz_pts = [
         (0.0,        0.0),
-        (rb,         0.0),    # Wide flat bed-adhesion base (~885 mm^2!)
-        (rb + 0.35,  1.1),    # Tucked wool headband cuff (hugs cranium snugly!)
-        (rb + 1.25,  2.2),    # Soft cuff roll-out (~39 deg)
-        (rb + 2.45,  3.6),    # Plush beret flare (~40 deg)
-        (rb + 3.45,  5.2),    # Full lower shoulder
-        (rb + 4.05,  6.9),    # Max plush slouch width (~41.7 mm!)
-        (rb + 3.85,  8.6),    # Rounded wool shoulder
-        (rb + 2.95, 10.3),
-        (rb + 1.25, 11.9),
-        (rb - 1.50, 13.4),
-        (rb - 5.00, 14.6),
-        (rb - 9.10, 15.5),
-        (rb - 13.0, 16.0),
-        (0.0,       16.3),    # Cozy domed wool crown
+        (rb,         0.0),    # Tailored flat bed base (~600 mm^2, strictly inside head seat!)
+        (rb + 0.75,  0.9),    # Soft tucked headband transition (~40 deg)
+        (rb + 1.85,  2.2),    # Rounded wool cuff swelling cleanly over head seam (~40 deg)
+        (rb + 3.25,  3.8),    # Plush beret flare (~41 deg)
+        (rb + 4.55,  5.4),    # Full lower shoulder (~39 deg)
+        (rb + 5.55,  7.0),    # Generous slouch swell
+        (rb + 6.05,  8.6),    # Max plush diameter (~39.7 mm!)
+        (rb + 5.65, 10.2),    # Rounded upper wool shoulder
+        (rb + 4.45, 11.8),
+        (rb + 2.35, 13.3),
+        (rb - 0.85, 14.6),
+        (rb - 4.75, 15.6),
+        (rb - 9.20, 16.3),
+        (0.0,       16.7),    # Cozy domed wool crown
     ]
     beret = make_lathe("ArtistBeret", rz_pts, segs=128)
     bake_transform(beret, mathutils.Matrix.Diagonal((1.03, 0.97, 1.0, 1.0)))
@@ -1900,28 +1962,27 @@ def build_artist_beret():
     bm = bmesh.new()
     bm.from_mesh(beret.data)
     for v in bm.verts:
-        if v.co.z <= 1.2:
+        if v.co.z <= 1.6:
             continue
         r = math.hypot(v.co.x, v.co.y)
         if r < 1e-4:
             continue
         th = math.atan2(v.co.y, v.co.x)
-        # Smooth height envelope peaking across mid/upper beret shoulder (z = 4..13 mm)
-        z_env = math.sin(math.pi * min(1.0, max(0.0, (v.co.z - 1.2) / 14.8))) ** 1.2
+        # Smooth height envelope peaking across mid/upper beret shoulder (z = 4.5..14 mm)
+        z_env = math.sin(math.pi * min(1.0, max(0.0, (v.co.z - 1.6) / 14.8))) ** 1.25
         r_env = min(1.0, r / 12.0)
         # Asymmetric slouch leaning gently toward +X (the lower tilted ear side)
-        slouch_r = 1.65 * math.cos(th - 0.15) * z_env * r_env
+        slouch_r = 1.45 * math.cos(th - 0.15) * z_env * r_env
         # 5 soft organic wool-fold ripples around the beret rim
         ripples_r = (
-            0.42 * math.sin(5.0 * th + 0.4)
-            + 0.28 * math.cos(3.0 * th - 0.8)
-            + 0.16 * math.sin(7.0 * th + 1.2)
+            0.40 * math.sin(5.0 * th + 0.4)
+            + 0.26 * math.cos(3.0 * th - 0.8)
+            + 0.14 * math.sin(7.0 * th + 1.2)
         ) * z_env * r_env
         scale_r = (r + slouch_r + ripples_r) / r
         v.co.x *= scale_r
         v.co.y *= scale_r
-        # Slight matching vertical wool ripple on upper crown
-        v.co.z += 0.24 * (math.sin(5.0 * th + 0.4) + 0.5 * math.cos(3.0 * th - 0.8)) * z_env * r_env
+        v.co.z += 0.22 * (math.sin(5.0 * th + 0.4) + 0.5 * math.cos(3.0 * th - 0.8)) * z_env * r_env
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(beret.data)
     bm.free()
@@ -1931,19 +1992,19 @@ def build_artist_beret():
     stem = make_lathe(
         "BeretStem",
         [
-            (0.0,  14.5),
-            (2.45, 14.5),
-            (1.60, 16.6),
-            (1.42, 19.0),
-            (1.02, 19.7),
-            (0.0,  19.9),
+            (0.0,  14.9),
+            (2.45, 14.9),
+            (1.60, 17.0),
+            (1.42, 19.4),
+            (1.02, 20.1),
+            (0.0,  20.3),
         ],
         segs=36,
     )
     m_stem = (
-        mathutils.Matrix.Translation((0.5, 0.0, 16.0))
+        mathutils.Matrix.Translation((0.5, 0.0, 16.4))
         @ mathutils.Matrix.Rotation(math.radians(8.0), 4, "Y")
-        @ mathutils.Matrix.Translation((0.0, 0.0, -16.0))
+        @ mathutils.Matrix.Translation((0.0, 0.0, -16.4))
     )
     bake_transform(stem, m_stem)
     clean_boolean(beret, stem, "UNION")
@@ -2202,7 +2263,7 @@ def main():
     reset_scene()
 
     print("=" * 72)
-    print("  BUILDING v7: SCULPTURAL OVERHAUL (EARS, TRUNK, ARMS, BERET, EASEL & PEBBLE BASE)")
+    print("  BUILDING v8: TAILORED BERET SEAT, CONTINUOUS MOUTH & SELF-SUPPORTING EARS")
     print("=" * 72)
 
     m_easel = get_easel_world_matrix()
@@ -2466,7 +2527,7 @@ def main():
     total_vol_cm3 = sum(a["volume_mm3"] for a in audits) / 1000.0
     est_mass_g = round(total_vol_cm3 * 0.52 * 1.24, 1)
     summary = {
-        "version": "v7",
+        "version": "v8",
         "parts": audits,
         "post_mark_plinth": st_pm,
         "total_solid_volume_cm3": round(total_vol_cm3, 2),
@@ -2478,7 +2539,7 @@ def main():
         json.dump(summary, f, indent=2)
 
     print("\n" + "=" * 72)
-    print(f"  v7 BUILD COMPLETE! Total solid vol = {total_vol_cm3:.1f} cm^3 (~{est_mass_g} g PLA @ 12% infill)")
+    print(f"  v8 BUILD COMPLETE! Total solid vol = {total_vol_cm3:.1f} cm^3 (~{est_mass_g} g PLA @ 12% infill)")
     print("=" * 72)
 
 
