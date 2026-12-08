@@ -69,6 +69,12 @@ def main() -> None:
             "extruder": 2,
             "overrides": vault_overrides,
         },
+        {
+            "name": "Retrofit_Snap_Catch_Post",
+            "stl": "retrofit_catch_post.stl",
+            "extruder": 2,
+            "overrides": {**ZERO_SUPPORT, "wall_loops": "4", "sparse_infill_density": "100%", "outer_wall_speed": "100"},
+        },
     ]
     div_names = []
     for i, (dv, dt) in enumerate(div_shells, start=1):
@@ -95,10 +101,10 @@ def main() -> None:
         {
             "plate_id": 2,
             "name": "P2_Terracotta_Cable_Vault_and_Lid",
-            "short_title": "Plate 2: Cable Vault Tub + Lid",
-            "subtitle": "Terracotta Accent PLA | 3 Walls, 10% Gyroid | Captive 45° Hinge, 0 Supports",
-            "auto_items": ["Multi_Cable_Vault_Tub", "Multi_Cable_Valet_Lid"],
-            "gap_mm": 14.0,
+            "short_title": "Plate 2: Cable Vault Tub + Snap-Latch Lid (+ Retrofit Post)",
+            "subtitle": "Terracotta PLA | 1.75mm Filament Hinge + XY-Flex Snap-Latch | 0 Supports",
+            "auto_items": ["Multi_Cable_Vault_Tub", "Multi_Cable_Valet_Lid", "Retrofit_Snap_Catch_Post"],
+            "gap_mm": 12.0,
         },
         {
             "plate_id": 3,
@@ -122,9 +128,9 @@ def main() -> None:
     }
 
     pack_bambu_3mf(
-        namespace_tag="zephyr_laptop_dock.v31",
-        title="Atelier Tambour & Arch 4-Zone Desk Organizer — Bambu Lab A1 Project",
-        subtitle="3 Color-Grouped Plates | Fast 0.24mm Draft | Chassis + Mac Charger Vault + 3x Dividers",
+        namespace_tag="zephyr_laptop_dock.v40",
+        title="Atelier Tambour & Arch 4-Zone Desk Organizer — Bambu Lab A1 Project (v4.0)",
+        subtitle="3 Color-Grouped Plates | 1.75mm Filament Hinge + XY-Flex Snap-Latch | 0.24mm Draft",
         filaments=FILAMENTS,
         part_specs=part_specs,
         plate_defs=plates,

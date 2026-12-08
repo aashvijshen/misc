@@ -1,42 +1,37 @@
 #!/usr/bin/env python3
-"""Parametric FreeCAD 3D Builder & Kinematic Verifier for `zephyr_laptop_dock` (Iteration 3.0).
+"""Parametric FreeCAD 3D Builder & Kinematic Verifier for `zephyr_laptop_dock` (Iteration 4.0).
 
 "Atelier Tambour & Arch" — 4-Zone Stepped Desk Organizer (Full-Width Front-Facing Laptop Stand +
-Full-Width S-Wave Bookcase Gallery + Mac-Charger-Ready Removable Tambour Cable Vault + Twin Front
-Cascade Pen & Brush Holders), engineered for the Bambu Lab A1 (0.40 mm nozzle, 0.42 mm line width):
+Full-Width S-Wave Bookcase Gallery + Mac-Charger-Ready Removable Tambour Cable Vault w/ Filament-Pin
+Barrel Hinge & Positive XY-Flex Snap-Latch + Twin Front Cascade Pen & Brush Holders):
 
   1. `zephyr_dock_base.FCStd` / `.stl` (237.2 x 161.2 x 108.0 mm, prints flat on Z=0):
-     - BACK ROW: Crowned front-facing vertical laptop stand (19.0 mm clear slot, open ends above
-       Z=28 mm so 13"/14"/16" laptops face straight toward the user).
-     - FULL-WIDTH MIDDLE ROW: Sweeping S-wave bookcase & notebook gallery (229.2 x 38.0 mm clear —
-       matches the full width of the laptop stand with closed left/right bookcase end walls!).
-     - FRONT-LEFT: Open-front recessed docking deck (Z=4.6 mm floor + left alignment curb) for the
-       removable Mac-Charger Cable Vault (100% compatible with Iteration 2.0 vault parts!).
-     - FRONT-RIGHT: Streamlined twin cascade-sloped Pen & Brush Holders (2x 38.1 x 89.4 mm deep cups,
-       78.5 -> 64.0 mm ergonomic slope, 10-14 capacity), wrapped in convex Mid-Century tambour reeding
-       & elevated on floating colonnade arch feet.
+     - BACK ROW: Crowned front-facing vertical laptop stand (19.0 mm clear slot, open ends above Z=28 mm).
+     - FULL-WIDTH MIDDLE ROW: Sweeping S-wave bookcase & notebook gallery (229.2 x 38.0 mm clear).
+     - FRONT-LEFT: Open-front recessed docking deck (Z=4.6 mm floor + left alignment curb).
+     - FRONT-RIGHT: Streamlined twin cascade-sloped Pen & Brush Holders (2x 38.1 x 89.4 mm deep cups),
+       wrapped in convex tambour reeding & elevated on floating colonnade arch feet.
      - Maker's Mark: Subtractive deboss (`26.0 x 0.40 mm`) on the flat `Z=0` underside.
 
-  2. `multi_cable_tub.FCStd` / `.stl` (145.6 x 91.0 x 54.0 mm outer / 141.4 x 86.8 x 51.4 mm clear):
-     - Holds Apple 70W, 96W, or 140W MacBook USB-C power brick (with AC duckhead plug attached)
-       PLUS a coiled 2m braided MagSafe 3 cord — OR up to 4-6 separate cables!
-     - Lower convex Mid-Century tambour reed belt (Z=7..31 mm) with 45-deg self-supporting ramps.
-     - Upper smooth front frieze bearing the Maker's Mark `cartouche` medallion (`24.0 x 0.60 mm`).
-     - 3 pairs of vertical slide-in divider tracks (`X = -34, 0, +34 mm`), rear cord-exit slot,
-       and left-edge 45-deg conical hinge sockets.
+  2. `multi_cable_tub.FCStd` / `.stl` (145.6 x 91.0 x 60.8 mm outer / 141.4 x 86.8 x 51.4 mm clear):
+     - Holds Apple 70W, 96W, or 140W MacBook USB-C power brick + AC plug + coiled 2m MagSafe 3 cord.
+     - True 1.75 mm Filament-Pin Barrel Hinge ears (`Ø 2.10 mm` teardrop bore, `|Y| = 17.05..26.50 mm`).
+     - Rigid 45-deg barbed Snap-Catch Post at front-right (`X = +47.5 mm`) + 2 anti-wiggle rim lugs.
+     - Lower convex tambour reeding + upper front frieze Maker's Mark `cartouche` (`24.0 x 0.60 mm`).
 
   3. `multi_cable_lid.FCStd` / `.stl` (145.6 x 91.0 x 10.5 mm, prints flat on Z=0, 0 supports):
-     - Flat 3.0 mm solid underside deck + 7.5 mm deep sunken EDC valet dish on top (AirPods, dongles, rings).
-     - Captive left-edge 45-deg conical hinge pins (`0 deg` closed <-> `108 deg` wide open leftward,
-       clearing tall books standing right behind it!) + right-edge finger-lift tab.
+     - Flat 3.0 mm solid underside deck + 7.5 mm deep sunken EDC valet dish on top.
+     - 1.75 mm Filament-Pin center knuckle (`|Y| <= 16.80 mm`, `Ø 2.10 mm` teardrop bore; 1:1 backwards-
+       compatible with Iteration 3.0 tubs after drilling `Ø 2.0 mm` through the existing hinge ears!).
+     - Front-Right XY-Plane Horizontal-Flex Snap-Latch Clasp + Thumb-Release Tab (locks positively
+       against springy coiled cables with 0.65 mm mechanical undercut & zero layer-line delamination).
+     - Matching underside anti-wiggle locator pockets (zero 2D lid drift).
 
-  4. `cable_dividers.FCStd` / `.stl` (3 identical interchangeable 1.68 mm scalloped slide-in cards):
-     - Insert just the `+34 mm` divider for Mac Brick + MagSafe Cord mode, center-only for 2 jumbo bays,
-       or all 3 for 4 standard cable bays!
+  4. `cable_dividers.FCStd` / `.stl` (3 interchangeable 1.68 mm scalloped slide-in cards) +
+     `retrofit_catch_post.stl` (optional <1g glue-on catch post for upgrading already-printed v3.0 tubs!).
 
   5. `model.FCStd` / `.stl`:
-     - Full 6-body standing assembly verified with 0.000000 mm^3 OpenCASCADE Boolean interference
-       across all static pairs AND lid-hinge, vault-removal, and divider-slide kinematic sweeps!
+     - Full 6-body standing assembly verified with 0.000000 mm^3 OpenCASCADE Boolean interference!
 """
 
 import argparse
@@ -97,15 +92,21 @@ TUB_FLOOR_Z = 2.60
 VAULT_CX = -41.20                 # World X center -> base spans [-114.00 .. +31.60] (1.0mm clear left curb, 1.4mm clear pen wall!)
 VAULT_CY = -34.20                 # World Y center -> base spans [-79.70 .. +11.30] (1.5mm clear book wall, flush front!)
 
-# Left-Edge Captive Book-Cover Hinge (Vault-Local Coords; swings 0..108 deg LEFTWARD, clearing tall books!)
+# Left-Edge 1.75 mm Filament-Pin Barrel Hinge (Vault-Local Coords; 1:1 axis match with v3.0 tubs!)
 LID_RIM_Z = TUB_H + 0.35          # 54.35 mm (0.35 mm axial gap above tub rim)
 LID_H = 10.50                     # Flat 3.0mm base deck + 7.5mm sunken EDC valet dish on top!
-HINGE_R = 3.00
-HINGE_LOCAL_X = -VAULT_W / 2.0 - 1.20   # -74.00 mm (just outside -X wall -72.80 mm)
-HINGE_LOCAL_Z = LID_RIM_Z + HINGE_R     # 57.35 mm -> knuckle bottom sits tangent to LID_RIM_Z (100% flat on Z=0!)
-HINGE_KNUCKLE_HY = 16.50                # Lid knuckle spans Y in [-16.50 .. +16.50]
-HINGE_EAR_Y0 = 17.10                    # Tub ears span |Y| in [17.10 .. 26.50] (0.60mm axial gap)
+HINGE_R = 3.00                    # Lid barrel radius (bottom tangent to LID_RIM_Z -> 100% flat on Z=0!)
+HINGE_EAR_R = 3.45                # Tub ear barrel radius
+HINGE_BORE_R = 1.05               # Ø 2.10 mm teardrop through-bore for 1.75 mm PLA filament pin!
+HINGE_LOCAL_X = -VAULT_W / 2.0 - 1.20   # -74.00 mm (exact v3.0 axis!)
+HINGE_LOCAL_Z = LID_RIM_Z + HINGE_R     # 57.35 mm (exact v3.0 axis!)
+HINGE_KNUCKLE_HY = 16.80                # Lid knuckle spans Y in [-16.80 .. +16.80] (0.25mm/side gap!)
+HINGE_EAR_Y0 = 17.05                    # Tub ears span |Y| in [17.05 .. 26.50]
 HINGE_EAR_Y1 = 26.50
+
+# Front-Right XY-Plane Horizontal-Flex Snap-Latch Coordinates (clear of +34mm divider track & corner curve!)
+LATCH_X = 47.50                   # Center of 13mm rigid barbed catch post (X = 41.0..54.0 mm)
+LATCH_POST_HW = 6.50              # 13.0 mm post width
 
 # Modular Interchangeable Slide-In Divider Stations (Vault-Local X)
 DIVIDER_SLOTS_X = (-34.00, 0.00, +34.00)
@@ -382,8 +383,70 @@ def build_zephyr_dock_base():
 # ==============================================================================
 # PART 2: `multi_cable_tub` (Mac-Charger-Ready 145.6 x 91.0 x 54.0 mm Tambour Vault)
 # ==============================================================================
+def make_teardrop_bore_y(cx, cz, r, y0, y1, n_arc=24):
+    """Builds a self-supporting 45-deg teardrop-topped horizontal bore extruded along Y (0 roof sag!)."""
+    pts_xz = []
+    # Lower 270-deg circular arc from +45 deg clockwise around bottom to +135 deg
+    # Parametrize angle from -135 deg (-3*pi/4) counter-clockwise to +45 deg (+pi/4)? Wait:
+    # From +45 deg (pi/4) -> +135 deg (3*pi/4) is the top 90-deg quadrant where roof sags!
+    # So keep angles from +135 deg (3*pi/4) CCW through 180, 270, 360 to +405 deg (9*pi/4)!
+    for i in range(n_arc + 1):
+        ang = math.radians(135.0 + 270.0 * i / n_arc)
+        pts_xz.append((cx + r * math.cos(ang), cz + r * math.sin(ang)))
+    # 45-deg tangent crown apex directly above cx at z = cz + r * sqrt(2)
+    pts_xz.append((cx, cz + r * math.sqrt(2.0)))
+    return extrude_xz_poly(pts_xz, y0, y1)
+
+
+def build_snap_catch_post_local(z_base=TUB_H, retrofit=False):
+    """Builds the rigid 45-deg barbed Snap-Catch Post at `X = LATCH_X`, `Y = -VAULT_D/2 + WALL_5P`.
+    When `retrofit=True`, adds an 18 x 12 x 1.68 mm glue-on backing plate with rim-alignment steps
+    so it superglues cleanly inside an already-printed Iteration 3.0 tub!
+    """
+    y_out = -VAULT_D / 2.0 + WALL_5P   # -43.40 mm (inner face of front tub wall)
+    y_back = y_out + 2.20              # -41.20 mm
+    y_barb = y_out - 0.90              # -44.30 mm (0.90 mm outward 45-deg barb!)
+
+    z_bot = (z_base - 12.0) if retrofit else (z_base - 4.0)
+    pts_yz = [
+        (y_out, z_bot),
+        (y_back, z_bot),
+        (y_back, z_base + 6.80),
+        (y_out + 0.35, z_base + 6.80),
+        (y_out + 0.35, z_base + 6.40),
+        (y_barb, z_base + 5.15),       # 45-deg top lead-in ramp!
+        (y_barb, z_base + 4.35),       # Flat barb land
+        (y_out, z_base + 3.45),        # Crisp 45-deg LOWER LOCKING UNDERCUT!
+    ]
+    post = extrude_yz_poly(pts_yz, LATCH_X - LATCH_POST_HW, LATCH_X + LATCH_POST_HW)
+    if not retrofit:
+        # Blend root cleanly into front tub wall (`Y = -45.2 .. -43.4`, `Z = 50.0 .. 54.0`)
+        root_tie = Part.makeBox(
+            2.0 * LATCH_POST_HW, 1.80, 4.00,
+            App.Vector(LATCH_X - LATCH_POST_HW, y_out - 1.50, z_base - 4.0),
+        )
+        post = post.fuse(root_tie)
+    else:
+        # Wide 18 x 12 x 1.68 mm backing flange flush with `y_out` (superglues to inner front tub wall!)
+        flange = Part.makeBox(
+            18.0, 1.68, 12.0,
+            App.Vector(LATCH_X - 9.0, y_out, z_base - 12.0),
+        )
+        post = post.fuse(flange)
+        # Re-orient flat on Z=0 for effortless 2-minute zero-support printing (lie on +Y back face or side!)
+        # Lying on side (X-normal flat on Z=0): rotate -90 deg around Y -> maps (x, y, z) -> (-z, y, x)!
+        # Even better: rotating -90 around Y lays the ENTIRE 2D (Y, Z) barb profile flat in XY on Z=0 (100% sharp XY barb)!
+        post.rotate(App.Vector(LATCH_X, y_out, z_base), App.Vector(0, 1, 0), -90.0)
+        bb = post.BoundBox
+        post.translate(App.Vector(-0.5 * (bb.XMin + bb.XMax), -0.5 * (bb.YMin + bb.YMax), -bb.ZMin))
+    return post.removeSplitter()
+
+
 def build_multi_cable_tub():
-    """Builds Part 2 (`multi_cable_tub`) in vault-local coordinates on Z = 0..TUB_H with front `cartouche` Maker's Mark."""
+    """Builds Part 2 (`multi_cable_tub`) in vault-local coordinates on Z = 0..TUB_H with
+    1.75 mm Filament-Pin Barrel Hinge ears, front-right barbed Snap-Catch Post, 2 rim locator lugs,
+    lower tambour reeding, and front `cartouche` Maker's Mark!
+    """
     outer_pts = sample_rounded_rect_xy(0.0, 0.0, VAULT_W, VAULT_D, VAULT_R, n_arc=16)
     inner_pts = sample_rounded_rect_xy(0.0, 0.0, VAULT_W - 2 * WALL_5P, VAULT_D - 2 * WALL_5P, VAULT_R - WALL_5P, n_arc=16)
 
@@ -391,8 +454,7 @@ def build_multi_cable_tub():
         extrude_xy_poly(inner_pts, TUB_FLOOR_Z, TUB_H + 5.0)
     )
 
-    # 1. Convex Mid-Century Tambour Reeding Belt along Lower Front & Front-Left Curve (`Z = 7.0 .. 31.5 mm`)
-    #    Leaves the upper front frieze (`Z = 33 .. 54 mm`) crisp and smooth for the Maker's Mark `cartouche`!
+    # 1. Convex Mid-Century Tambour Reeding Belt along Lower Front (`Z = 7.0 .. 31.5 mm`)
     vault_reeds = build_tambour_reed_belt(
         0.0, 0.0, VAULT_W, VAULT_D, VAULT_R,
         z_bot=7.0, z_top=31.5,
@@ -401,16 +463,16 @@ def build_multi_cable_tub():
     )
     tub = tub.fuse(vault_reeds)
 
-    # 2. Rear-Right Discreet Cord Pass-Through U-Notch (`6.5 mm` wide at `X = +48 mm`, `Y = +45.5 mm`, `Z = 42..54 mm`)
+    # 2. Rear-Right Discreet Cord Pass-Through U-Notch (`6.5 mm` wide at `X = +48 mm`, `Y = +45.5 mm`)
     u_box = Part.makeBox(6.50, 12.0, 15.0, App.Vector(48.0 - 3.25, VAULT_D / 2.0 - 6.0, 42.5))
     u_cyl = Part.makeCylinder(3.25, 12.0, App.Vector(48.0, VAULT_D / 2.0 - 6.0, 42.5), App.Vector(0, 1, 0))
     tub = tub.cut(u_box.fuse(u_cyl))
 
-    # 3. 3 Pairs of Vertical Slide-In Divider Guide Tracks at `X = -34.0, 0.0, +34.0 mm` along inner Y walls!
+    # 3. 3 Pairs of Vertical Slide-In Divider Guide Tracks at `X = -34.0, 0.0, +34.0 mm`
     y_in = VAULT_D / 2.0 - WALL_5P  # 43.40 mm
     rib_depth_y = 1.90
     rib_w_x = 1.35
-    rib_half_gap = (DIVIDER_THICK + 2.0 * FIT_CLEARANCE) / 2.0  # 1.08 mm clear half-gap
+    rib_half_gap = (DIVIDER_THICK + 2.0 * FIT_CLEARANCE) / 2.0
     for slot_x in DIVIDER_SLOTS_X:
         for sy in (-1.0, +1.0):
             for side_x in (-1.0, +1.0):
@@ -424,8 +486,7 @@ def build_multi_cable_tub():
                 )
                 tub = tub.fuse(rib)
 
-    # 4. Left-Edge (`-X`) Captive Hinge Ears (`|Y| in [17.10 .. 26.50]`) with 45-deg Conical Sockets!
-    r_ear = 3.45
+    # 4. Left-Edge (`-X`) 1.75 mm Filament-Pin Barrel Hinge Ears (`|Y| in [17.05 .. 26.50]`)
     x_wall_left = -VAULT_W / 2.0  # -72.80 mm
     inner_mouth_keepout = extrude_xy_poly(inner_pts, TUB_FLOOR_Z, TUB_H + 18.0)
     for sy_sign in (-1.0, +1.0):
@@ -434,39 +495,38 @@ def build_multi_cable_tub():
         ear_xz = [
             (x_wall_left + 1.2, 44.50),
             (x_wall_left, 44.50),
-            (HINGE_LOCAL_X - r_ear, HINGE_LOCAL_Z - 1.2),
-            (HINGE_LOCAL_X - r_ear, HINGE_LOCAL_Z),
-            (HINGE_LOCAL_X, HINGE_LOCAL_Z + r_ear),
+            (HINGE_LOCAL_X - HINGE_EAR_R, HINGE_LOCAL_Z - 1.2),
+            (HINGE_LOCAL_X - HINGE_EAR_R, HINGE_LOCAL_Z),
+            (HINGE_LOCAL_X, HINGE_LOCAL_Z + HINGE_EAR_R),
             (x_wall_left + 1.2, TUB_H),
         ]
         ear_bracket = extrude_xz_poly(ear_xz, y_a, y_b)
         ear_cyl = Part.makeCylinder(
-            r_ear,
+            HINGE_EAR_R,
             y_b - y_a,
             App.Vector(HINGE_LOCAL_X, y_a, HINGE_LOCAL_Z),
             App.Vector(0, 1, 0),
         )
         ear = ear_bracket.fuse(ear_cyl).cut(inner_mouth_keepout)
-
-        r_sock_open = 1.85 + HINGE_RADIAL_CLEAR - (HINGE_EAR_Y0 - HINGE_KNUCKLE_HY) + 0.15  # 1.70 mm
-        sock_len = 1.50
-        if sy_sign > 0:
-            cone_cut = Part.makeCone(
-                r_sock_open + 0.10, 0.20, sock_len + 0.10,
-                App.Vector(HINGE_LOCAL_X, HINGE_EAR_Y0 - 0.10, HINGE_LOCAL_Z),
-                App.Vector(0, 1, 0),
-            )
-        else:
-            cone_cut = Part.makeCone(
-                r_sock_open + 0.10, 0.20, sock_len + 0.10,
-                App.Vector(HINGE_LOCAL_X, -HINGE_EAR_Y0 + 0.10, HINGE_LOCAL_Z),
-                App.Vector(0, -1, 0),
-            )
-        ear = ear.cut(cone_cut)
+        # Continuous Ø 2.10 mm teardrop-topped through-bore for 1.75 mm PLA filament pin!
+        bore = make_teardrop_bore_y(HINGE_LOCAL_X, HINGE_LOCAL_Z, HINGE_BORE_R, y_a - 1.0, y_b + 1.0)
+        ear = ear.cut(bore)
         tub = tub.fuse(ear)
 
-    # 5. MANDATORY MAKER'S MARK (Primary Flush Raised `cartouche` Medallion on Front Upper Frieze!)
-    #    Centered at `(0.0, -VAULT_D/2.0, 42.5)` -> flush with front wall, 0 protrusion, 0 supports!
+    # 5. Rigid Front-Right 45-deg Barbed Snap-Catch Post (`X = LATCH_X = +47.5 mm`)
+    tub = tub.fuse(build_snap_catch_post_local(z_base=TUB_H, retrofit=False))
+
+    # 6. Two Subtle 2.3 mm Tapered Anti-Wiggle Locator Lugs on Right (`X=+71.75`) & Front-Left (`X=-48.5`) Rim
+    for lx, ly, lw, ld in [
+        (VAULT_W / 2.0 - WALL_5P / 2.0, 0.0, 1.60, 15.0),
+        (-48.50, -VAULT_D / 2.0 + WALL_5P / 2.0, 14.0, 1.60),
+    ]:
+        w0 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, lw, ld, 0.60, n_arc=6), TUB_H - 0.8)
+        w1 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, lw, ld, 0.60, n_arc=6), TUB_H + 1.5)
+        w2 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, lw - 0.60, ld - 1.0, 0.35, n_arc=6), TUB_H + 2.3)
+        tub = tub.fuse(Part.makeLoft([w0, w1, w2], True, True))
+
+    # 7. MANDATORY MAKER'S MARK (Primary Flush Raised `cartouche` Medallion on Front Upper Frieze!)
     tub = apply_maker_mark(
         tub.removeSplitter(),
         mode="cartouche",
@@ -481,34 +541,34 @@ def build_multi_cable_tub():
 
 
 # ==============================================================================
-# PART 3: `multi_cable_lid` (Sunken EDC Valet-Dish Lid + Left Captive Conical Pins)
+# PART 3: `multi_cable_lid` (Valet-Dish Lid + Filament-Pin Barrel + XY-Flex Snap-Latch)
 # ==============================================================================
 def build_multi_cable_lid_assembled_local():
     """Builds `multi_cable_lid` in closed vault-local coordinates (`z >= LID_RIM_Z = 54.35 mm`).
-    100% flat underside on `Z = LID_RIM_Z` -> shifts to `Z = 0` for zero-bridging, zero-support slicing!
+    100% flat underside on `Z = LID_RIM_Z` -> prints FLAT on Z=0 with ZERO supports!
     """
     outer_pts = sample_rounded_rect_xy(0.0, 0.0, VAULT_W, VAULT_D, VAULT_R, n_arc=16)
     lid_slab = extrude_xy_poly(outer_pts, LID_RIM_Z, LID_RIM_Z + LID_H)
 
-    # Sculpted Sunken EDC Valet Dish on Top (`7.5 mm` deep recessed tray with 45-deg contoured rim wall!)
+    # Sculpted Sunken EDC Valet Dish on Top (pulled back cleanly from front-right snap-latch flex slot!)
     dish_bot = make_closed_wire_xy(
-        sample_rounded_rect_xy(0.0, 0.0, VAULT_W - 18.0, VAULT_D - 18.0, max(4.0, VAULT_R - 7.0), n_arc=14),
-        LID_RIM_Z + 3.00,
+        sample_rounded_rect_xy(0.0, 3.0, VAULT_W - 18.0, VAULT_D - 24.0, max(4.0, VAULT_R - 7.0), n_arc=14),
+        LID_RIM_Z + 3.20,
     )
     dish_top = make_closed_wire_xy(
-        sample_rounded_rect_xy(0.0, 0.0, VAULT_W - 10.0, VAULT_D - 10.0, max(5.0, VAULT_R - 4.0), n_arc=14),
+        sample_rounded_rect_xy(0.0, 3.0, VAULT_W - 10.0, VAULT_D - 16.0, max(5.0, VAULT_R - 4.0), n_arc=14),
         LID_RIM_Z + LID_H + 1.50,
     )
     lid = lid_slab.cut(Part.makeLoft([dish_bot, dish_top], True, False))
 
-    # Notch clearance pockets on -X edge around the two tub hinge ears (`|Y| in [16.55 .. 27.10]`)
+    # Notch clearance pockets on -X edge around the two tub hinge ears (`|Y| in [16.85 .. 27.10]`)
     x_wall_left = -VAULT_W / 2.0
     for sy_sign in (-1.0, +1.0):
-        y0 = 16.55 if sy_sign > 0 else -27.10
-        ear_clear = Part.makeBox(8.50, 27.10 - 16.55, 14.0, App.Vector(x_wall_left - 5.0, y0, LID_RIM_Z - 1.0))
+        y0 = 16.85 if sy_sign > 0 else -27.10
+        ear_clear = Part.makeBox(8.50, 27.10 - 16.85, 14.0, App.Vector(x_wall_left - 5.0, y0, LID_RIM_Z - 1.0))
         lid = lid.cut(ear_clear)
 
-    # Fuse Central Hinge Knuckle (`Y in [-16.50 .. +16.50]`) + Bridge Web into Lid -X Wall
+    # Fuse Central 1.75 mm Filament-Pin Hinge Knuckle (`Y in [-16.80 .. +16.80]`) + Bridge Web + Ø 2.10 mm Bore!
     knuckle = Part.makeCylinder(
         HINGE_R,
         2.0 * HINGE_KNUCKLE_HY,
@@ -521,27 +581,66 @@ def build_multi_cable_lid_assembled_local():
         2.0 * HINGE_R - 0.6,
         App.Vector(HINGE_LOCAL_X, -HINGE_KNUCKLE_HY, LID_RIM_Z),
     )
-    lid = lid.fuse(knuckle).fuse(bridge)
+    kn_bore = make_teardrop_bore_y(HINGE_LOCAL_X, HINGE_LOCAL_Z, HINGE_BORE_R, -HINGE_KNUCKLE_HY - 1.0, HINGE_KNUCKLE_HY + 1.0)
+    lid = lid.fuse(knuckle).fuse(bridge).cut(kn_bore)
 
-    # Self-Supporting 45-deg Conical Hinge Pins on both ends of the central knuckle
-    for sy_sign in (-1.0, +1.0):
-        y_start = HINGE_KNUCKLE_HY if sy_sign > 0 else -HINGE_KNUCKLE_HY
-        axis_dir = App.Vector(0, 1, 0) if sy_sign > 0 else App.Vector(0, -1, 0)
-        pin = Part.makeCone(
-            1.65, 0.25, 1.40,
-            App.Vector(HINGE_LOCAL_X, y_start, HINGE_LOCAL_Z),
-            axis_dir,
-        )
-        lid = lid.fuse(pin)
-
-    # Front-Right Sculpted Finger-Lift Tab on `-Y` front rim (clear of the right Pen Stand wall!)
-    tab_pts = [
-        (24.0, -VAULT_D / 2.0 + 2.0),
-        (29.0, -VAULT_D / 2.0 - 2.4),
-        (51.0, -VAULT_D / 2.0 - 2.4),
-        (56.0, -VAULT_D / 2.0 + 2.0),
+    # ==========================================================================
+    # FRONT-RIGHT XY-PLANE HORIZONTAL-FLEXING SNAP-LATCH CLASP (X = LATCH_X = +47.5 mm)
+    # ==========================================================================
+    # 1. Local outer reinforcement band (+0.80 mm forward to Y = -46.30) + ergonomic Thumb-Release Pull Tab
+    #    so the flexing spring beam keeps a full 1.75 mm (4-perimeter) wall even behind the barb nest!
+    y_front = -VAULT_D / 2.0  # -45.50 mm
+    beam_rib_pts = [
+        (LATCH_X - 13.5, y_front + 1.0),
+        (LATCH_X - 11.5, y_front - 0.85),
+        (LATCH_X + 11.5, y_front - 0.85),
+        (LATCH_X + 13.5, y_front + 1.0),
     ]
-    lid = lid.fuse(extrude_xy_poly(tab_pts, LID_RIM_Z, LID_RIM_Z + 3.60))
+    lid = lid.fuse(extrude_xy_poly(beam_rib_pts, LID_RIM_Z, LID_RIM_Z + LID_H))
+
+    tab_pts = [
+        (LATCH_X - 10.5, y_front + 0.5),
+        (LATCH_X - 8.2,  y_front - 3.4),
+        (LATCH_X + 8.2,  y_front - 3.4),
+        (LATCH_X + 10.5, y_front + 0.5),
+    ]
+    lid = lid.fuse(extrude_xy_poly(tab_pts, LID_RIM_Z, LID_RIM_Z + 4.20))
+
+    # 2. Through-slot flex relief pocket behind the horizontal spring beam (`X = 34.5 .. 60.5`, `Y = -43.65 .. -40.80`)
+    #    leaves `0.25 mm` clearance to tub post front (`-43.40`) and `0.40 mm` clearance to post back (`-41.20`)!
+    flex_slot = extrude_xy_poly(
+        sample_rounded_rect_xy(LATCH_X, 0.5 * (-43.65 + -40.80), 26.0, abs(-43.65 - -40.80), 0.90, n_arc=6),
+        LID_RIM_Z - 1.0,
+        LID_RIM_Z + LID_H + 3.0,
+    )
+    lid = lid.cut(flex_slot)
+
+    # 3. 45-deg self-supporting Barb-Nest Recess in the spring beam (`X = LATCH_X +/- 6.90 mm`):
+    #    - Catch ledge below barb (`Z = 54.35 .. 57.15 mm`) sits at `Y = -43.65 mm` -> locks 0.65 mm UNDER the
+    #      tub post's `-44.30 mm` barb!
+    #    - Barb nest (`Z = 58.05 .. 59.45 mm`) steps forward to `Y = -44.55 mm` (`0.25 mm` clear of barb tip `-44.30`!)
+    #      with a 45-deg self-supporting top roof (`Z = 59.45 -> 60.45 mm`)!
+    barb_nest_yz = [
+        (-43.65, LID_RIM_Z - 1.0),
+        (-40.80, LID_RIM_Z - 1.0),
+        (-40.80, LID_RIM_Z + 7.40),
+        (-43.55, LID_RIM_Z + 7.40),
+        (-44.55, LID_RIM_Z + 5.10),   # 45-deg self-supporting ceiling (Z = 59.45 mm)!
+        (-44.55, LID_RIM_Z + 3.70),   # Barb nest (Z = 58.05 .. 59.45 mm; tub barb sits at 58.35..59.15)!
+        (-43.65, LID_RIM_Z + 2.80),   # 45-deg LOCKING LEDGE (Z = 57.15 mm -> locks under barb's 57.45mm ramp!)
+    ]
+    barb_nest = extrude_yz_poly(barb_nest_yz, LATCH_X - (LATCH_POST_HW + 0.40), LATCH_X + (LATCH_POST_HW + 0.40))
+    lid = lid.cut(barb_nest)
+
+    # 4. Matching Underside Anti-Wiggle Locator Pockets (`2.9 mm` deep, 45-deg chamfered ceiling -> 0 supports!)
+    for lx, ly, lw, ld in [
+        (VAULT_W / 2.0 - WALL_5P / 2.0, 0.0, 2.30, 15.8),
+        (-48.50, -VAULT_D / 2.0 + WALL_5P / 2.0, 14.8, 2.30),
+    ]:
+        p0 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, lw, ld, 0.70, n_arc=6), LID_RIM_Z - 0.5)
+        p1 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, lw, ld, 0.70, n_arc=6), LID_RIM_Z + 2.1)
+        p2 = make_closed_wire_xy(sample_rounded_rect_xy(lx, ly, 0.80, ld - 1.5, 0.30, n_arc=6), LID_RIM_Z + 2.9)
+        lid = lid.cut(Part.makeLoft([p0, p1, p2], True, True))
 
     return lid.removeSplitter()
 
@@ -775,9 +874,9 @@ def main():
             print(f"   Collision({n1} vs {n2}) = {vol:.6f} mm^3")
             assert vol == 0.0, f"Seated collision between {n1} and {n2}: {vol:.6f} mm^3!"
 
-    print("\n5B. Kinematic Sweep 1 — Left Book-Cover Lid Hinge Rotation (0 -> 105 deg while DOCKED)...")
+    print("\n5B. Kinematic Sweep 1 — Left Book-Cover Lid Hinge Rotation (0 deg locked + 5..105 deg free swing)...")
     hinge_origin_world = vault_offset + App.Vector(HINGE_LOCAL_X, 0.0, HINGE_LOCAL_Z)
-    for ang_deg in (0, 15, 30, 45, 60, 75, 90, 105):
+    for ang_deg in (0, 5, 10, 15, 30, 45, 60, 75, 90, 105):
         lid_rot = lid_world.copy()
         lid_rot.rotate(hinge_origin_world, App.Vector(0, 1, 0), -float(ang_deg))
         v_tub = lid_rot.common(tub_world).Volume
@@ -785,6 +884,12 @@ def main():
         v_divs = sum(lid_rot.common(dv).Volume for dv in divs_world)
         print(f"   Lid Angle {ang_deg:3d} deg | vs tub={v_tub:.6f}, vs dock={v_dock:.6f}, vs dividers={v_divs:.6f} mm^3")
         assert v_tub == 0.0 and v_dock == 0.0 and v_divs == 0.0, f"Hinge collision at {ang_deg} deg!"
+    # Verify positive mechanical snap-barb retention right at 1.2 deg (~2.5mm lift at X=+47.5mm, R=121.5mm!)
+    lid_snap_test = lid_world.copy()
+    lid_snap_test.rotate(hinge_origin_world, App.Vector(0, 1, 0), -1.2)
+    v_snap = lid_snap_test.common(tub_world).Volume
+    print(f"   Snap-Barb Positive Retention Check @ 1.2 deg = {v_snap:.3f} mm^3 (>5 mm^3 confirms solid snap lock!)")
+    assert v_snap > 5.0, f"Snap-barb engagement too weak: {v_snap:.4f} mm^3!"
 
     print("\n5C. Kinematic Sweep 2 — Removable Vault Front-Slide (-Y) & Vertical-Lift (+Z) Removal...")
     for y_slide in (0.0, -15.0, -30.0, -50.0, -80.0):
@@ -833,6 +938,13 @@ def main():
         divs_flat_plate, "CableDividers",
         os.path.join(out_dir, "cable_dividers.FCStd"),
         os.path.join(out_dir, "cable_dividers.stl"),
+    )
+    retrofit_post = build_snap_catch_post_local(z_base=TUB_H, retrofit=True)
+    assert retrofit_post.isValid() and len(retrofit_post.Solids) >= 1
+    save_shape_files(
+        retrofit_post, "RetrofitCatchPost",
+        os.path.join(out_dir, "retrofit_catch_post.FCStd"),
+        os.path.join(out_dir, "retrofit_catch_post.stl"),
     )
 
     doc = App.newDocument("AtelierDeskDockAssembly")
