@@ -14,6 +14,7 @@
 !tools/maker_mark.py
 !tools/mapmaker/**
 !tools/showcase/**
+!tools/esp32c3_tester/**
 
 # Whitelist parametric source scripts, docs, and compressed .3mf deliverables in projects
 !projects/**/*.py
@@ -41,6 +42,11 @@ tools/mapmaker/tests/output*/
 tools/mapmaker/tests/output*/**
 tools/mapmaker/**/.cache/
 tools/mapmaker/**/.cache/**
+tools/esp32c3_tester/results*.csv
+tools/esp32c3_tester/firmware/.pio/
+tools/esp32c3_tester/firmware/.pio/**
+tools/esp32c3_tester/.venv/
+tools/esp32c3_tester/.venv/**
 **/__pycache__/
 **/__pycache__/**
 **/*.pyc
