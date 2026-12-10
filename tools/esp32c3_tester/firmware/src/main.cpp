@@ -101,15 +101,21 @@ static bool testGpios(String& detail) {
   String issues;
 
   // Phase A: Internal pull-up / pull-down sanity check on each free pin
+  // Note: Many ESP32-C3 SuperMini PCBs have an external 10 kOhm strapping
+  // pull-up on GPIO2, which overpowers the ~45 kOhm internal pulldown.
+  // Skip INPUT_PULLDOWN on GPIO2 (still checked for HIGH and in walking-0).
   for (size_t i = 0; i < NUM_TEST_GPIOS; ++i) {
     int pin = TEST_GPIOS[i];
     pinMode(pin, INPUT_PULLUP);
     delay(2);
     int hi = digitalRead(pin);
 
-    pinMode(pin, INPUT_PULLDOWN);
-    delay(2);
-    int lo = digitalRead(pin);
+    int lo = LOW;
+    if (pin != 2) {
+      pinMode(pin, INPUT_PULLDOWN);
+      delay(2);
+      lo = digitalRead(pin);
+    }
 
     pinMode(pin, INPUT);
 
@@ -117,7 +123,7 @@ static bool testGpios(String& detail) {
       if (issues.length()) issues += ";";
       issues += "STUCK_LOW_GPIO" + String(pin);
     }
-    if (lo != LOW) {
+    if (pin != 2 && lo != LOW) {
       if (issues.length()) issues += ";";
       issues += "STUCK_HIGH_GPIO" + String(pin);
     }
@@ -220,11 +226,11 @@ static bool connectAndStressWifi(const String& ssid, const String& pass,
                                  wifi_power_t power, uint32_t timeout_ms,
                                  int32_t& out_rssi, uint32_t& out_conn_ms,
                                  int& out_tx_ok, String& out_detail) {
-  WiFi.disconnect(true, true);
+  WiFi.disconnect(false, true);
   delay(100);
   WiFi.mode(WIFI_STA);
+  delay(50);
   WiFi.setSleep(false);
-  WiFi.setTxPower(power);
 
   uint32_t t0 = millis();
   if (pass.length() > 0) {
@@ -232,6 +238,15 @@ static bool connectAndStressWifi(const String& ssid, const String& pass,
   } else {
     WiFi.begin(ssid.c_str());
   }
+
+  // Apply TX power AFTER WiFi.begin() guarantees STA has started (Arduino-ESP32
+  // 4.x silently ignores setTxPower() if STA has not started yet).
+  bool pwrOk = WiFi.setTxPower(power);
+  delay(20);
+  if (!pwrOk) {
+    pwrOk = WiFi.setTxPower(power);
+  }
+  wifi_power_t appliedPwr = WiFi.getTxPower();
 
   while (WiFi.status() != WL_CONNECTED && (millis() - t0 < timeout_ms)) {
     delay(100);
@@ -241,10 +256,13 @@ static bool connectAndStressWifi(const String& ssid, const String& pass,
   if (WiFi.status() != WL_CONNECTED) {
     out_rssi = -127;
     out_tx_ok = 0;
-    out_detail = "connect_failed_status_" + String((int)WiFi.status());
+    out_detail = "connect_failed_status_" + String((int)WiFi.status()) +
+                 "_txpwr_" + String((int)appliedPwr);
     return false;
   }
 
+  // Re-assert TX power once associated before starting the UDP stress burst
+  WiFi.setTxPower(power);
   out_rssi = WiFi.RSSI();
   IPAddress gw = WiFi.gatewayIP();
   IPAddress ip = WiFi.localIP();
@@ -276,15 +294,15 @@ static bool connectAndStressWifi(const String& ssid, const String& pass,
   }
 
   bool still_up = (WiFi.status() == WL_CONNECTED);
-  out_detail = "ip=" + ip.toString() + ",gw=" + gw.toString();
+  out_detail = "ip=" + ip.toString() + ",gw=" + gw.toString() +
+               ",txpwr=" + String((int)WiFi.getTxPower());
   return still_up && (tx_ok >= 20);
 }
 
 static bool testWifi(const TestConfig& cfg) {
   WiFi.mode(WIFI_STA);
-  WiFi.disconnect(true, true);
+  WiFi.disconnect(false, true);
   delay(100);
-  WiFi.setTxPower(WIFI_POWER_19_5dBm);
 
   int apCount = WiFi.scanNetworks(false, false, false, 200);
   int32_t bestRssi = -127;
@@ -339,15 +357,31 @@ static bool testWifi(const TestConfig& cfg) {
   int lowTxOk = 0;
   String lowDetail;
   bool lowOk = connectAndStressWifi(cfg.ssid, cfg.pass, WIFI_POWER_8_5dBm,
-                                    10000UL, lowRssi, lowConnMs, lowTxOk, lowDetail);
-  WiFi.disconnect(true, true);
-  WiFi.mode(WIFI_OFF);
-
+                                    12000UL, lowRssi, lowConnMs, lowTxOk, lowDetail);
   if (lowOk) {
+    WiFi.disconnect(true, true);
+    WiFi.mode(WIFI_OFF);
     Serial.printf("@@CHECK:WIFI_CONN=WARN:DEGRADED_8_5DBM:%ld:%lu:%d:fails_19_5dBm_ok_8_5dBm(%s)\n",
                   (long)lowRssi, (unsigned long)lowConnMs, lowTxOk, lowDetail.c_str());
     Serial.flush();
-    return false;  // Mark core fail/degraded so user explicitly sees it needs 8.5 dBm workaround
+    return false;
+  }
+
+  // Attempt 3: Diagnostic retry at 5.0 dBm (severely detuned SuperMini check)
+  int32_t vlowRssi = -127;
+  uint32_t vlowConnMs = 0;
+  int vlowTxOk = 0;
+  String vlowDetail;
+  bool vlowOk = connectAndStressWifi(cfg.ssid, cfg.pass, WIFI_POWER_5dBm,
+                                     12000UL, vlowRssi, vlowConnMs, vlowTxOk, vlowDetail);
+  WiFi.disconnect(true, true);
+  WiFi.mode(WIFI_OFF);
+
+  if (vlowOk) {
+    Serial.printf("@@CHECK:WIFI_CONN=WARN:DEGRADED_5_0DBM:%ld:%lu:%d:fails_8_5dBm_ok_5_0dBm(%s)\n",
+                  (long)vlowRssi, (unsigned long)vlowConnMs, vlowTxOk, vlowDetail.c_str());
+    Serial.flush();
+    return false;
   }
 
   Serial.printf("@@CHECK:WIFI_CONN=FAIL:FAILED:%ld:%lu:%d:%s\n",

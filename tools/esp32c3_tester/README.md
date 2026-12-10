@@ -37,9 +37,9 @@ No-wiring automated hardware tester for batches of **ESP32-C3 SuperMini** boards
 | :-: | :--- | :--- |
 | 1 | **Chip & Flash ID** | Wrong/smaller flash (`< 4 MB`), dead flash, bad USB-Serial/JTAG |
 | 2 | **NVS Flash R/W** | Corrupt or read-only SPI flash sectors |
-| 3 | **GPIO Pull + Walking-0 Short Test** | Dead pins or solder bridges across `GPIO 0–7, 10, 20, 21` (skips LED `8`, BOOT `9`, USB `18/19`) |
+| 3 | **GPIO Pull + Walking-0 Short Test** | Dead pins or solder bridges across `GPIO 0–7, 10, 20, 21` (skips LED `8`, BOOT `9`, USB `18/19`, and skips `INPUT_PULLDOWN` on `GPIO 2` since SuperMini PCBs have an external `10 kΩ` strapping pull-up) |
 | 4 | **Blue LED (`GPIO 8`) & `BOOT` (`GPIO 9`)** | Dead onboard LED or stuck/broken BOOT tactile switch |
-| 5 | **Wi-Fi Scan + `19.5 dBm` TX Stress + `8.5 dBm` Diagnostic** | Weak ceramic antennas (RSSI outlier detection) & weak 3.3V LDO brownouts during `25 × 1 KB` TX bursts. Auto-retries at `8.5 dBm` if full power fails to identify the classic C3 SuperMini RF/LDO quirk (`WARN_8_5DBM`). |
+| 5 | **Wi-Fi Scan + `19.5 dBm` TX Stress + `8.5 / 5.0 dBm` Diagnostic** | Weak ceramic antennas (RSSI outlier detection) & weak 3.3V LDO brownouts during `25 × 1 KB` TX bursts. Auto-retries at `8.5 dBm` (`WARN_8_5DBM`) and `5.0 dBm` (`WARN_5_0DBM`) if full power fails to identify the classic C3 SuperMini RF/LDO quirk. |
 | 6 | **BLE Passive Scan (3s)** | Dead Bluetooth stack / 2.4 GHz RX |
 | 7 | **Deep Sleep (1s RTC Wakeup)** | Broken RTC timer wakeup; leaves LED **solid ON = PASS** / **blinking = FAIL** |
 

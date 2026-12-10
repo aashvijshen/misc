@@ -359,7 +359,7 @@ def run_serial_selftest(
             return False, active_port
 
         # Phase 2: Stream checks until @@SLEEPING or @@CHECK:SLEEP=SKIP
-        test_deadline = time.monotonic() + 55.0
+        test_deadline = time.monotonic() + 75.0
         while time.monotonic() < test_deadline:
             try:
                 raw = ser.readline()
@@ -474,6 +474,8 @@ def run_serial_selftest(
                 )
                 if res.wifi_tier == "DEGRADED_8_5DBM":
                     res.notes.append("SUPERMINI_ANTENNA_OR_LDO_QUIRK(8.5dBm_only)")
+                elif res.wifi_tier == "DEGRADED_5_0DBM":
+                    res.notes.append("SUPERMINI_ANTENNA_OR_LDO_QUIRK(5.0dBm_only)")
                 elif status == "FAIL":
                     res.notes.append(f"wifi_connect_fail({detail})")
 
@@ -561,8 +563,14 @@ def run_serial_selftest(
                 sleep_ok = False
 
     overall_ok = bool(core_pass and sleep_ok)
-    if not overall_ok and res.wifi_tier == "DEGRADED_8_5DBM" and sleep_ok and res.gpio == "PASS" and res.nvs == "PASS":
-        res.overall_status = "WARN_8_5DBM"
+    if (
+        not overall_ok
+        and res.wifi_tier in ("DEGRADED_8_5DBM", "DEGRADED_5_0DBM")
+        and sleep_ok
+        and res.gpio == "PASS"
+        and res.nvs == "PASS"
+    ):
+        res.overall_status = "WARN_8_5DBM" if res.wifi_tier == "DEGRADED_8_5DBM" else "WARN_5_0DBM"
     else:
         res.overall_status = "PASS" if overall_ok else "FAIL"
 
