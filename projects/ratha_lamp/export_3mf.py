@@ -2,10 +2,10 @@
 """Export native editable Bambu Lab A1 multi-plate `.3mf` project for Ratha Lamp.
 
 Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` (Zero Nozzle Swap, ~12–14 hrs, Luxury 30% Gyroid):
-  - Plate 1 (0.40 mm Nozzle): Timber Plinth Base + 4x Horizontal-Grain Hex Axle Pins (Dark Walnut/Brown PLA)
-  - Plate 2 (0.40 mm Nozzle): 120-Rib Woven-Linen Drum Shade + Fluted Sanctum Diffuser Core (Warm Ivory/White PLA)
-  - Plate 3 (0.40 mm Nozzle, 0.12 mm HQ + Arachne): Upapitha Pedestal (w/ Side Maker's Mark), Carriage Adhishthana & 4x Flat Lotus Wheels
-  - Plate 4 (0.40 mm Nozzle, 0.12 mm HQ + Arachne): Open Pillared Mandapa, Inverted Kapota Eaves & Reconstructed Vimana Tower
+  - Plate 1 (0.40 mm, 0.12 mm HQ): Timber Plinth Base + 4x Horizontal-Grain Hex Axle Pins (Dark Walnut/Brown PLA)
+  - Plate 2 (0.40 mm, 0.16 mm):    120-Rib Woven-Linen Drum Shade (optional) + Fluted Sanctum Diffuser Core (Warm Ivory/White PLA)
+  - Plate 3 (0.40 mm, 0.12 mm HQ + Arachne): All 5 Stone Tiers (Upapitha w/ Side Maker's Mark, Carriage, Mandapa, Inverted Kapota, Vimana)
+  - Plate 4 (0.40 mm, 0.08 mm Extra Fine + Arachne): 4x Flat Monolithic Lotus Wheels (~1.5-2 hrs, near-resin sharpness!)
 
 Stage 2 Hero Edition (`--mode hero`) — Optional Hybrid `0.40 mm` + `0.20 mm` (or All-`0.40 mm`) 6-Plate Pack!
 
@@ -64,6 +64,20 @@ STONE_DETAIL_04 = {
     "sparse_infill_density": "30%",
     "outer_wall_speed": "45",
     "wall_generator": "arachne",
+    "wall_infill_order": "inner wall/outer wall/infill",
+    "seam_position": "back",
+}
+
+WHEEL_FINE_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
+    "bottom_shell_layers": "6",
+    "top_shell_layers": "8",
+    "sparse_infill_pattern": "gyroid",
+    "sparse_infill_density": "30%",
+    "outer_wall_speed": "45",
+    "wall_generator": "arachne",
+    "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
@@ -99,6 +113,7 @@ def export_for_mode(mode: str = "test") -> None:
     os.makedirs(previews_dir, exist_ok=True)
 
     stone_ov = STONE_DETAIL_04 if mode == "test" else STONE_DETAIL_02
+    wheel_ov = WHEEL_FINE_04 if mode == "test" else STONE_DETAIL_02
     filaments = FILAMENTS_TEST if mode == "test" else FILAMENTS_HERO
 
     part_specs = [
@@ -111,14 +126,13 @@ def export_for_mode(mode: str = "test") -> None:
         # Plate 2: Translucent Drum Shade & Look-B Sanctum Diffuser (0.40 mm)
         {"name": "Linen_Drum_Shade",      "stl": "linen_drum_shade.stl",      "extruder": 2, "overrides": DIFFUSER_SHADE_04},
         {"name": "Sanctum_Diffuser_Core", "stl": "sanctum_diffuser_core.stl", "extruder": 2, "overrides": DIFFUSER_SHADE_04},
-        # Plate 3: Lower Stone Chariot + 4x Flat Lotus Wheels
+        # Stone Chariot Tiers & 4x Flat Lotus Wheels
         {"name": "Upapitha_Stone_Pedestal", "stl": "upapitha_stone_pedestal.stl", "extruder": 3, "overrides": STONE_DETAIL_04},
         {"name": "Carriage_Adhishthana",    "stl": "carriage_adhishthana.stl",    "extruder": 3, "overrides": STONE_DETAIL_04},
-        {"name": "Lotus_Wheel_FL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": stone_ov},
-        {"name": "Lotus_Wheel_FR",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": stone_ov},
-        {"name": "Lotus_Wheel_BL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": stone_ov},
-        {"name": "Lotus_Wheel_BR",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": stone_ov},
-        # Plate 4: Upper Pillared Mandapa, Inverted Kapota Eaves & Vimana Tower
+        {"name": "Lotus_Wheel_FL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
+        {"name": "Lotus_Wheel_FR",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
+        {"name": "Lotus_Wheel_BL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
+        {"name": "Lotus_Wheel_BR",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
         {"name": "Mandapa_Colonnade",    "stl": "mandapa_colonnade.stl",    "extruder": 3, "overrides": stone_ov},
         {"name": "Kapota_Eaves_Cornice", "stl": "kapota_eaves_cornice.stl", "extruder": 3, "overrides": stone_ov},
         {"name": "Vimana_Temple_Tower",  "stl": "vimana_temple_tower.stl",  "extruder": 3, "overrides": stone_ov},
@@ -129,34 +143,34 @@ def export_for_mode(mode: str = "test") -> None:
             {
                 "plate_id": 1,
                 "name": "P1_04mm_TimberPlinth_and_4xAxlePins",
-                "short_title": "Plate 1 (0.40 mm): Timber Plinth & 4× Pins",
-                "subtitle": "Walnut/Brown PLA | 0.12 mm HQ | 30% Gyroid + Ballast Wells | 0 Supports",
+                "short_title": "Plate 1 (0.40 mm, 0.12 HQ): Plinth & 4× Pins",
+                "subtitle": "Walnut/Brown PLA | 30% Gyroid + Ballast Wells | Top Ironing | 0 Supports",
                 "auto_items": ["Timber_Plinth_Base", "Wheel_Axle_Pin_1", "Wheel_Axle_Pin_2", "Wheel_Axle_Pin_3", "Wheel_Axle_Pin_4"],
                 "gap_mm": 12.0,
             },
             {
                 "plate_id": 2,
                 "name": "P2_04mm_LinenShade_and_SanctumDiffuser",
-                "short_title": "Plate 2 (0.40 mm): Shade & Look-B Diffuser",
-                "subtitle": "Warm Ivory/White PLA | 0.16 mm | 3 Solid Walls (1.26 mm) | 0 Supports",
+                "short_title": "Plate 2 (0.40 mm, 0.16): Shade & Diffuser",
+                "subtitle": "Warm Ivory/White PLA | 3 Solid Walls (1.26 mm) | Skip Shade if Real Linen",
                 "auto_items": ["Linen_Drum_Shade", "Sanctum_Diffuser_Core"],
                 "gap_mm": 14.0,
             },
             {
                 "plate_id": 3,
-                "name": "P3_04mm_LowerChariot_and_4xLotusWheels",
-                "short_title": "Plate 3 (0.40 mm): Lower Chariot & 4× Wheels",
-                "subtitle": "Desert Tan Matte PLA | 0.12 mm HQ (or 0.08 mm) + Arachne | 30% Gyroid | 0 Supports",
-                "auto_items": ["Upapitha_Stone_Pedestal", "Carriage_Adhishthana", "Lotus_Wheel_FL", "Lotus_Wheel_FR", "Lotus_Wheel_BL", "Lotus_Wheel_BR"],
-                "gap_mm": 10.0,
+                "name": "P3_04mm_All5_StoneChariotTiers",
+                "short_title": "Plate 3 (0.40 mm, 0.12 HQ): All 5 Stone Tiers",
+                "subtitle": "Desert Tan Matte PLA | Arachne + Inner/Outer | 30% Gyroid | 0 Supports",
+                "auto_items": ["Upapitha_Stone_Pedestal", "Carriage_Adhishthana", "Kapota_Eaves_Cornice", "Mandapa_Colonnade", "Vimana_Temple_Tower"],
+                "gap_mm": 8.0,
             },
             {
                 "plate_id": 4,
-                "name": "P4_04mm_Mandapa_Kapota_and_Vimana",
-                "short_title": "Plate 4 (0.40 mm): Mandapa, Kapota & Vimana",
-                "subtitle": "Desert Tan Matte PLA | 0.12 mm HQ (or 0.08 mm) + Arachne | 30% Gyroid | 0 Supports",
-                "auto_items": ["Mandapa_Colonnade", "Kapota_Eaves_Cornice", "Vimana_Temple_Tower"],
-                "gap_mm": 12.0,
+                "name": "P4_04mm_008ExtraFine_4xLotusWheels",
+                "short_title": "Plate 4 (0.40 mm, 0.08 Extra Fine): 4× Wheels",
+                "subtitle": "Desert Tan Matte PLA | 0.08 mm + Arachne | 8 Top Layers | ~1.5-2h | 0 Supports",
+                "auto_items": ["Lotus_Wheel_FL", "Lotus_Wheel_FR", "Lotus_Wheel_BL", "Lotus_Wheel_BR"],
+                "gap_mm": 14.0,
             },
         ]
         out_3mf = os.path.join(PROJ_DIR, "ratha_test_130mm_a1_plates.3mf")

@@ -93,14 +93,14 @@ def get_config(mode: str = "test") -> Dict[str, float]:
         "man_d": 64.0 * s,
         "man_h": 38.0 * s,
         "sanctum_outer": 45.0 * s,  # Square inner sanctum wall outer width
-        # Kapota Eaves Cornice (Module 6A — compact authentic Vijayanagara stepped roof, printed inverted!)
+        # Kapota Eaves Cornice (Module 6A — drop-in 14.2*s height, 1.0*s vertical Layer 1-8 collar, <=42.6 deg inverted!)
         "kap_w": 83.0 * s,          # Bold 5.5*s mm overhanging eaves!
         "kap_d": 75.0 * s,
-        "kap_top_w": 68.0 * s,      # Tapers inward 7.5*s mm over 8.2*s mm = 42.4 deg (<45 deg, 0 supports!)
-        "kap_top_d": 60.0 * s,
-        "kap_frieze_h": 6.0 * s,
-        "kap_roof_h": 8.2 * s,
-        "kap_h": 14.2 * s,
+        "kap_top_w": 70.0 * s,      # Cleanly frames 67.6*s Vimana; total flare = 6.5*s over 8.0*s = <=42.6 deg!
+        "kap_top_d": 62.0 * s,
+        "kap_frieze_h": 5.2 * s,
+        "kap_roof_h": 9.0 * s,      # 1.0*s vertical bed collar + 3.4*s (39.5 deg) + 0.8*s step + 3.8*s (42.6 deg)
+        "kap_h": 14.2 * s,          # UNCHANGED height -> 100% drop-in compatible with existing Mandapa & Vimana!
         # Reconstructed Vimana Tower (Module 6B)
         "vim_w": 65.0 * s,
         "vim_d": 57.0 * s,
@@ -1755,17 +1755,20 @@ def build_kapota_eaves(cfg: Dict[str, float]) -> Tuple[bpy.types.Object, bpy.typ
     h_rf = cfg["kap_roof_h"]      # 10.5*s
     h = cfg["kap_h"]              # 16.0*s
 
-    # Compact authentic Vijayanagara stepped Kapota roof (2 crisp horizontal stone terraces! Slope <= 42.4 deg inverted!)
+    # Bulletproof zero-overhang stepped Vijayanagara Kapota roof (printed INVERTED -> Z_print = h - z_world!):
+    #   Z_print = 0.0..1.0 mm: strictly vertical 0.0 deg collar (prevents hot-bed Layer 1-8 curling!)
+    #   Z_print = 1.0..4.4 mm: 39.5 deg terrace flare (+2.8*s over 3.4*s)
+    #   Z_print = 4.4..5.2 mm: crisp vertical stone terrace band (14.0 deg)
+    #   Z_print = 5.2..9.0 mm: 42.6 deg terrace flare (+3.5*s over 3.8*s)
+    #   Z_print = 9.0..14.2 mm: vertical ornate balustrade wall (0.0 deg; teeth flare <=41.0 deg!)
     tiers = [
-        (0.0,                 hw * 0.985, hd * 0.985, 2.2 * s, 1.8 * s),  # Eaves bottom rim
-        (0.6 * s,             hw,         hd,         2.3 * s, 1.9 * s),  # Balustrade lower lip
-        (h_fr,                hw,         hd,         2.3 * s, 1.9 * s),  # Top of ornate balustrade frieze
-        # Crisp 2-terrace Hampi Vijayanagara roof shoulder (tight vertical rise -> authentic Dravidian silhouette!)
-        (h_fr + 2.6 * s,      hw - 2.3 * s, hd - 2.3 * s, 2.1 * s, 1.7 * s),
-        (h_fr + 4.1 * s,      hw - 2.6 * s, hd - 2.6 * s, 2.0 * s, 1.6 * s),  # Bold horizontal stone terrace 1
-        (h_fr + 6.5 * s,      hw - 4.8 * s, hd - 4.8 * s, 1.8 * s, 1.4 * s),
-        (h_fr + 7.4 * s,      hw - 5.2 * s, hd - 5.2 * s, 1.7 * s, 1.3 * s),  # Bold horizontal stone terrace 2
-        (h,                   tw,           td,           1.6 * s, 1.2 * s),  # Flat crown deck (Z_print = 0!)
+        (0.0,            hw * 0.985,  hd * 0.985,  2.20 * s, 1.80 * s),  # Eaves bottom bevel (print top!)
+        (0.6 * s,        hw,          hd,          2.30 * s, 1.90 * s),  # Balustrade lower lip
+        (h_fr,           hw,          hd,          2.30 * s, 1.90 * s),  # z=5.2*s: top of balustrade wall
+        (h_fr + 3.8 * s, hw - 3.5 * s, hd - 3.5 * s, 1.95 * s, 1.55 * s),  # z=9.0*s: 42.6 deg max slope!
+        (h_fr + 4.6 * s, hw - 3.7 * s, hd - 3.7 * s, 1.90 * s, 1.50 * s),  # z=9.8*s: vertical terrace band
+        (h - 1.0 * s,    tw,          td,          1.60 * s, 1.20 * s),  # z=13.2*s: 39.5 deg max slope!
+        (h,              tw,          td,          1.60 * s, 1.20 * s),  # z=14.2*s (Z_print=0): 0.0 deg bed collar!
     ]
     rings = [(z, pancharatha_pts(hx, hy, sb, sm, 0.36, 0.70)) for (z, hx, hy, sb, sm) in tiers]
     kap = make_loft_polygon_stack(rings, "Kapota_Eaves_Cornice")
@@ -1773,19 +1776,19 @@ def build_kapota_eaves(cfg: Dict[str, float]) -> Tuple[bpy.types.Object, bpy.typ
     # Ornate Perimeter Balustrade: carved dentil merlons, central Kudu dormers & corner Yali bosses!
     # REMEMBER: This piece prints INVERTED (world +Z -> print -Z)!
     # So any ornament on the vertical balustrade (Z_world = 0.6..h_fr) must have its WORLD TOP edge
-    # drafted at <=45 deg (which becomes its PRINT BOTTOM edge when flipped upside down!).
+    # drafted at <=41 deg (which becomes its PRINT BOTTOM edge when flipped upside down!).
     bm_orn = bmesh.new()
-    z_b0 = 0.8 * s
+    z_b0 = 0.6 * s
     z_b1 = h_fr  # Flush with top of vertical balustrade wall -> ZERO print-bottom overhang when inverted!
     proj = 1.35 * s
 
     def add_balustrade_tooth_y(xc: float, y_wall: float, y_sign: float, w_t: float, p_out: float) -> None:
-        # Single continuous 3-ring lofted tooth (0 internal overlaps! World top tapers at 43 deg -> 0 print overhang!)
+        # Single continuous 3-ring lofted tooth (0 internal overlaps! World top tapers at 41 deg -> 0 print overhang!)
         y_in = y_wall - y_sign * 0.6 * s
         y_out = y_wall + y_sign * p_out
         ya, yb = min(y_in, y_out), max(y_in, y_out)
         yfa, yfb = min(y_in, y_wall), max(y_in, y_wall)
-        z_taper = max(z_b0 + 0.5, z_b1 - p_out * 1.12)
+        z_taper = max(z_b0 + 0.5, z_b1 - p_out * 1.15)
         hw_t = 0.5 * w_t
         r0 = [bm_orn.verts.new(p) for p in [(xc - hw_t, ya, z_b0), (xc + hw_t, ya, z_b0), (xc + hw_t, yb, z_b0), (xc - hw_t, yb, z_b0)]]
         r1 = [bm_orn.verts.new(p) for p in [(xc - hw_t, ya, z_taper), (xc + hw_t, ya, z_taper), (xc + hw_t, yb, z_taper), (xc - hw_t, yb, z_taper)]]
@@ -1802,7 +1805,7 @@ def build_kapota_eaves(cfg: Dict[str, float]) -> Tuple[bpy.types.Object, bpy.typ
         x_out = x_wall + x_sign * p_out
         xa, xb = min(x_in, x_out), max(x_in, x_out)
         xfa, xfb = min(x_in, x_wall), max(x_in, x_wall)
-        z_taper = max(z_b0 + 0.5, z_b1 - p_out * 1.12)
+        z_taper = max(z_b0 + 0.5, z_b1 - p_out * 1.15)
         hw_t = 0.5 * w_t
         r0 = [bm_orn.verts.new(p) for p in [(xa, yc - hw_t, z_b0), (xb, yc - hw_t, z_b0), (xb, yc + hw_t, z_b0), (xa, yc + hw_t, z_b0)]]
         r1 = [bm_orn.verts.new(p) for p in [(xa, yc - hw_t, z_taper), (xb, yc - hw_t, z_taper), (xb, yc + hw_t, z_taper), (xa, yc + hw_t, z_taper)]]
@@ -2174,21 +2177,28 @@ def audit_mesh_dfm(stl_path: str, name: str) -> Dict[str, object]:
     zs = [v.co.z for v in bm.verts]
     zmin = min(zs)
 
-    # Bed contact area (faces near Z = zmin with downward normal)
+    # Bed contact area & FULL-HEIGHT overhang audit (including Z = 0 Layer-1 overhangs!)
     bed_area = 0.0
+    oh46_area = 0.0
     oh50_area = 0.0
     oh60_area = 0.0
+    max_oh_deg = 0.0
     for f in bm.faces:
         n = f.normal
         a = f.calc_area()
-        f_zmin = min(v.co.z for v in f.verts)
-        if f_zmin <= zmin + 0.08 and n.z < -0.95:
+        f_zmax = max(v.co.z for v in f.verts)
+        # Skip ONLY flat print-bed faces lying strictly on Z = zmin!
+        if f_zmax <= zmin + 0.08 and n.z < -0.98:
             bed_area += a
-        elif f_zmin > zmin + 0.35 and n.z < -0.05:
-            # Angle from vertical (0 deg = vertical wall, 45 deg = -0.707, 50 deg = -0.766, 60 deg = -0.866)
-            if n.z < -math.sin(math.radians(50.0)):
+        elif n.z < -0.05:
+            oh_deg = math.degrees(math.asin(min(1.0, -n.z)))
+            if oh_deg > max_oh_deg:
+                max_oh_deg = oh_deg
+            if oh_deg > 46.0:
+                oh46_area += a
+            if oh_deg > 50.0:
                 oh50_area += a
-            if n.z < -math.sin(math.radians(60.0)):
+            if oh_deg > 60.0:
                 oh60_area += a
 
     tri_count = len(bm.faces)
@@ -2203,11 +2213,15 @@ def audit_mesh_dfm(stl_path: str, name: str) -> Dict[str, object]:
         "non_manifold": nm,
         "boundary": bd,
         "bed_area_mm2": round(bed_area, 1),
+        "max_oh_deg": round(max_oh_deg, 1),
+        "oh46_mm2": round(oh46_area, 2),
         "oh50_mm2": round(oh50_area, 2),
         "oh60_mm2": round(oh60_area, 2),
     }
     assert nm == 0 and bd == 0, f"MANIFOLD FAIL on {name}: nm={nm}, bd={bd}"
     assert vol_cm3 > 0.0, f"INVERTED VOLUME FAIL on {name}: vol={vol_cm3}"
+    if name in ("Kapota_Eaves_Cornice", "Lotus_Wheel", "Sanctum_Diffuser_Core", "Linen_Drum_Shade"):
+        assert oh46_area == 0.0, f"OVERHANG >46° FAIL on {name}: oh46={oh46_area:.2f} mm² (max={max_oh_deg:.1f}°)"
     return res
 
 

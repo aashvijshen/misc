@@ -70,22 +70,23 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
 | `lotus_wheel.stl` (`×4`) | **FLAT Face-Up** | `36.0 × 36.0 × 10.6` | `57,056` | `4.37` | `941.9` | `0 / 0` | **`OH50 = 0.00 mm²`** (peaked `45°` rear hex socket!) |
 | `wheel_axle_pin.stl` (`×4`) | **FLAT on Side** | `7.6 × 6.4 × 5.1` | `44` | `0.16` | `11.9` | `0 / 0` | **`OH50 = 0.00 mm²`** |
 | `mandapa_colonnade.stl` | Upright `Z=0` | `73.4 × 66.6 × 38.0` | `10,818` | `58.41` | `3,020.6` | `0 / 0` | `OH60 = 22.3 mm²`; all 16 pillars & 4 corbel doorways `≤45°` |
-| `kapota_eaves_cornice.stl` | **INVERTED `Z=0`** | `86.4 × 78.4 × 14.2` | `3,912` | `53.84` | `2,687.3` | `0 / 0` | **`OH50 = 0.00 mm²`** (`42.4°` inverted roof flare!) |
+| `kapota_eaves_cornice.stl` | **INVERTED `Z=0`** | `86.4 × 78.4 × 14.2` | `3,800` | `51.64` | `2,936.2` | `0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (incl. `Z=0`! `1.0 mm` vertical bed collar + `39.5°`/`42.6°` terraces) |
 | `vimana_temple_tower.stl` | Upright `Z=0` | `67.6 × 59.3 × 25.0` | `5,128` | `46.97` | `3,035.3` | `0 / 0` | `OH60 = 22.2 mm²`; `45°`-V-roofed annular diffuser groove |
 | `sanctum_diffuser_core.stl` | Upright `Z=0` | `36.2 × 37.9 × 67.4` | `1,248` | `8.21` | `121.9` | `0 / 0` | **`OH50 = 0.00 mm²`** |
 | `linen_drum_shade.stl` | Upright `Z=0` | `151.4 × 151.4 × 100.0` | `6,874` | `61.95` | `2,305.2` | `0 / 0` | **`OH50 = 0.00 mm²`** (3-arm spider flat on `Z=0`!) |
 
 - **17/17 EXACT Boolean Collision Checks**: `Plinth ∩ Upapitha`, `Upapitha ∩ Carriage`, `Carriage ∩ Mandapa`, `Mandapa ∩ Kapota`, `Kapota ∩ Vimana`, `Vimana ∩ Shade`, `Carriage/Mandapa/Kapota/Vimana ∩ Diffuser`, `Upapitha/Carriage ∩ Wheel`, `Wheel_0 ∩ Wheel_1`, and `Carriage/Wheel ∩ Pin` — **ALL `= 0.000000 mm³`!**
-- **Bambu Studio `.3mf` Archive**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.14 MiB`, `4` plates, `16` instances, `min_margin = 11.0 mm`, `min_gap = 10.0 mm`).
+- **Bambu Studio `.3mf` Archive**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.13 MiB`, `4` plates, `16` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
 
 ---
 
 ## 5. Current Status & Active Files
-- **Current Phase**: **Stage 1 Test Edition — Verified & Ready to Print on Bambu Lab A1**
+- **Current Phase**: **Stage 1 Test Edition (`Iter 1.2`) — Physical Print Iterating (`Mandapa` & `Vimana` verified clean; `Kapota` Layer-1 overhang fixed & ready to reprint)**
 - **Active Files**:
   - Parametric Blender Generator: [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/build_ratha_lamp.py)
   - 3MF Packager Script: [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/export_3mf.py)
   - Slicer-Ready 4-Plate `.3mf`: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf)
+  - Bambu Lab A1 Print Settings & Quirks Playbook: [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md)
   - Beginner Finishing, Filament & Lighting Guide: [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/FINISHING_AND_HARDWARE_GUIDE.md)
   - Audit Report: [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json)
   - Previews: [`diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/diagnostic_views.png), [`twilight_look_b_hero.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/twilight_look_b_hero.png), [`craft_closeup_wheels_and_mark.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/craft_closeup_wheels_and_mark.png), [`a1_3mf_plates_sheet.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/a1_3mf_plates_sheet.png)
@@ -115,3 +116,16 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
   - Regenerated `ratha_test_130mm_a1_plates.3mf` (`3.14 MiB`, verified `min_margin = 11.0 mm`, `min_gap = 10.0 mm`) and updated `previews/a1_3mf_plates_sheet.png`, `FINISHING_AND_HARDWARE_GUIDE.md`, and `PROJECT_LOG.md`.
 - **Learnings & Next Steps**:
   - Commercial product review identified the Stage 1 Compact (`130 mm`) Hand-Patina'd + real wood plinth edition (`₹2,999–₹3,499`, `₹115–₹145 / printer-hr`, `<1 kg` Shiprocket slab) as the highest-ROI Bambu A1 production SKU, while reserving Stage 2 Hero (`₹4,999–₹5,999`) for made-to-order drops or future silicone-mold/Jesmonite casting.
+
+### Iteration 1.2 - 2026-12-11
+- **Physical Print Observations (Bambu Lab A1, `0.40 mm`):**
+  - `Mandapa_Colonnade` (`16` freestanding pillars) and `Vimana_Temple_Tower` printed cleanly on first attempt!
+  - `Kapota_Eaves_Cornice` (printed `180°` inverted) had rough/curled quality across its first ~10 layers before recovering nicely higher up.
+  - Forensic Z-slice inspection revealed the exact cause: the top-most inverted roof step (`Z_print = 0.0–0.8 mm`) flared `+2.3 mm` over `0.8 mm` rise = **`70.8°` overhang (`588 mm²`)** right on Layers 1–7 against the `65°C` bed while part cooling was off; our earlier `audit_mesh_dfm()` missed it by skipping faces touching `Z = 0`.
+- **Changes Made**:
+  - **Drop-In `Kapota` Fix (`build_ratha_lamp.py`)**: Preserved exact `kap_h = 14.2 mm` height, bore, and key notch (100% compatible with already-printed `Mandapa` & `Vimana`!), widened top crown slightly (`68×60 → 70×62 mm`, increasing bed contact to `2,936.2 mm²`), added a **`1.0 mm` vertical `0.0°` Layer 1–8 bed collar**, and re-spaced the 2 Hampi roof terraces to **`39.5°` and `42.6°`** (`max_oh = 42.6°`, `oh46/oh50/oh60 = 0.00 mm²`!).
+  - **Hardened `audit_mesh_dfm()`**: Now audits ALL non-bed faces down to `Z = 0.0` (`f_zmax > zmin + 0.08`) and strictly asserts `oh46_area == 0.0` on `Kapota`, `Lotus_Wheel`, `Sanctum_Diffuser_Core`, and `Linen_Drum_Shade`. Verified **10/10 manifold (`0/0`)** and **17/17 Boolean collision checks = `0.000000 mm³`**.
+  - **Optimized 4-Plate `.3mf` Layout (`export_3mf.py`)**: Grouped all 5 stone tiers onto Plate 3 (`0.12 mm High Quality`, `Arachne`, `Inner/Outer`) and isolated the `4× Lotus_Wheel` pieces onto Plate 4 (`0.08 mm Extra Fine`, `8` top layers, ~1.5–2 hrs), regenerating `ratha_test_130mm_a1_plates.3mf` (`3.13 MiB`, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+  - **Added Permanent Slicer/Printer Playbook**: Created [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) documenting the Layer-1 cooling fan fix (`No cooling for the first: 1` layer), `Inner/Outer` wall order, `0.12mm High Quality` vs `Fine`, `Arachne`, Matte PLA moisture/temp rules, dish-soap PEI prep, and Z-hop safety.
+- **Next Steps**:
+  - Reprint **only `Kapota_Eaves_Cornice`** (~1.5 hrs, with `No cooling first: 1 layer` + `Inner/Outer`) and complete Plates 1, 2, 3 (remaining `Upapitha`/`Carriage`), and 4 (`4×` Wheels @ `0.08 mm Extra Fine`).

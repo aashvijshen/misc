@@ -26,14 +26,16 @@ You do **not** need PETG, ABS, resin, or an enclosure. **Matte PLA** prints with
 
 ## 2. Bambu Lab A1 Stage 1 Print Checklist (All-`0.40 mm` Nozzle, `0` Supports, Luxury `30%` Gyroid Weight)
 
+> **Full Slicer & Printer Playbook:** See [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) for detailed Bambu A1 quirks (Layer-1 cooling fan ramp, `Inner/Outer` wall order, dish-soap PEI washing, Matte PLA drying, and global preset gotchas).
+
 Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) in Bambu Studio. **All 4 plates use your installed `0.40 mm` nozzle** (`~12–14 hrs` total print time, zero nozzle swap, `0` supports, `0` brim required on a clean textured PEI plate!).
 
 | Plate | Nozzle | Bambu Studio Preset | Filament | Key Slicer Settings | Parts on Plate |
 | :---: | :---: | :--- | :--- | :--- | :--- |
 | **Plate 1** | **`0.40 mm`** | `0.12mm High Quality @BBL A1` | Matte Dark Brown / Any PLA | `4` walls, **`30%` Gyroid** (heavy luxury feel!), Top Ironing ON, `0` supports | `Timber_Plinth_Base`, `4× Wheel_Axle_Pin` (`100%` solid) |
-| **Plate 2** | **`0.40 mm`** | `0.16mm Optimal @BBL A1` | Warm Ivory / White PLA | `3` solid walls (`1.26 mm`), `45 mm/s` outer wall, Aligned seam, `0` supports | `Linen_Drum_Shade`, `Sanctum_Diffuser_Core` |
-| **Plate 3** | **`0.40 mm`** | **`0.12mm High Quality @BBL A1`** *(or `0.08mm Extra Fine @BBL A1` for ultra-smooth wheel hubs!)* | Desert Tan / Sandstone Matte PLA | **`Arachne` wall generator**, `3` walls (`1.26 mm`), **`30%` Gyroid**, `45 mm/s` outer wall, **Fuzzy Skin OFF**, `0` supports | `Upapitha_Stone_Pedestal` *(w/ Side Maker's Mark!)*, `Carriage_Adhishthana`, `4× Lotus_Wheel` *(FLAT face-up!)* |
-| **Plate 4** | **`0.40 mm`** | **`0.12mm High Quality @BBL A1`** *(or `0.08mm Extra Fine @BBL A1`)* | Desert Tan / Sandstone Matte PLA | **`Arachne` wall generator**, `3` walls (`1.26 mm`), **`30%` Gyroid**, `45 mm/s` outer wall, **Fuzzy Skin OFF**, `0` supports | `Mandapa_Colonnade`, `Kapota_Eaves_Cornice` *(INVERTED!)*, `Vimana_Temple_Tower` |
+| **Plate 2** | **`0.40 mm`** | `0.16mm Optimal @BBL A1` | Warm Ivory / White PLA | `3` solid walls (`1.26 mm`), `45 mm/s` outer wall, Aligned + Scarf seam, `0` supports | `Linen_Drum_Shade` *(skip if real linen)*, `Sanctum_Diffuser_Core` |
+| **Plate 3** | **`0.40 mm`** | **`0.12mm High Quality @BBL A1`** | Desert Tan / Sandstone Matte PLA | **`Arachne`**, **`Inner/Outer`**, **No cooling first `1` layer**, `3` walls, **`30%` Gyroid**, `45 mm/s` outer wall, **Fuzzy Skin OFF**, `0` supports | All 5 Stone Tiers: `Upapitha_Stone_Pedestal` *(w/ Side Maker's Mark)*, `Carriage_Adhishthana`, `Mandapa_Colonnade`, `Kapota_Eaves_Cornice` *(INVERTED!)*, `Vimana_Temple_Tower` |
+| **Plate 4** | **`0.40 mm`** | **`0.08mm Extra Fine @BBL A1`** | Desert Tan / Sandstone Matte PLA | **`Arachne`**, `8` top layers, `3` walls, **`30%` Gyroid**, `45 mm/s` outer wall, **Fuzzy Skin OFF**, `0` supports *(~1.5–2 hrs!)* | **`4× Lotus_Wheel`** *(FLAT face-up!)* |
 
 > **Why Fuzzy Skin is OFF on Plates 3 & 4:** Even on a `0.40 mm` nozzle (`Arachne` wall generator), our lotus wheel petals, 48-pearl beaded ring, reed flutes, and Side Maker's Mark (`0.92 mm` min stroke) slice razor-clean—Fuzzy Skin would blur those crisp micro-carvings! Keep Fuzzy Skin **OFF** and let the acrylic wash deliver authentic stone depth. *(Bonus tip: if you'd like zero nozzle swap AND even smoother conical wheel hubs, simply pick `0.08mm Extra Fine @BBL A1` on Plate 3 only — adds ~2.5 hrs!)*
 
