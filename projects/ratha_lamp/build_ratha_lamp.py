@@ -678,7 +678,7 @@ def add_diamond_kumuda_tooth(
         v_ml = bm.verts.new((cx - hw, y_edge, zm))
         v_mr = bm.verts.new((cx + hw, y_edge, zm))
         v_pk = bm.verts.new((cx, y_out, zm))
-        v_bo = bm.verts.new((cx, y_edge, z0))
+        v_bo = bm.verts.new((cx, cy, z0))      # Flush with wall at z0 -> ZERO floating bottom lip!
         v_to = bm.verts.new((cx, y_edge, z1))
         # Build clean closed faceted hull
         faces = [
@@ -704,7 +704,7 @@ def add_diamond_kumuda_tooth(
         v_ml = bm.verts.new((x_edge, cy - hw, zm))
         v_mr = bm.verts.new((x_edge, cy + hw, zm))
         v_pk = bm.verts.new((x_out, cy, zm))
-        v_bo = bm.verts.new((x_edge, cy, z0))
+        v_bo = bm.verts.new((cx, cy, z0))      # Flush with wall at z0 -> ZERO floating bottom lip!
         v_to = bm.verts.new((x_edge, cy, z1))
         faces = [
             (v_bl, v_br, v_tr, v_tl),
@@ -1100,17 +1100,21 @@ def build_carriage_adhishthana(cfg: Dict[str, float]) -> bpy.types.Object:
             add_diamond_kumuda_tooth(bm_kum, xc, y_sign * ky_wall, 5.7 * s, 12.0 * s, 2.25 * s, 2.0 * s, "y", y_sign)
     ornaments.append(finalize_bm(bm_kum, "KumudaTeeth"))
 
-    # B. END-FACE (-X / +X) AXLE RING BOSSES + 4 STEPPED CORBEL BRACKETS (strictly non-overlapping, <=45 deg!)
+    # B. END-FACE (-X / +X) AXLE RING BOSSES + 4 STEPPED CORBEL BRACKETS (ZERO floating faces, <=42 deg!)
     x_bay = hw * 0.88
     for x_sign in (-1.0, +1.0):
-        # 4 projecting stepped Potika brackets (single continuous loft per bracket -> 0 overlaps, <=43 deg!)
+        # 4 projecting stepped Potika brackets anchored cleanly into actual Pancharatha wall (bhadra vs recessed wing!)
         for bi, by_pos in enumerate((-17.5 * s, -7.8 * s, +7.8 * s, +17.5 * s)):
-            x_in = x_sign * (x_bay - 2.2 * s)
-            x_out = x_sign * (x_bay + 2.7 * s)
-            x_lo = x_sign * (x_bay - 0.1 * s)
+            is_outer = abs(by_pos) > 10.0 * s
+            x_wall_here = (hw * 0.89 - 2.0 * s) if is_outer else (hw * 0.89)
+            x_in = x_sign * (x_wall_here - 2.0 * s)
+            # Outer wing sits at X=34.15 at Z=12.4 (above KumudaTeeth Z<=12.0); inner bhadra sits at X=35.20 at Z=13.4
+            x_lo = x_sign * ((hw * 0.89 - 1.7 * s) if is_outer else (hw * 0.89 - 0.4 * s))
+            x_out = x_sign * (x_bay + 2.7 * s)        # Preserves exact original proud bracket face!
+            z_start = 12.4 * s if is_outer else 13.4 * s  # <=41.7 deg corbel ramp & strictly above KumudaTeeth!
             br_rings = []
             for zb, xo_k, wy in [
-                (13.6 * s, x_lo,  2.8 * s),
+                (z_start,  x_lo,  2.8 * s),
                 (16.9 * s, x_out, 3.4 * s),
                 (21.0 * s, x_out, 3.4 * s),
             ]:
@@ -1119,18 +1123,25 @@ def build_carriage_adhishthana(cfg: Dict[str, float]) -> bpy.types.Object:
                                       (xb, by_pos + 0.5 * wy), (xa, by_pos + 0.5 * wy)]))
             ornaments.append(make_loft_polygon_stack(br_rings, f"EndBracket_{x_sign}_{bi}"))
 
-        # Central sculpted circular yoke/axle ring boss (with integral 45-deg lower corbel cradle!)
+        # Central sculpted circular yoke/axle ring boss (with full-reach <=40 deg stone corbel cradle, ZERO coplanar faces!)
         boss_r = 4.2 * s
         cz = 17.2 * s
-        bx_in = x_sign * (x_bay - 1.5 * s)
+        z_drum_bot = cz - boss_r * math.cos(math.pi / 8.0)  # Exact bottom flat of octagonal drum (~13.32*s)
+        bx_in = x_sign * (x_bay - 1.8 * s)
         bx_out = x_sign * (x_bay + 2.8 * s)
         xa_b, xb_b = min(bx_in, bx_out), max(bx_in, bx_out)
-        # Cradle wedge rising from 12.2*s up to cz (supports bottom of ring at <=44 deg!)
+        # Cradle offset cleanly from every BossDrum plane (back -0.4*s, front -0.08*s, shoulder -0.08*s below z_drum_bot)
+        bx_in_c = x_sign * (x_bay - 2.2 * s)
+        bx_lo_c = x_sign * (x_bay - 0.5 * s)      # Starts strictly INSIDE stone wall at Z=9.4*s!
+        bx_out_c = x_sign * (x_bay + 2.72 * s)    # 0.08 mm shy of BossDrum face -> 0 coplanar Boolean sliver!
+        xa_c, xb_c = min(bx_in_c, bx_out_c), max(bx_in_c, bx_out_c)
+        xa_0, xb_0 = min(bx_in_c, bx_lo_c), max(bx_in_c, bx_lo_c)
+        # Cradle flares smoothly from z=9.4*s (inside wall) -> full reach at z_drum_bot-0.08*s (40.0 deg!) -> up to cz!
         cradle_rings = [
-            (12.2 * s, [(min(bx_in, x_sign * (x_bay - 0.2 * s)), -2.6 * s), (max(bx_in, x_sign * (x_bay - 0.2 * s)), -2.6 * s),
-                        (max(bx_in, x_sign * (x_bay - 0.2 * s)), +2.6 * s), (min(bx_in, x_sign * (x_bay - 0.2 * s)), +2.6 * s)]),
-            (cz - 0.2 * s, [(xa_b, -boss_r * 0.96), (xb_b, -boss_r * 0.96), (xb_b, +boss_r * 0.96), (xa_b, +boss_r * 0.96)]),
-            (cz + 0.8 * s, [(xa_b, -boss_r * 0.96), (xb_b, -boss_r * 0.96), (xb_b, +boss_r * 0.96), (xa_b, +boss_r * 0.96)]),
+            (9.4 * s,            [(xa_0, -1.8 * s), (xb_0, -1.8 * s), (xb_0, +1.8 * s), (xa_0, +1.8 * s)]),
+            (z_drum_bot - 0.08 * s, [(xa_c, -2.2 * s), (xb_c, -2.2 * s), (xb_c, +2.2 * s), (xa_c, +2.2 * s)]),
+            (cz - 0.1 * s,       [(xa_c, -boss_r * 0.92), (xb_c, -boss_r * 0.92), (xb_c, +boss_r * 0.92), (xa_c, +boss_r * 0.92)]),
+            (cz + 0.8 * s,       [(xa_c, -boss_r * 0.92), (xb_c, -boss_r * 0.92), (xb_c, +boss_r * 0.92), (xa_c, +boss_r * 0.92)]),
         ]
         ornaments.append(make_loft_polygon_stack(cradle_rings, f"BossCradle_{x_sign}"))
         # Octagonal-beveled axle boss drum (45 deg top/bottom slopes -> 0 supports!)
@@ -1148,30 +1159,30 @@ def build_carriage_adhishthana(cfg: Dict[str, float]) -> bpy.types.Object:
     for y_sign in (-1.0, +1.0):
         y_in = y_sign * (y_bay - 1.5 * s)
         y_out = y_sign * (y_bay + 2.4 * s)
-        y_lo = y_sign * (y_bay - 0.1 * s)
+        y_lo = y_sign * (y_bay - 0.3 * s)
         beam_rings = []
         for zb, yo_k, wx in [
-            (13.4 * s, y_lo,  21.0 * s),
-            (16.0 * s, y_out, 22.0 * s),
+            (13.2 * s, y_lo,  21.0 * s),
+            (16.2 * s, y_out, 22.0 * s),
             (21.0 * s, y_out, 22.0 * s),
         ]:
             ya, yb = min(y_in, yo_k), max(y_in, yo_k)
             beam_rings.append((zb, [(-0.5 * wx, ya), (+0.5 * wx, ya), (+0.5 * wx, yb), (-0.5 * wx, yb)]))
         ornaments.append(make_loft_polygon_stack(beam_rings, f"BroadsideBeam_{y_sign}"))
 
-        # 9 bold vertical flutes on the axle drum (each cleanly disjoint!)
+        # 9 bold vertical flutes on the axle drum (start strictly inside beam & flare at <=43 deg -> 0 floating ribs!)
         bm_rib = bmesh.new()
         for k in range(-4, 5):
             rx = k * 2.15 * s
-            ya_r = min(y_sign * (y_bay + 1.5 * s), y_sign * (y_bay + 3.2 * s))
-            yb_r = max(y_sign * (y_bay + 1.5 * s), y_sign * (y_bay + 3.2 * s))
-            # 45-deg drafted bottom!
-            y_bot_a = min(y_sign * (y_bay + 1.5 * s), y_sign * (y_bay + 2.1 * s))
-            y_bot_b = max(y_sign * (y_bay + 1.5 * s), y_sign * (y_bay + 2.1 * s))
-            r0 = [bm_rib.verts.new(p) for p in [(rx - 0.48 * s, y_bot_a, 14.5 * s), (rx + 0.48 * s, y_bot_a, 14.5 * s),
-                                                (rx + 0.48 * s, y_bot_b, 14.5 * s), (rx - 0.48 * s, y_bot_b, 14.5 * s)]]
-            r1 = [bm_rib.verts.new(p) for p in [(rx - 0.56 * s, ya_r, 15.8 * s), (rx + 0.56 * s, ya_r, 15.8 * s),
-                                                (rx + 0.56 * s, yb_r, 15.8 * s), (rx - 0.56 * s, yb_r, 15.8 * s)]]
+            y_rib_in = y_sign * (y_bay - 0.4 * s)
+            ya_r = min(y_rib_in, y_sign * (y_bay + 3.2 * s))
+            yb_r = max(y_rib_in, y_sign * (y_bay + 3.2 * s))
+            y_bot_a = min(y_rib_in, y_sign * (y_bay + 0.0 * s))
+            y_bot_b = max(y_rib_in, y_sign * (y_bay + 0.0 * s))
+            r0 = [bm_rib.verts.new(p) for p in [(rx - 0.48 * s, y_bot_a, 13.6 * s), (rx + 0.48 * s, y_bot_a, 13.6 * s),
+                                                (rx + 0.48 * s, y_bot_b, 13.6 * s), (rx - 0.48 * s, y_bot_b, 13.6 * s)]]
+            r1 = [bm_rib.verts.new(p) for p in [(rx - 0.56 * s, ya_r, 17.4 * s), (rx + 0.56 * s, ya_r, 17.4 * s),
+                                                (rx + 0.56 * s, yb_r, 17.4 * s), (rx - 0.56 * s, yb_r, 17.4 * s)]]
             r2 = [bm_rib.verts.new(p) for p in [(rx - 0.56 * s, ya_r, 20.6 * s), (rx + 0.56 * s, ya_r, 20.6 * s),
                                                 (rx + 0.56 * s, yb_r, 20.6 * s), (rx - 0.56 * s, yb_r, 20.6 * s)]]
             bm_rib.faces.new(list(reversed(r0)))

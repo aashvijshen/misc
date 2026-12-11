@@ -66,7 +66,7 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
 | :--- | :--- | :---: | ---: | ---: | ---: | :---: | :--- |
 | `timber_plinth_base.stl` | Upright `Z=0` | `112.0 × 104.0 × 14.8` | `1,488` | `119.19` | `10,290.0` | `0 / 0` | `0` real overhangs (only `0.45 mm` shallow foot pads) |
 | `upapitha_stone_pedestal.stl` | Upright `Z=0` | `100.0 × 92.0 × 15.6` | `5,250` | `102.19` | `8,224.6` | `0 / 0` | `OH60 = 15.7 mm²` (tiny `0.55 mm` Maker's Mark recess lip) |
-| `carriage_adhishthana.stl` | Upright `Z=0` | `78.0 × 69.6 × 40.6` | `12,096` | `120.15` | `3,020.4` | `0 / 0` | All 3 cascading ledges `≤42°`; peaked `45°` sockets |
+| `carriage_adhishthana.stl` | Upright `Z=0` | `78.0 × 69.6 × 40.6` | `11,484` | `120.06` | `3,020.4` | `0 / 0` | `OH50/OH60 = 9.63 mm²`; **0 floating islands**; brackets, yoke cradle, ribs & 3 ledges `≤43°` |
 | `lotus_wheel.stl` (`×4`) | **FLAT Face-Up** | `36.0 × 36.0 × 10.6` | `57,056` | `4.37` | `941.9` | `0 / 0` | **`OH50 = 0.00 mm²`** (peaked `45°` rear hex socket!) |
 | `wheel_axle_pin.stl` (`×4`) | **FLAT on Side** | `7.6 × 6.4 × 5.1` | `44` | `0.16` | `11.9` | `0 / 0` | **`OH50 = 0.00 mm²`** |
 | `mandapa_colonnade.stl` | Upright `Z=0` | `73.4 × 66.6 × 38.0` | `10,818` | `58.41` | `3,020.6` | `0 / 0` | `OH60 = 22.3 mm²`; all 16 pillars & 4 corbel doorways `≤45°` |
@@ -81,7 +81,7 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
 ---
 
 ## 5. Current Status & Active Files
-- **Current Phase**: **Stage 1 Test Edition (`Iter 1.2`) — Physical Print Iterating (`Mandapa` & `Vimana` verified clean; `Kapota` Layer-1 overhang fixed & ready to reprint)**
+- **Current Phase**: **Stage 1 Test Edition (`Iter 1.3`) — Physical Print Iterating (`Mandapa` & `Vimana` verified clean; `Kapota` & `Carriage` overhangs/floating regions eliminated & ready to print support-free)**
 - **Active Files**:
   - Parametric Blender Generator: [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/build_ratha_lamp.py)
   - 3MF Packager Script: [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/export_3mf.py)
@@ -129,3 +129,21 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
   - **Added Permanent Slicer/Printer Playbook**: Created [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) documenting the Layer-1 cooling fan fix (`No cooling for the first: 1` layer), `Inner/Outer` wall order, `0.12mm High Quality` vs `Fine`, `Arachne`, Matte PLA moisture/temp rules, dish-soap PEI prep, and Z-hop safety.
 - **Next Steps**:
   - Reprint **only `Kapota_Eaves_Cornice`** (~1.5 hrs, with `No cooling first: 1 layer` + `Inner/Outer`) and complete Plates 1, 2, 3 (remaining `Upapitha`/`Carriage`), and 4 (`4×` Wheels @ `0.08 mm Extra Fine`).
+
+### Iteration 1.3 - 2026-12-11
+- **Slicer Check Finding (Bambu Studio, `carriage_adhishthana.stl`):**
+  - Before printing `Carriage_Adhishthana`, Bambu Studio flagged floating regions.
+  - Forensic downward-face audit isolated 4 horizontal mid-air ledges: outer end-face `EndBracket` bottoms starting outside the recessed *pratibhadra* wing at `Z = 13.60 mm` (`1.30 × 2.80 mm`), octagonal `BossDrum` bottom flat protruding past `BossCradle` at `Z = 13.32 mm`, broadside `AxleRibs` flat bottoms at `Z = 14.50 mm` (`10.37 mm²`), and `0.59 mm` horizontal bottom lips on `KumudaTeeth` at `Z = 5.70 mm`.
+- **Changes Made (`build_ratha_lamp.py` — 100% Sculptural Detail & Drop-In Preserved):**
+  - **Anchored End-Face Brackets (`EndBracket`)**: Started inner (`Z = 13.4 mm`) and outer (`Z = 12.4 mm`, strictly above `KumudaTeeth`) brackets inside the true stepped *Pancharatha* wall (`≤41.7°` corbel ramp) while preserving the exact proud outer bracket face.
+  - **Full-Reach Yoke Boss Cradle (`BossCradle`)**: Flared smoothly at `40.0°` from inside the wall (`Z = 9.4 mm`) up to `z_drum_bot - 0.08 mm` (offset `0.08 mm` in X and `0.4 mm` at the back from `BossDrum` to prevent coplanar Boolean slivers while eliminating the mid-air flat bottom).
+  - **Grounded Broadside Axle Ribs (`AxleRibs`)**: Anchored into the wall/beam at `Z = 13.6 mm` flaring at `43.4°` to full rib depth at `Z = 17.4 mm`.
+  - **Flush Diamond *Kumuda* Teeth (`add_diamond_kumuda_tooth`)**: Set lower vertex `v_bo` flush with the stone wall at `z0` (`0.00 mm²` bottom lip).
+  - Kept exact `car_h = 38.0 mm`, lug coordinates, central bore, and `+Y` key spline for 100% drop-in compatibility with already-printed `Mandapa` and `Vimana`.
+- **Verification**:
+  - `10/10` parts `nm=0, bd=0`; `17/17` EXACT Boolean collision checks `= 0.000000 mm³`.
+  - `Carriage_Adhishthana` `OH50/OH60` dropped to `9.63 mm²` (tiny bridged micro-lips on the central *kudu* balcony); connected-plateau local-Z-minimum audit confirmed **`0` true floating islands** above `Z = 0.2 mm`.
+  - Visual macro check on `previews/craft_closeup_wheels_and_mark.png` confirmed zero loss of carved detail.
+  - Repackaged `ratha_test_130mm_a1_plates.3mf` (`3.13 MiB`, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+- **Next Steps**:
+  - Print updated `Carriage_Adhishthana`, `Upapitha_Stone_Pedestal`, and `Kapota_Eaves_Cornice` (Plate 3, `0.12 mm High Quality`, `No cooling first: 1 layer`, `Inner/Outer`, `0` supports), plus `4× Lotus_Wheel` (Plate 4, `0.08 mm Extra Fine`) and Plates 1–2.
