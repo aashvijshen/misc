@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Export native editable Bambu Lab A1 multi-plate `.3mf` project for Ratha Lamp.
 
-Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` (Zero Nozzle Swap, ~12–14 hrs, Luxury 30% Gyroid):
-  - Plate 1 (0.40 mm, 0.12 mm HQ): Timber Plinth Base + 4x Horizontal-Grain Hex Axle Pins (Dark Walnut/Brown PLA)
+Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` (Zero Nozzle Swap, Luxury 30% Gyroid):
+  - Plate 1 (0.40 mm, 0.12 mm HQ): Timber Plinth Base + 4× Wheel Axle Pins + 4× Tower Lug Pins (Dark Walnut/Brown PLA)
   - Plate 2 (0.40 mm, 0.16 mm):    120-Rib Woven-Linen Drum Shade (optional) + Fluted Sanctum Diffuser Core (Warm Ivory/White PLA)
   - Plate 3 (0.40 mm, 0.12 mm HQ + Arachne): All 5 Stone Tiers (Upapitha w/ Side Maker's Mark, Carriage, Mandapa, Inverted Kapota, Vimana)
-  - Plate 4 (0.40 mm, 0.08 mm Extra Fine + Arachne): 4x Flat Monolithic Lotus Wheels (~1.5-2 hrs, near-resin sharpness!)
+  - Plate 4 (0.40 mm, 0.08 mm Extra Fine + Arachne): 4× Flat Monolithic Lotus Wheels (+ 2× Sculpted Elephants & Front Stone Steps on `--variant elephants`!)
 
-Stage 2 Hero Edition (`--mode hero`) — Optional Hybrid `0.40 mm` + `0.20 mm` (or All-`0.40 mm`) 6-Plate Pack!
+Stage 2 Hero Edition (`--mode hero`) — Optional Hybrid `0.40 mm` + `0.20 mm` (or All-`0.40 mm`) Multi-Plate Pack!
 
 Run via:
-  python3 projects/ratha_lamp/export_3mf.py --mode test
+  python3 projects/ratha_lamp/export_3mf.py --mode test --variant standard
+  python3 projects/ratha_lamp/export_3mf.py --mode test --variant elephants
 """
 
 import argparse
@@ -106,8 +107,10 @@ FILAMENTS_HERO = [
 ]
 
 
-def export_for_mode(mode: str = "test") -> None:
-    suffix = "" if mode == "test" else "_hero"
+def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
+    mode_sfx = "" if mode == "test" else "_hero"
+    var_sfx = "" if variant == "standard" else "_elephants"
+    suffix = f"{mode_sfx}{var_sfx}"
     parts_dir = os.path.join(PROJ_DIR, f"parts{suffix}")
     previews_dir = os.path.join(PROJ_DIR, f"previews{suffix}")
     os.makedirs(previews_dir, exist_ok=True)
@@ -117,12 +120,16 @@ def export_for_mode(mode: str = "test") -> None:
     filaments = FILAMENTS_TEST if mode == "test" else FILAMENTS_HERO
 
     part_specs = [
-        # Plate 1: Plinth & 4x Axle Pins (0.40 mm)
+        # Plate 1: Plinth, 4x Wheel Axle Pins & 4x Tower Alignment Lug Pins (0.40 mm)
         {"name": "Timber_Plinth_Base", "stl": "timber_plinth_base.stl", "extruder": 1, "overrides": PLINTH_HEAVY_04},
         {"name": "Wheel_Axle_Pin_1",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Wheel_Axle_Pin_2",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Wheel_Axle_Pin_3",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Wheel_Axle_Pin_4",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
+        {"name": "Tower_Lug_Pin_1",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
+        {"name": "Tower_Lug_Pin_2",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
+        {"name": "Tower_Lug_Pin_3",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
+        {"name": "Tower_Lug_Pin_4",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         # Plate 2: Translucent Drum Shade & Look-B Sanctum Diffuser (0.40 mm)
         {"name": "Linen_Drum_Shade",      "stl": "linen_drum_shade.stl",      "extruder": 2, "overrides": DIFFUSER_SHADE_04},
         {"name": "Sanctum_Diffuser_Core", "stl": "sanctum_diffuser_core.stl", "extruder": 2, "overrides": DIFFUSER_SHADE_04},
@@ -138,15 +145,31 @@ def export_for_mode(mode: str = "test") -> None:
         {"name": "Vimana_Temple_Tower",  "stl": "vimana_temple_tower.stl",  "extruder": 3, "overrides": stone_ov},
     ]
 
+    if variant == "elephants":
+        part_specs.extend([
+            {"name": "Elephant_Left",     "stl": "elephant_left.stl",     "extruder": 3, "overrides": wheel_ov},
+            {"name": "Elephant_Right",    "stl": "elephant_right.stl",    "extruder": 3, "overrides": wheel_ov},
+            {"name": "Front_Stone_Steps", "stl": "front_stone_steps.stl", "extruder": 3, "overrides": wheel_ov},
+        ])
+
+    p1_items = [
+        "Timber_Plinth_Base",
+        "Wheel_Axle_Pin_1", "Wheel_Axle_Pin_2", "Wheel_Axle_Pin_3", "Wheel_Axle_Pin_4",
+        "Tower_Lug_Pin_1", "Tower_Lug_Pin_2", "Tower_Lug_Pin_3", "Tower_Lug_Pin_4",
+    ]
+    p4_items = ["Lotus_Wheel_FL", "Lotus_Wheel_FR", "Lotus_Wheel_BL", "Lotus_Wheel_BR"]
+    if variant == "elephants":
+        p4_items.extend(["Elephant_Left", "Elephant_Right", "Front_Stone_Steps"])
+
     if mode == "test":
         plates = [
             {
                 "plate_id": 1,
-                "name": "P1_04mm_TimberPlinth_and_4xAxlePins",
-                "short_title": "Plate 1 (0.40 mm, 0.12 HQ): Plinth & 4× Pins",
-                "subtitle": "Walnut/Brown PLA | 30% Gyroid + Ballast Wells | Top Ironing | 0 Supports",
-                "auto_items": ["Timber_Plinth_Base", "Wheel_Axle_Pin_1", "Wheel_Axle_Pin_2", "Wheel_Axle_Pin_3", "Wheel_Axle_Pin_4"],
-                "gap_mm": 12.0,
+                "name": "P1_04mm_TimberPlinth_Axle_and_TowerPins",
+                "short_title": "Plate 1 (0.40 mm, 0.12 HQ): Plinth & 8× Pins",
+                "subtitle": "Walnut/Brown PLA | 30% Gyroid + Ballast Wells | 4× Axle + 4× Tower Lug Pins | 0 Supports",
+                "auto_items": p1_items,
+                "gap_mm": 10.0,
             },
             {
                 "plate_id": 2,
@@ -160,31 +183,33 @@ def export_for_mode(mode: str = "test") -> None:
                 "plate_id": 3,
                 "name": "P3_04mm_All5_StoneChariotTiers",
                 "short_title": "Plate 3 (0.40 mm, 0.12 HQ): All 5 Stone Tiers",
-                "subtitle": "Desert Tan Matte PLA | Arachne + Inner/Outer | 30% Gyroid | 0 Supports",
+                "subtitle": "Desert Tan Matte PLA | Arachne + Inner/Outer | Full Tier Lugs | 30% Gyroid | 0 Supports",
                 "auto_items": ["Upapitha_Stone_Pedestal", "Carriage_Adhishthana", "Kapota_Eaves_Cornice", "Mandapa_Colonnade", "Vimana_Temple_Tower"],
                 "gap_mm": 8.0,
             },
             {
                 "plate_id": 4,
-                "name": "P4_04mm_008ExtraFine_4xLotusWheels",
-                "short_title": "Plate 4 (0.40 mm, 0.08 Extra Fine): 4× Wheels",
-                "subtitle": "Desert Tan Matte PLA | 0.08 mm + Arachne | 8 Top Layers | ~1.5-2h | 0 Supports",
-                "auto_items": ["Lotus_Wheel_FL", "Lotus_Wheel_FR", "Lotus_Wheel_BL", "Lotus_Wheel_BR"],
-                "gap_mm": 14.0,
+                "name": "P4_04mm_008ExtraFine_Wheels_Elephants" if variant == "elephants" else "P4_04mm_008ExtraFine_4xLotusWheels",
+                "short_title": "Plate 4 (0.40 mm, 0.08 Fine): Wheels, Elephants & Steps" if variant == "elephants" else "Plate 4 (0.40 mm, 0.08 Extra Fine): 4× Wheels",
+                "subtitle": "Desert Tan Matte PLA | 0.08 mm Extra Fine + Arachne | 8 Top Layers | 0 Supports",
+                "auto_items": p4_items,
+                "gap_mm": 10.0,
             },
         ]
-        out_3mf = os.path.join(PROJ_DIR, "ratha_test_130mm_a1_plates.3mf")
-        title = "Ratha Lamp — Stage 1 Test Edition (130 mm Stone Chariot / All-0.40 mm)"
-        sub = "All-0.40 mm Single-Nozzle Plates (~12-14h) | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
+        out_name = "ratha_test_130mm_elephants_a1_plates.3mf" if variant == "elephants" else "ratha_test_130mm_a1_plates.3mf"
+        out_3mf = os.path.join(PROJ_DIR, out_name)
+        var_lbl = " — Front Elephants Edition" if variant == "elephants" else ""
+        title = f"Ratha Lamp{var_lbl} — Stage 1 Test Edition (130 mm Stone Chariot / All-0.40 mm)"
+        sub = "All-0.40 mm Single-Nozzle Plates | Full Tier Lugs | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
     else:
-        # Hero 235mm scale splits cleanly across 6 plates so every big piece fits 256x256 mm comfortably!
+        # Hero 235mm scale splits cleanly across plates so every big piece fits 256x256 mm comfortably!
         plates = [
             {
                 "plate_id": 1,
                 "name": "P1_04mm_Hero_TimberPlinth_and_Pins",
-                "short_title": "Plate 1 (0.40 mm): Hero Plinth & Pins",
+                "short_title": "Plate 1 (0.40 mm): Hero Plinth & 8× Pins",
                 "subtitle": "Walnut PLA | 0.12 mm HQ | 30% Gyroid | 0 Supports",
-                "auto_items": ["Timber_Plinth_Base", "Wheel_Axle_Pin_1", "Wheel_Axle_Pin_2", "Wheel_Axle_Pin_3", "Wheel_Axle_Pin_4"],
+                "auto_items": p1_items,
                 "gap_mm": 10.0,
             },
             {
@@ -216,7 +241,7 @@ def export_for_mode(mode: str = "test") -> None:
                 "name": "P5_02mm_Hero_4xLotusWheels_and_Vimana",
                 "short_title": "Plate 5 (0.20 mm): Hero 4× Wheels & Vimana",
                 "subtitle": "Sandstone Matte PLA | 0.08 mm Fine + Arachne | 0 Supports",
-                "auto_items": ["Lotus_Wheel_FL", "Lotus_Wheel_FR", "Lotus_Wheel_BL", "Lotus_Wheel_BR", "Vimana_Temple_Tower"],
+                "auto_items": p4_items + ["Vimana_Temple_Tower"],
                 "gap_mm": 10.0,
             },
             {
@@ -228,12 +253,14 @@ def export_for_mode(mode: str = "test") -> None:
                 "gap_mm": 10.0,
             },
         ]
-        out_3mf = os.path.join(PROJ_DIR, "ratha_hero_235mm_a1_plates.3mf")
-        title = "Ratha Lamp — Stage 2 Hero Edition (230 mm Stone Chariot / 395 mm Lamp)"
-        sub = "Hybrid 0.40/0.20 mm Zero-AMS Plates | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
+        out_name = "ratha_hero_235mm_elephants_a1_plates.3mf" if variant == "elephants" else "ratha_hero_235mm_a1_plates.3mf"
+        out_3mf = os.path.join(PROJ_DIR, out_name)
+        var_lbl = " — Front Elephants Edition" if variant == "elephants" else ""
+        title = f"Ratha Lamp{var_lbl} — Stage 2 Hero Edition (230 mm Stone Chariot / 395 mm Lamp)"
+        sub = "Hybrid 0.40/0.20 mm Zero-AMS Plates | Full Tier Lugs | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
 
     pack_bambu_3mf(
-        namespace_tag=f"ratha_lamp.{mode}.v1",
+        namespace_tag=f"ratha_lamp.{mode}.{variant}.v2",
         title=title,
         subtitle=sub,
         filaments=filaments,
@@ -248,8 +275,9 @@ def export_for_mode(mode: str = "test") -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["test", "hero"], default="test")
+    parser.add_argument("--variant", choices=["standard", "elephants"], default="standard")
     args = parser.parse_args()
-    export_for_mode(args.mode)
+    export_for_mode(args.mode, args.variant)
 
 
 if __name__ == "__main__":

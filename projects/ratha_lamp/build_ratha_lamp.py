@@ -54,12 +54,15 @@ TOOLS_DIR = os.path.join(REPO_ROOT, "tools")
 # =============================================================================
 # 1. PARAMETRIC SCALE & CLEARANCE CONFIGURATION
 # =============================================================================
-def get_config(mode: str = "test") -> Dict[str, float]:
+def get_config(mode: str = "test", variant: str = "standard") -> Dict[str, float]:
     """Return physical CAD dimensions (mm). Mechanical clearances stay absolute!"""
     s = 1.0 if mode == "test" else 1.80
+    fore_ext = (38.0 * s) if variant == "elephants" else 0.0
     cfg: Dict[str, float] = {
         "mode": mode,
+        "variant": variant,
         "scale": s,
+        "fore_ext": fore_ext,       # Forward (-X) forecourt extension for Hampi Front Elephants Edition
         # Absolute Bambu Lab A1 clearances (never scaled below safe physical tolerance)
         "fit_clear": 0.22,          # Slip/press-fit mating clearance for stacked tiers & pins
         "loose_clear": 0.30,        # Easy drop-in clearance for diffuser core & shade collar
@@ -93,18 +96,37 @@ def get_config(mode: str = "test") -> Dict[str, float]:
         "man_d": 64.0 * s,
         "man_h": 38.0 * s,
         "sanctum_outer": 45.0 * s,  # Square inner sanctum wall outer width
-        # Kapota Eaves Cornice (Module 6A — drop-in 14.2*s height, 1.0*s vertical Layer 1-8 collar, <=42.6 deg inverted!)
+        # Upper-Tier Alignment Lugs (Mandapa <-> Kapota integral lugs + Kapota <-> Vimana press-in lug pins!)
+        "mk_lug_x": 18.6 * s,       # Solid diagonal corners of Mandapa Sanctum Entablature
+        "mk_lug_y": 18.6 * s,
+        "mk_lug_h": 2.4 * s,
+        "mk_lug_b": 5.2 * s,
+        "mk_lug_t": 3.4 * s,
+        "kv_lug_x": 20.0 * s,       # Asymmetric rectangular pattern (prevents 90-deg mis-rotation!)
+        "kv_lug_y": 17.5 * s,
+        "kv_pin_w": 4.4 * s,        # Horizontal-grain double-chamfered square pin (printed flat!)
+        "kv_pin_h": 5.0 * s,        # 2.5*s into Kapota top + 2.5*s into Vimana bottom
+        "kv_sock_d": 2.75 * s,      # Straight wall depth before 45-deg pyramidal roof
+        "kv_tight_clear": 0.14,     # Snug press-fit into Kapota top (acts as permanent top lugs!)
+        # Kapota Eaves Cornice (Module 6A — 14.2*s height, 1.0*s vertical Layer 1-8 collar, <=42.6 deg inverted!)
         "kap_w": 83.0 * s,          # Bold 5.5*s mm overhanging eaves!
         "kap_d": 75.0 * s,
         "kap_top_w": 70.0 * s,      # Cleanly frames 67.6*s Vimana; total flare = 6.5*s over 8.0*s = <=42.6 deg!
         "kap_top_d": 62.0 * s,
         "kap_frieze_h": 5.2 * s,
         "kap_roof_h": 9.0 * s,      # 1.0*s vertical bed collar + 3.4*s (39.5 deg) + 0.8*s step + 3.8*s (42.6 deg)
-        "kap_h": 14.2 * s,          # UNCHANGED height -> 100% drop-in compatible with existing Mandapa & Vimana!
+        "kap_h": 14.2 * s,
+        "kap_soffit_d": 1.6 * s,    # Recessed underside eaves skirt dropping cleanly around Mandapa capitals!
         # Reconstructed Vimana Tower (Module 6B)
         "vim_w": 65.0 * s,
         "vim_d": 57.0 * s,
         "vim_h": 22.0 * s,
+        # Front Elephants & Central Hampi Stone Steps (Variant = 'elephants')
+        "ele_x": -63.0 * s,         # Elephant center along -X forecourt (3.5*s clear of Carriage!)
+        "ele_y": 20.5 * s,          # Left (-Y) & Right (+Y) flanking center aisle
+        "ele_lug_dx": 9.0 * s,      # Dual registration lugs per elephant at ele_x ± 9.0*s -> 0 rotation!
+        "step_x": -49.5 * s,        # Central miniature stone staircase nestled between elephants
+        "step_lug_y": 4.5 * s,
         # Lighting Hardware Pockets (absolute sizing for physical tealights / 5V COB / M10!)
         "tealight_bore_r": 19.9 if mode == "test" else 22.0,  # Ø39.8 mm slip-fit for Ø37.5 mm tealight
         "switch_port_r": 13.0 if mode == "test" else 16.0,    # Finger access / cable exit
@@ -122,7 +144,8 @@ def get_config(mode: str = "test") -> Dict[str, float]:
     cfg["z_upapitha"] = z0 + cfg["plinth_h"] + cfg["z_eps"]
     cfg["z_carriage"] = cfg["z_upapitha"] + cfg["up_h"] + cfg["z_eps"]
     cfg["z_mandapa"] = cfg["z_carriage"] + cfg["car_h"] + cfg["z_eps"]
-    cfg["z_kapota"] = cfg["z_mandapa"] + cfg["man_h"] + cfg["z_eps"]
+    # Kapota's 1.6*s recessed soffit ceiling rests directly on Mandapa's top deck!
+    cfg["z_kapota"] = cfg["z_mandapa"] + cfg["man_h"] - cfg["kap_soffit_d"] + cfg["z_eps"]
     cfg["z_vimana"] = cfg["z_kapota"] + cfg["kap_h"] + cfg["z_eps"]
     cfg["z_top_vimana"] = cfg["z_vimana"] + cfg["vim_h"]
     cfg["z_shade"] = cfg["z_top_vimana"] + cfg["z_eps"]  # Shade spider rests cleanly on Vimana crown shoulder!
@@ -430,6 +453,107 @@ def rect_pts(hx: float, hy: float, cham: float = 0.0) -> List[Tuple[float, float
     ]
 
 
+def rect_pts_bounds(x0: float, x1: float, y0: float, y1: float, cham: float = 0.0) -> List[Tuple[float, float]]:
+    """CCW chamfered 2D rectangle spanning exact [x0, x1] × [y0, y1] bounds (supports asymmetric forecourts)."""
+    if cham <= 1e-6:
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    c = cham
+    return [
+        (x0 + c, y0), (x1 - c, y0),
+        (x1, y0 + c), (x1, y1 - c),
+        (x1 - c, y1), (x0 + c, y1),
+        (x0, y1 - c), (x0, y0 + c),
+    ]
+
+
+def add_ellipsoid_to_bm(
+    bm: bmesh.types.BMesh,
+    cx: float, cy: float, cz: float,
+    rx: float, ry: float, rz: float,
+    u_seg: int = 18, v_seg: int = 10,
+    pitch_deg: float = 0.0,
+) -> None:
+    """Append a smooth watertight UV ellipsoid (optionally pitched in X-Z plane) directly into BMesh."""
+    cp = math.cos(math.radians(pitch_deg))
+    sp = math.sin(math.radians(pitch_deg))
+
+    def pt(lx: float, ly: float, lz: float) -> Tuple[float, float, float]:
+        rx_p = lx * cp + lz * sp
+        rz_p = -lx * sp + lz * cp
+        return (cx + rx_p, cy + ly, cz + rz_p)
+
+    v_bot = bm.verts.new(pt(0.0, 0.0, -rz))
+    v_top = bm.verts.new(pt(0.0, 0.0, +rz))
+    rings = []
+    for iv in range(1, v_seg):
+        phi = -0.5 * math.pi + math.pi * iv / float(v_seg)
+        cphi, sphi = math.cos(phi), math.sin(phi)
+        ring = []
+        for iu in range(u_seg):
+            th = 2.0 * math.pi * iu / float(u_seg)
+            ring.append(bm.verts.new(pt(rx * cphi * math.cos(th), ry * cphi * math.sin(th), rz * sphi)))
+        rings.append(ring)
+    for iu in range(u_seg):
+        inext = (iu + 1) % u_seg
+        bm.faces.new((v_bot, rings[0][inext], rings[0][iu]))
+        bm.faces.new((v_top, rings[-1][iu], rings[-1][inext]))
+    for r_i in range(len(rings) - 1):
+        r0, r1 = rings[r_i], rings[r_i + 1]
+        for iu in range(u_seg):
+            inext = (iu + 1) % u_seg
+            bm.faces.new((r0[iu], r0[inext], r1[inext], r1[iu]))
+
+
+def add_xz_tube_to_bm(
+    bm: bmesh.types.BMesh,
+    stations: Sequence[Tuple[float, float, float, float, float]],
+    n_seg: int = 20,
+    cap: bool = True,
+) -> None:
+    """Loft a twist-free smooth organic tube along a curve in (X, Y, Z) with tangent frame in X-Z plane.
+    Each station is `(cx, cy, cz, r_in_plane, r_lateral_y)`.
+    """
+    n_st = len(stations)
+    rings = []
+    for idx, (cx, cy, cz, rn, rb) in enumerate(stations):
+        if idx == 0:
+            dx = stations[1][0] - cx
+            dz = stations[1][2] - cz
+        elif idx == n_st - 1:
+            dx = cx - stations[-2][0]
+            dz = cz - stations[-2][2]
+        else:
+            dx = stations[idx + 1][0] - stations[idx - 1][0]
+            dz = stations[idx + 1][2] - stations[idx - 1][2]
+        ln = math.hypot(dx, dz)
+        if ln < 1e-6:
+            nx, nz = 0.0, -1.0
+        else:
+            # Right-handed frame (N, B=+Y, T): N × B = +T so side quads face strictly OUTWARD!
+            nx, nz = dz / ln, -dx / ln
+        ring = []
+        for i in range(n_seg):
+            th = 2.0 * math.pi * i / float(n_seg)
+            ct, st = math.cos(th), math.sin(th)
+            px = cx + rn * ct * nx
+            py = cy + rb * st
+            pz = cz + rn * ct * nz
+            ring.append(bm.verts.new((px, py, pz)))
+        rings.append(ring)
+    for r_i in range(n_st - 1):
+        r0, r1 = rings[r_i], rings[r_i + 1]
+        for i in range(n_seg):
+            j = (i + 1) % n_seg
+            bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+    if cap:
+        c0 = bm.verts.new((stations[0][0], stations[0][1], stations[0][2]))
+        c1 = bm.verts.new((stations[-1][0], stations[-1][1], stations[-1][2]))
+        for i in range(n_seg):
+            j = (i + 1) % n_seg
+            bm.faces.new((c0, rings[0][j], rings[0][i]))
+            bm.faces.new((c1, rings[-1][i], rings[-1][j]))
+
+
 def make_gabled_slot_y(cx: float, y0: float, y1: float, z0: float, w: float, h_rect: float, name: str) -> bpy.types.Object:
     """Horizontal tunnel along Y with 45-degree triangular gable roof (0 supports!)."""
     hw = 0.5 * w
@@ -726,65 +850,83 @@ def add_diamond_kumuda_tooth(
 
 def build_timber_plinth(cfg: Dict[str, float]) -> bpy.types.Object:
     """Module 1: Chamfered timber-style plinth (0.40 mm nozzle) with:
-      - Dual concealed top-fill ballast wells (add steel nuts/washers/plaster for luxury stone heft!)
-      - Wood-swap ready 4-corner dowel/bolt registration + central M10/switch port
-      - Rear (+Y) gabled wire exit channel (45 deg roof -> 0 supports!)
-      - 4x tapered top alignment lugs locking the Stone Upapitha pedestal.
+      - Concealed top-fill ballast wells (add steel nuts/washers/plaster for luxury stone heft!)
+      - Wood-swap ready alignment lugs + central M10/switch port
+      - Gabled wire exit channel (45 deg roof -> 0 supports!)
+      - Supports optional -X forecourt extension (`fore_ext`) for Hampi Front Elephants Edition!
     """
     s = cfg["scale"]
     hw = 0.5 * cfg["plinth_w"]
     hd = 0.5 * cfg["plinth_d"]
+    fore = cfg["fore_ext"]
+    x0, x1 = -hw - fore, +hw
+    y0, y1 = -hd, +hd
     h = cfg["plinth_h"]
     c_bot = 0.6
     c_top = 1.4 * s
 
     rings = [
-        (0.0,         rect_pts(hw - c_bot, hd - c_bot, 1.0 * s)),
-        (c_bot,       rect_pts(hw, hd, 1.2 * s)),
-        (h - c_top,   rect_pts(hw, hd, 1.2 * s)),
-        (h,           rect_pts(hw - c_top, hd - c_top, 1.0 * s)),
+        (0.0,         rect_pts_bounds(x0 + c_bot, x1 - c_bot, y0 + c_bot, y1 - c_bot, 1.0 * s)),
+        (c_bot,       rect_pts_bounds(x0,         x1,         y0,         y1,         1.2 * s)),
+        (h - c_top,   rect_pts_bounds(x0,         x1,         y0,         y1,         1.2 * s)),
+        (h,           rect_pts_bounds(x0 + c_top, x1 - c_top, y0 + c_top, y1 - c_top, 1.0 * s)),
     ]
     plinth = make_loft_polygon_stack(rings, "Timber_Plinth_Base")
 
-    # Add 4 tapered alignment lugs on top deck (28 deg taper -> 0 overhangs!)
+    # Add tapered alignment lugs on top deck (4 chariot lugs + 2 forecourt lugs on Elephants Edition!)
     lug_h = cfg["plinth_lug_h"]
     lx = 0.5 * cfg["up_w"] - 14.0 * s
     ly = 0.5 * cfg["up_d"] - 14.0 * s
+    lug_coords = [(-lx, -ly), (+lx, -ly), (-lx, +ly), (+lx, +ly)]
+    if fore > 1.0:
+        fx_lug = -(0.5 * cfg["up_w"] + fore) + 14.0 * s
+        lug_coords.extend([(fx_lug, -30.0 * s), (fx_lug, +30.0 * s)])
     lugs = []
-    for sx in (-1.0, +1.0):
-        for sy in (-1.0, +1.0):
-            lugs.append(make_frustum(
-                sx * lx, sy * ly, h - 0.5, h + lug_h,
-                8.2 * s, 8.2 * s, 5.4 * s, 5.4 * s, f"Lug_{sx}_{sy}"
-            ))
+    for li, (cx_l, cy_l) in enumerate(lug_coords):
+        lugs.append(make_frustum(
+            cx_l, cy_l, h - 0.5, h + lug_h,
+            8.2 * s, 8.2 * s, 5.4 * s, 5.4 * s, f"Lug_{li}"
+        ))
     batch_union(plinth, lugs)
 
     # Cutouts:
-    # 1. Central underside finger-switch access / M10 rod bore
+    # 1. Central underside finger-switch access / M10 rod bore + Rear gabled wire exit slot!
     cuts = [
         make_cyl(0.0, 0.0, -1.0, h + 2.0, cfg["switch_port_r"], cfg["switch_port_r"], 48, "CenterPort"),
-        # Rear (+Y) gabled wire channel along floor (for 5V USB or AC cord!)
-        make_gabled_slot_y(0.0, 0.0, hd + 2.0, -0.5, 6.0 * s, 3.6 * s, "RearCordSlot"),
     ]
-    # 2. Dual concealed top-fill ballast wells (flanking center port along ±X, cleanly hidden under Upapitha!)
+    if fore > 1.0:
+        # Elephants face -X -> route cord straight out the +X rear end!
+        slot_x = make_gabled_slot_y(0.0, 0.0, x1 + 2.0, -0.5, 6.0 * s, 3.6 * s, "RearCordSlotX")
+        mat_z = Matrix.Rotation(math.radians(-90.0), 4, "Z")
+        for v in slot_x.data.vertices:
+            v.co = mat_z @ v.co
+        slot_x.data.update()
+        clean_obj(slot_x, merge_dist=0.0)
+        cuts.append(slot_x)
+    else:
+        cuts.append(make_gabled_slot_y(0.0, 0.0, hd + 2.0, -0.5, 6.0 * s, 3.6 * s, "RearCordSlot"))
+
+    # 2. Concealed top-fill ballast wells (cleanly hidden under Upapitha!)
     bw_x0 = cfg["switch_port_r"] + 4.5 * s
     bw_x1 = 0.5 * cfg["up_w"] - 19.5 * s
     if bw_x1 - bw_x0 >= 8.0:
         for sx in (-1.0, +1.0):
             xa, xb = min(sx * bw_x0, sx * bw_x1), max(sx * bw_x0, sx * bw_x1)
             cuts.append(make_box(xa, xb, -20.0 * s, +20.0 * s, 2.6 * s, h + 1.0, f"BallastWell_{sx}"))
-    # Also front/back ballast wells if room
     by0 = cfg["switch_port_r"] + 4.5 * s
     by1 = 0.5 * cfg["up_d"] - 19.0 * s
     if by1 - by0 >= 8.0:
         cuts.append(make_box(-18.0 * s, +18.0 * s, -by1, -by0, 2.6 * s, h + 1.0, "BallastWell_Front"))
+    if fore > 1.0:
+        # Extra concealed forecourt ballast well under elephant courtyard (keeps entire 150 mm plinth rock-solid!)
+        cuts.append(make_box(-76.0 * s, -52.0 * s, -18.0 * s, +18.0 * s, 2.6 * s, h + 1.0, "BallastWell_Forecourt"))
 
     # 3. 4x underside silicone bumper foot recesses (Ø10.4 x 0.45 mm)
-    fx = hw - 12.0 * s
+    fx_l = x0 + 12.0 * s
+    fx_r = x1 - 12.0 * s
     fy = hd - 12.0 * s
-    for sx in (-1.0, +1.0):
-        for sy in (-1.0, +1.0):
-            cuts.append(make_cyl(sx * fx, sy * fy, -0.5, 0.45, 5.2, 5.2, 32, f"Foot_{sx}_{sy}"))
+    for fi, (fx_p, fy_p) in enumerate(((fx_l, -fy), (fx_r, -fy), (fx_l, +fy), (fx_r, +fy))):
+        cuts.append(make_cyl(fx_p, fy_p, -0.5, 0.45, 5.2, 5.2, 32, f"Foot_{fi}"))
 
     batch_difference(plinth, cuts)
     clean_obj(plinth)
@@ -793,29 +935,33 @@ def build_timber_plinth(cfg: Dict[str, float]) -> bpy.types.Object:
 
 
 def build_upapitha_pedestal(cfg: Dict[str, float]) -> bpy.types.Object:
-    """Module 2: Carved Stone Upapitha Pedestal (0.20 mm nozzle!) with:
+    """Module 2: Carved Stone Upapitha Pedestal with:
       - Crisp stepped architectural crown lip + recessed bas-relief frieze bays on ALL 4 sides
       - Sculpted miniature lotus-scroll & temple frieze panels in every decorative bay
       - Strictly vertical flat center bay on Right (+X) ready for `tools/maker_mark.py` cartouche!
-      - Central Tealight #1 seating well + underside lug sockets + top registration lugs for Carriage.
+      - Central Tealight #1 seating well + underside lug sockets + top registration lugs for Carriage
+        (and forecourt lugs for 2× Hampi Elephants + Central Stone Steps on `--variant elephants`!).
     """
     s = cfg["scale"]
     hw = 0.5 * cfg["up_w"]
     hd = 0.5 * cfg["up_d"]
+    fore = cfg["fore_ext"]
+    x0, x1 = -hw - fore, +hw
+    y0, y1 = -hd, +hd
     h = cfg["up_h"]
     c_bot = 0.45
 
-    # Main stone slab with strictly vertical frieze walls (Z = 0.45 .. h - 1.4*s) and crisp stepped top lip
+    # Main stone slab with strictly vertical frieze walls (Z = 0.45 .. h - 1.3*s) and crisp stepped top lip
     rings = [
-        (0.0,           rect_pts(hw - c_bot, hd - c_bot, 0.8 * s)),
-        (c_bot,         rect_pts(hw, hd, 0.9 * s)),
-        (h - 1.3 * s,   rect_pts(hw, hd, 0.9 * s)),
-        (h - 0.6 * s,   rect_pts(hw - 0.8 * s, hd - 0.8 * s, 0.8 * s)),
-        (h,             rect_pts(hw - 1.6 * s, hd - 1.6 * s, 0.7 * s)),
+        (0.0,           rect_pts_bounds(x0 + c_bot,   x1 - c_bot,   y0 + c_bot,   y1 - c_bot,   0.8 * s)),
+        (c_bot,         rect_pts_bounds(x0,           x1,           y0,           y1,           0.9 * s)),
+        (h - 1.3 * s,   rect_pts_bounds(x0,           x1,           y0,           y1,           0.9 * s)),
+        (h - 0.6 * s,   rect_pts_bounds(x0 + 0.8 * s, x1 - 0.8 * s, y0 + 0.8 * s, y1 - 0.8 * s, 0.8 * s)),
+        (h,             rect_pts_bounds(x0 + 1.6 * s, x1 - 1.6 * s, y0 + 1.6 * s, y1 - 1.6 * s, 0.7 * s)),
     ]
     up = make_loft_polygon_stack(rings, "Upapitha_Stone_Pedestal")
 
-    # Add top seating registration plinth boss & 4 tapered alignment keys for Carriage (Module 3)
+    # Add top registration lugs for Carriage (4x) + Forecourt Elephants (4x) & Stone Steps (2x) if variant='elephants'!
     top_lugs = []
     clx = 0.5 * cfg["car_w"] - 12.0 * s
     cly = 0.5 * cfg["car_d"] - 10.0 * s
@@ -824,6 +970,21 @@ def build_upapitha_pedestal(cfg: Dict[str, float]) -> bpy.types.Object:
             top_lugs.append(make_frustum(
                 sx * clx, sy * cly, h - 0.5, h + 2.6 * s,
                 7.2 * s, 7.2 * s, 4.8 * s, 4.8 * s, f"UpTopLug_{sx}_{sy}"
+            ))
+    if fore > 1.0:
+        # 2x dual lugs per elephant (prevents any yaw rotation; height 2.05*s fits cleanly inside 4.4*s plinth!)
+        ex, ey, edx = cfg["ele_x"], cfg["ele_y"], cfg["ele_lug_dx"]
+        for sy_e in (-1.0, +1.0):
+            for sx_e in (-1.0, +1.0):
+                top_lugs.append(make_frustum(
+                    ex + sx_e * edx, sy_e * ey, h - 0.5, h + 2.05 * s,
+                    5.6 * s, 5.6 * s, 3.4 * s, 3.4 * s, f"EleForeLug_{sy_e}_{sx_e}"
+                ))
+        # 2x registration lugs for central Hampi stone steps!
+        for sy_s in (-1.0, +1.0):
+            top_lugs.append(make_frustum(
+                cfg["step_x"], sy_s * cfg["step_lug_y"], h - 0.5, h + 2.0 * s,
+                4.2 * s, 4.2 * s, 2.6 * s, 2.6 * s, f"StepForeLug_{sy_s}"
             ))
     batch_union(up, top_lugs)
 
@@ -918,7 +1079,7 @@ def build_upapitha_pedestal(cfg: Dict[str, float]) -> bpy.types.Object:
         reliefs.append(finalize_bm(bm_r, f"BayRelief_{tag}"))
 
     def add_frieze_bay_x(yc: float, bw: float, x_sign: float, tag: str) -> None:
-        x_wall = x_sign * hw
+        x_wall = x1 if x_sign > 0 else x0
         x_in = x_wall - x_sign * bay_d
         x_out = x_wall + x_sign * 0.25
         bm_c = bmesh.new()
@@ -993,9 +1154,14 @@ def build_upapitha_pedestal(cfg: Dict[str, float]) -> bpy.types.Object:
                     bm_r.faces.new((vr[rii][ii], vr[rii][jj], vr[rii + 1][jj], vr[rii + 1][ii]))
         reliefs.append(finalize_bm(bm_r, f"BayRelief_{tag}"))
 
-    # Front (-Y) and Back (+Y): 4 balanced frieze panels
+    # Front (-Y) and Back (+Y): 4 bays (Standard) or 6 bays wrapping the extended forecourt (Elephants)!
+    y_bay_xs = (
+        (-74.0 * s, -52.0 * s, -30.0 * s, -8.0 * s, +14.0 * s, +36.0 * s)
+        if fore > 1.0
+        else (-33.0 * s, -11.0 * s, +11.0 * s, +33.0 * s)
+    )
     for y_sign, ytag in ((-1.0, "F"), (+1.0, "B")):
-        for idx, xc in enumerate((-33.0 * s, -11.0 * s, +11.0 * s, +33.0 * s)):
+        for idx, xc in enumerate(y_bay_xs):
             add_frieze_bay_y(xc, 17.5 * s, y_sign, f"{ytag}{idx}")
 
     # Left (-X): 3 balanced frieze panels
@@ -1011,13 +1177,16 @@ def build_upapitha_pedestal(cfg: Dict[str, float]) -> bpy.types.Object:
     lug_h = cfg["plinth_lug_h"]
     lx = 0.5 * cfg["up_w"] - 14.0 * s
     ly = 0.5 * cfg["up_d"] - 14.0 * s
-    for sx in (-1.0, +1.0):
-        for sy in (-1.0, +1.0):
-            cuts.append(make_peaked_socket(
-                sx * lx, sy * ly, -0.5, lug_h + 0.35,
-                8.2 * s + 2.0 * fc, 8.2 * s + 2.0 * fc,
-                5.4 * s + 2.0 * fc, 5.4 * s + 2.0 * fc, f"UpLugSock_{sx}_{sy}"
-            ))
+    sock_coords = [(-lx, -ly), (+lx, -ly), (-lx, +ly), (+lx, +ly)]
+    if fore > 1.0:
+        fx_lug = -(0.5 * cfg["up_w"] + fore) + 14.0 * s
+        sock_coords.extend([(fx_lug, -30.0 * s), (fx_lug, +30.0 * s)])
+    for si, (cx_s, cy_s) in enumerate(sock_coords):
+        cuts.append(make_peaked_socket(
+            cx_s, cy_s, -0.5, lug_h + 0.35,
+            8.2 * s + 2.0 * fc, 8.2 * s + 2.0 * fc,
+            5.4 * s + 2.0 * fc, 5.4 * s + 2.0 * fc, f"UpLugSock_{si}"
+        ))
 
     # Central Tealight #1 seating pocket (bottom lip retains tealight, Ø26mm hole below for switch!)
     r_tl = cfg["tealight_bore_r"]
@@ -1684,6 +1853,16 @@ def build_mandapa_colonnade(cfg: Dict[str, float]) -> bpy.types.Object:
                 7.6 * s, 7.2 * s, 1.5 * s, y_sign, f"ManSideShrine_{y_sign}_{sx}", include_figure=False
             ))
 
+    # 6. 4 Tapered Alignment Lugs on Mandapa Sanctum Entablature Top (positively locks Kapota Eaves Cornice!)
+    mklx, mkly = cfg["mk_lug_x"], cfg["mk_lug_y"]
+    for sx in (-1.0, +1.0):
+        for sy in (-1.0, +1.0):
+            portals.append(make_frustum(
+                sx * mklx, sy * mkly, h - 0.6, h + cfg["mk_lug_h"],
+                cfg["mk_lug_b"], cfg["mk_lug_b"], cfg["mk_lug_t"], cfg["mk_lug_t"],
+                f"ManTopLug_{sx}_{sy}"
+            ))
+
     batch_union(mandapa, [sanctum, pillars_obj] + portals)
 
     # CUTOUTS:
@@ -1868,8 +2047,37 @@ def build_kapota_eaves(cfg: Dict[str, float]) -> Tuple[bpy.types.Object, bpy.typ
     ]
     # 2. Recessed underside shadow soffit (creates crisp recessed overhang around the Mandapa capitals;
     #    prints facing straight UP when inverted -> 0 supports!)
-    sh_in = 0.5 * cfg["sanctum_outer"] + 1.8 * s + 0.5
-    cuts.append(make_box(-(hw - 6.0 * s), +(hw - 6.0 * s), -(hd - 6.0 * s), +(hd - 6.0 * s), -0.5, 1.6 * s, "KapSoffitRecess"))
+    soffit_d = cfg["kap_soffit_d"]
+    cuts.append(make_box(-(hw - 6.0 * s), +(hw - 6.0 * s), -(hd - 6.0 * s), +(hd - 6.0 * s), -0.5, soffit_d, "KapSoffitRecess"))
+
+    # 3. 4x Tapered Underside Sockets matching Mandapa Top Lugs (open straight UP when printed inverted -> 0.00 mm² overhang!)
+    mklx, mkly = cfg["mk_lug_x"], cfg["mk_lug_y"]
+    for sx in (-1.0, +1.0):
+        for sy in (-1.0, +1.0):
+            cuts.append(make_frustum(
+                sx * mklx, sy * mkly, soffit_d - 0.5, soffit_d + cfg["mk_lug_h"] + 0.35,
+                cfg["mk_lug_b"] + 2.0 * fc, cfg["mk_lug_b"] + 2.0 * fc,
+                cfg["mk_lug_t"] + 2.0 * fc, cfg["mk_lug_t"] + 2.0 * fc,
+                f"KapBotSock_{sx}_{sy}"
+            ))
+
+    # 4. 4x Top-Deck 45-deg Peaked Sockets for Press-In Tower Lug Pins (sit at Z_print=0 when inverted -> 0.00 mm² overhang!)
+    kvlx, kvly = cfg["kv_lug_x"], cfg["kv_lug_y"]
+    kv_w_tight = cfg["kv_pin_w"] + 2.0 * cfg["kv_tight_clear"]
+    kv_d = cfg["kv_sock_d"]
+    for sx in (-1.0, +1.0):
+        for sy in (-1.0, +1.0):
+            # Build upright peaked socket, then flip Z -> h - Z so apex points DOWN in upright world (= straight UP on printer!)
+            sk = make_peaked_socket(
+                sx * kvlx, sy * kvly, -0.5, kv_d,
+                kv_w_tight, kv_w_tight, kv_w_tight, kv_w_tight,
+                f"KapTopSock_{sx}_{sy}"
+            )
+            for v in sk.data.vertices:
+                v.co.z = h - v.co.z
+            sk.data.update()
+            clean_obj(sk, merge_dist=0.0)
+            cuts.append(sk)
 
     batch_difference(kap, cuts)
     clean_obj(kap)
@@ -1992,6 +2200,18 @@ def build_vimana_tower(cfg: Dict[str, float]) -> bpy.types.Object:
     cuts.append(make_peaked_socket(0.0, r_sb + 0.3, -0.5, 4.0, 3.6 + 2.0 * fc, 3.2 + 2.0 * fc,
                                    3.6 + 2.0 * fc, 3.2 + 2.0 * fc, "VimDiffKey"))
 
+    # 2b. 4x Bottom 45-deg Peaked Sockets matching Kapota Press-In Tower Lug Pins (0.00 mm² overhang!)
+    kvlx, kvly = cfg["kv_lug_x"], cfg["kv_lug_y"]
+    kv_w_slip = cfg["kv_pin_w"] + 2.0 * fc
+    kv_d = cfg["kv_sock_d"]
+    for sx in (-1.0, +1.0):
+        for sy in (-1.0, +1.0):
+            cuts.append(make_peaked_socket(
+                sx * kvlx, sy * kvly, -0.5, kv_d,
+                kv_w_slip, kv_w_slip, kv_w_slip, kv_w_slip,
+                f"VimBotSock_{sx}_{sy}"
+            ))
+
     # 3. Top Recessed Tealight #2 Cup (Test) / Lamp Socket Cup (Hero) + Center Wire Conduit
     r_tl = cfg["tealight_bore_r"]
     cup_floor_z = 8.2 * s  # Leaves solid 4.0 mm divider floor between Sanctum Diffuser & Tealight #2!
@@ -2006,6 +2226,35 @@ def build_vimana_tower(cfg: Dict[str, float]) -> bpy.types.Object:
     return vim
 
 
+def build_tower_lug_pin(cfg: Dict[str, float]) -> bpy.types.Object:
+    """Module 6C: Horizontal-Grain Double-Chamfered Tower Alignment Lug Pin (`tower_lug_pin.stl`, ×4).
+    Printed FLAT on its side (0.00 mm² overhang!) for maximum shear strength:
+      - Snug press-fit (+0.14 mm) into Kapota top sockets -> permanently acts as Kapota's top lugs!
+      - Smooth slip-fit (+0.22 mm) into Vimana underside sockets -> zero lateral/rotational play!
+      - Symmetric 33.7-deg lead-in chamfers on both ends so it cannot be inserted upside-down.
+    """
+    s = cfg["scale"]
+    w = cfg["kv_pin_w"]
+    L = cfg["kv_pin_h"]
+    c_len = 0.50 * s
+    w_tip = w - 1.20 * s  # 0.60*s radial drop over 0.50*s axial run = 39.8 deg overhang when laid flat!
+    rings = [
+        (-0.5 * L,          rect_pts(0.5 * w_tip, 0.5 * w_tip, 0.15 * s)),
+        (-0.5 * L + c_len,  rect_pts(0.5 * w,     0.5 * w,     0.25 * s)),
+        (+0.5 * L - c_len,  rect_pts(0.5 * w,     0.5 * w,     0.25 * s)),
+        (+0.5 * L,          rect_pts(0.5 * w_tip, 0.5 * w_tip, 0.15 * s)),
+    ]
+    pin = make_loft_polygon_stack(rings, "Tower_Lug_Pin")
+    # Rotate +90 deg around Y so one flat side rests glass-flat on Z = 0!
+    mat_flat = Matrix.Rotation(math.radians(90.0), 4, "Y")
+    for v in pin.data.vertices:
+        v.co = mat_flat @ v.co
+    pin.data.update()
+    clean_obj(pin)
+    seat_z_zero(pin)
+    return pin
+
+
 def build_sanctum_diffuser_core(cfg: Dict[str, float]) -> bpy.types.Object:
     """Module 7A: Fluted Translucent Warm-Ivory Sanctum Diffuser Core (0.40 mm nozzle, 0 supports!)
     Continuous hollow inner lantern rising from inside the Carriage upper bore, through the Mandapa
@@ -2017,9 +2266,9 @@ def build_sanctum_diffuser_core(cfg: Dict[str, float]) -> bpy.types.Object:
     r_out = cfg["sanctum_bore_r"] - lc      # Clean slip-fit into Ø36.8 mm bore!
     r_in = r_out - cfg["diffuser_wall"]     # 1.26 mm = 3 solid translucent perimeters!
 
-    # Spans from z_carriage + 26.5*s up to z_vimana + 3.5 mm!
-    z_start = cfg["z_carriage"] + 26.5 * cfg["scale"]
-    z_end = cfg["z_vimana"] + 3.5
+    # Spans from z_carriage + 25.5*s up to z_vimana + 3.2 mm (clears seated Kapota soffit w/ 0.8 mm headroom!)
+    z_start = cfg["z_carriage"] + 25.5 * cfg["scale"]
+    z_end = cfg["z_vimana"] + 3.2
     h = z_end - z_start
 
     # Fluted 72-segment outer cylinder with subtle 0.25 mm light-scattering temple flutes
@@ -2136,6 +2385,631 @@ def build_linen_drum_shade(cfg: Dict[str, float]) -> bpy.types.Object:
     return shade
 
 
+def build_hampi_elephant(cfg: Dict[str, float], mirror_y: bool = False) -> bpy.types.Object:
+    """Module 8A (`--variant elephants`): Museum-Grade Zero-Support Sculpted Vijayanagara Granite Elephant!
+    Built organically in +X-facing local coords (then mirrored for Right side & rotated 180 deg to face -X):
+      - Stepped architectural granite plinth base (Z = 0..4.4*s) w/ 2x 45-deg peaked registration sockets
+      - 4 TRULY FREESTANDING muscular striding pillar legs w/ open daylight beneath a 42-deg vaulted belly!
+        (Flared feet, 12 carved toenails & sculpted beaded temple anklets Nupura)
+      - Smooth Catmull-Clark subdivided Elephas maximus anatomy: high-arched back, broad ribcage,
+        sloping haunches (<=36 deg), subtly merged twin cranial Kumbha domes, calm almond eyes,
+        thin curved swept-back Asian ears w/ rolled upper folds, and tucked braided tail grounded cleanly
+      - Richly sculpted Vijayanagara temple caparison (Jhul): smooth subdivided brocade cloth, crisp
+        45-deg diamond-quilted relief cords, ornamental double-border hem, teardrop flank bells (<=38 deg),
+        top lotus howdah pad, ceremonial chest garland (Mala) & regal forehead Nettipattam tiara
+      - Ring-wrinkled muscular trunk sweeping gracefully onto a carved front Lotus Offering Pedestal
+        holding a sculpted lotus bud (open daylight behind trunk -> ZERO supports, unbreakable!)
+      - Twin proud forward-sweeping carved tusks (<=42 deg lower slope).
+    """
+    s = cfg["scale"]
+    fc = cfg["fit_clear"]
+    sub_objs: List[bpy.types.Object] = []
+
+    def add_sub(bm: bmesh.types.BMesh, tag: str, smooth_levels: int = 0) -> None:
+        o = finalize_bm(bm, f"Ele_{tag}")
+        if smooth_levels > 0:
+            ss = o.modifiers.new(name="Subsurf", type="SUBSURF")
+            ss.levels = smooth_levels
+            ss.render_levels = smooth_levels
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier=ss.name)
+            clean_obj(o, merge_dist=0.0)
+        sub_objs.append(o)
+
+    def add_teardrop_bead(bm: bmesh.types.BMesh, cx: float, cy: float, cz: float, rx: float, ry: float, rz: float, y_in_dir: float = 0.0) -> None:
+        """Teardrop/diamond ornament tapered cleanly inward at its base (<=38 deg -> ZERO floating vertex!)."""
+        # Vertical 4-ring loft tapering smoothly into parent wall at bottom!
+        n_s = 12
+        rings_b = [
+            (cz - rz,         0.18, 0.18, y_in_dir * ry * 0.85),
+            (cz - 0.35 * rz,  0.78, 0.78, y_in_dir * ry * 0.20),
+            (cz + 0.15 * rz,  1.00, 1.00, 0.0),
+            (cz + 0.65 * rz,  0.72, 0.72, y_in_dir * ry * 0.25),
+            (cz + rz,         0.15, 0.15, y_in_dir * ry * 0.75),
+        ]
+        vr = []
+        for (zb, sx_b, sy_b, dy_b) in rings_b:
+            vr.append([
+                bm.verts.new((cx + rx * sx_b * math.cos(2.0 * math.pi * i / n_s),
+                              cy + dy_b + ry * sy_b * math.sin(2.0 * math.pi * i / n_s), zb))
+                for i in range(n_s)
+            ])
+        bm.faces.new(list(reversed(vr[0])))
+        bm.faces.new(vr[-1])
+        for ri in range(len(vr) - 1):
+            for i in range(n_s):
+                j = (i + 1) % n_s
+                bm.faces.new((vr[ri][i], vr[ri][j], vr[ri + 1][j], vr[ri + 1][i]))
+
+    # 1. FOUR TRULY FREESTANDING MUSCULAR STRIDING PILLAR LEGS + TOENAILS + SCULPTED ANKLETS!
+    # Open daylight underneath the belly (Z = 4.4..15.5) thanks to clean <=42 deg groin/belly arches!
+    leg_defs = [
+        ("FL", +7.2 * s, +4.7 * s, +0.45 * s),   # Outer front leg stepping gracefully forward!
+        ("FR", +5.8 * s, -4.7 * s, +0.30 * s),
+        ("RL", -10.0 * s, +4.7 * s, -0.35 * s),
+        ("RR", -8.6 * s, -4.7 * s, -0.20 * s),
+    ]
+    for ltag, lx, ly, knee_dx in leg_defs:
+        bm_l = bmesh.new()
+        leg_rings_spec = [
+            (3.4 * s,  lx + 0.2 * s,  ly,          3.65 * s, 3.25 * s),
+            (5.2 * s,  lx + 0.35 * s, ly,          3.45 * s, 3.05 * s),
+            (7.4 * s,  lx + 0.1 * s,  ly,          2.95 * s, 2.75 * s),
+            (11.5 * s, lx,            ly,          3.15 * s, 2.95 * s),
+            (15.2 * s, lx + knee_dx,  ly * 0.96,   3.65 * s, 3.45 * s),
+            (18.8 * s, lx + 0.2 * knee_dx, ly * 0.86, 4.65 * s, 4.25 * s),  # <=42 deg upward flare into belly!
+            (23.5 * s, lx - 0.2 * s,  ly * 0.72,   5.35 * s, 4.45 * s),
+            (28.0 * s, lx - 0.3 * s,  ly * 0.60,   5.20 * s, 4.10 * s),
+        ]
+        n_lseg = 22
+        v_rings = []
+        for (zl, cx_l, cy_l, rx_l, ry_l) in leg_rings_spec:
+            v_rings.append([
+                bm_l.verts.new((cx_l + rx_l * math.cos(2.0 * math.pi * i / n_lseg),
+                                cy_l + ry_l * math.sin(2.0 * math.pi * i / n_lseg), zl))
+                for i in range(n_lseg)
+            ])
+        bm_l.faces.new(list(reversed(v_rings[0])))
+        bm_l.faces.new(v_rings[-1])
+        for ri in range(len(v_rings) - 1):
+            for i in range(n_lseg):
+                j = (i + 1) % n_lseg
+                bm_l.faces.new((v_rings[ri][i], v_rings[ri][j], v_rings[ri + 1][j], v_rings[ri + 1][i]))
+        add_sub(bm_l, f"Leg_{ltag}", smooth_levels=1)
+
+        # 3 sculpted rounded granite toenails along front rim of each foot (rooted cleanly at Z=4.0 -> 0 overhang!)
+        for ang_deg in (-36.0, 0.0, +36.0):
+            ang = math.radians(ang_deg)
+            nx = lx + 0.35 * s + 3.25 * s * math.cos(ang)
+            ny = ly + 2.90 * s * math.sin(ang)
+            bm_n = bmesh.new()
+            add_ellipsoid_to_bm(bm_n, nx, ny, 4.55 * s, 0.82 * s, 0.70 * s, 0.98 * s, u_seg=12, v_seg=8)
+            add_sub(bm_n, f"Nail_{ltag}_{ang_deg}")
+
+        # Continuous sculpted Vijayanagara temple anklet collar (drafted <=38 deg below -> ZERO floating beads!)
+        bm_ak = bmesh.new()
+        n_ak = 24
+        ak_rings = []
+        for (za, r_off, wave_a) in [
+            (5.6 * s, -0.25 * s, 0.0),
+            (6.5 * s, +0.38 * s, 0.14 * s),
+            (7.1 * s, +0.42 * s, 0.16 * s),
+            (7.9 * s, -0.25 * s, 0.0),
+        ]:
+            ak_rings.append([
+                bm_ak.verts.new((
+                    lx + 0.12 * s + (3.00 * s + r_off + wave_a * math.cos(10.0 * 2.0 * math.pi * i / n_ak)) * math.cos(2.0 * math.pi * i / n_ak),
+                    ly + (2.80 * s + r_off + wave_a * math.cos(10.0 * 2.0 * math.pi * i / n_ak)) * math.sin(2.0 * math.pi * i / n_ak),
+                    za,
+                ))
+                for i in range(n_ak)
+            ])
+        bm_ak.faces.new(list(reversed(ak_rings[0])))
+        bm_ak.faces.new(ak_rings[-1])
+        for ri in range(len(ak_rings) - 1):
+            for i in range(n_ak):
+                j = (i + 1) % n_ak
+                bm_ak.faces.new((ak_rings[ri][i], ak_rings[ri][j], ak_rings[ri + 1][j], ak_rings[ri + 1][i]))
+        add_sub(bm_ak, f"Anklet_{ltag}")
+
+    # 2. 40-DEGREE VAULTED POINTED UNDERBELLY ARCH (OPEN DAYLIGHT BETWEEN ALL 4 LEGS! ZERO SUPPORTS!)
+    # Kept crisp (no Subsurf rounding on apex!) and strictly inside leg X-bounds -> ZERO overhang >44 deg!
+    for (ax_c, z_spring, x_half) in [
+        (+6.5 * s, 10.6 * s, 2.2 * s),   # Front legs transverse groin arch (stays strictly inside both front legs!)
+        (-9.3 * s, 10.6 * s, 2.2 * s),   # Rear legs transverse groin arch (stays strictly inside both rear legs!)
+    ]:
+        bm_ga = bmesh.new()
+        ga_prof = [
+            (-4.6 * s, z_spring),
+            (-4.6 * s, 21.0 * s),
+            (+4.6 * s, 21.0 * s),
+            (+4.6 * s, z_spring),
+            (0.0,      z_spring + 5.8 * s),  # 38.4 deg pointed groin arch!
+        ]
+        r0 = [bm_ga.verts.new((ax_c - x_half, py, pz)) for (py, pz) in ga_prof]
+        r1 = [bm_ga.verts.new((ax_c + x_half, py, pz)) for (py, pz) in ga_prof]
+        bm_ga.faces.new(list(reversed(r0)))
+        bm_ga.faces.new(r1)
+        for i in range(5):
+            j = (i + 1) % 5
+            bm_ga.faces.new((r0[i], r0[j], r1[j], r1[i]))
+        add_sub(bm_ga, f"GroinArch_{ax_c:.1f}")
+
+    # Longitudinal 39-deg pointed belly arch bridging Front legs <-> Rear legs -> OPEN UNDERBELLY, <=42 deg!
+    bm_la = bmesh.new()
+    la_prof_xz = [
+        (-9.6 * s,  10.2 * s),
+        (-9.6 * s,  22.5 * s),
+        (+7.2 * s,  22.5 * s),
+        (+7.2 * s,  10.2 * s),
+        (+4.8 * s,  10.2 * s),
+        (-1.4 * s,  18.0 * s),   # 38.5 deg pointed longitudinal arch! (6.2*s run over 7.8*s rise!)
+        (-7.6 * s,  10.2 * s),
+    ]
+    r0 = [bm_la.verts.new((px, -4.8 * s, pz)) for (px, pz) in la_prof_xz]
+    r1 = [bm_la.verts.new((px, +4.8 * s, pz)) for (px, pz) in la_prof_xz]
+    bm_la.faces.new(r0)
+    bm_la.faces.new(list(reversed(r1)))
+    for i in range(len(la_prof_xz)):
+        j = (i + 1) % len(la_prof_xz)
+        bm_la.faces.new((r0[j], r0[i], r1[i], r1[j]))
+    add_sub(bm_la, "BellyArchVault")
+
+    # 3. SMOOTH SUBDIVIDED ASIAN ELEPHANT BARREL TORSO & ARCHED BACK (X in [-15.8, +11.6], <=38 deg rump!)
+    bm_torso = bmesh.new()
+    torso_spec = [
+        (-15.6 * s, 21.8 * s, 27.2 * s, 4.4 * s),
+        (-14.6 * s, 19.6 * s, 31.2 * s, 6.2 * s),
+        (-12.6 * s, 17.6 * s, 34.4 * s, 7.2 * s),
+        (-9.8 * s,  16.8 * s, 36.4 * s, 7.8 * s),
+        (-5.8 * s,  16.6 * s, 37.8 * s, 8.2 * s),
+        (-1.5 * s,  16.6 * s, 38.2 * s, 8.2 * s),   # Classic Asian elephant domed spine peak!
+        (+2.8 * s,  16.8 * s, 37.4 * s, 7.9 * s),   # Powerful shoulders
+        (+6.4 * s,  17.6 * s, 36.0 * s, 7.2 * s),   # Smooth neck dip
+        (+9.4 * s,  19.2 * s, 36.8 * s, 6.5 * s),   # Upper neck into cranium
+        (+11.8 * s, 21.8 * s, 38.2 * s, 5.8 * s),
+    ]
+    n_tseg = 28
+    t_rings = []
+    for (tx, zb, zt, hy) in torso_spec:
+        zc = 0.5 * (zb + zt)
+        rz = 0.5 * (zt - zb)
+        ring = []
+        for i in range(n_tseg):
+            th = 2.0 * math.pi * i / float(n_tseg)
+            ct, st = math.cos(th), math.sin(th)
+            # Gentle rounded belly arch on lower half so belly slopes <=40 deg out of BellyArchVault!
+            py = hy * ct * (1.0 - 0.08 * max(0.0, -st))
+            pz = zc + rz * st
+            ring.append(bm_torso.verts.new((tx, py, pz)))
+        t_rings.append(ring)
+    c_back = bm_torso.verts.new((-16.2 * s, 0.0, 24.8 * s))
+    c_front = bm_torso.verts.new((+12.8 * s, 0.0, 30.5 * s))
+    for i in range(n_tseg):
+        j = (i + 1) % n_tseg
+        bm_torso.faces.new((c_back, t_rings[0][i], t_rings[0][j]))
+        bm_torso.faces.new((c_front, t_rings[-1][j], t_rings[-1][i]))
+    for ri in range(len(t_rings) - 1):
+        for i in range(n_tseg):
+            j = (i + 1) % n_tseg
+            bm_torso.faces.new((t_rings[ri][j], t_rings[ri][i], t_rings[ri + 1][i], t_rings[ri + 1][j]))
+    add_sub(bm_torso, "Torso", smooth_levels=2)
+
+    # 3b. Sculpted Tucked Tail sweeping smoothly down rump & grounded directly into Pedestal (Z=3.5 -> 0 floating tip!)
+    bm_tail = bmesh.new()
+    tail_st = [
+        (-14.6 * s, 0.0, 27.6 * s, 1.35 * s, 1.35 * s),
+        (-16.1 * s, 0.0, 24.0 * s, 1.15 * s, 1.15 * s),
+        (-16.2 * s, 0.0, 19.0 * s, 1.00 * s, 1.00 * s),
+        (-15.2 * s, 0.0, 13.8 * s, 0.95 * s, 0.95 * s),
+        (-13.8 * s, 0.0, 9.2 * s,  1.35 * s, 1.20 * s),   # Sculpted lotus tail-tassel!
+        (-12.2 * s, 0.0, 5.8 * s,  1.10 * s, 1.00 * s),
+        (-11.2 * s, 0.0, 3.4 * s,  1.15 * s, 1.05 * s),   # Anchored directly into granite pedestal!
+    ]
+    add_xz_tube_to_bm(bm_tail, tail_st, n_seg=14, cap=True)
+    add_sub(bm_tail, "Tail", smooth_levels=1)
+
+    # 4. RICHLY CARVED VIJAYANAGARA TEMPLE CAPARISON (JHUL) — SMOOTH CLOTH + 45-DEG DIAMOND BROCADE + FLANK BELLS!
+    bm_cap = bmesh.new()
+    n_cx = 24
+    cap_x_vals = [-10.8 * s + (16.4 * s) * k / float(n_cx) for k in range(n_cx + 1)]
+    n_cseg = 32
+    c_out_rings, c_in_rings = [], []
+    for ki, cx_v in enumerate(cap_x_vals):
+        u = ki / float(n_cx)
+        z_top_c = (36.4 + 2.0 * math.sin(math.pi * u)) * s
+        z_mid_c = 27.2 * s
+        hy_c = (7.8 + 0.50 * math.sin(math.pi * u)) * s
+        rz_c = z_top_c - z_mid_c
+        # Smoothly feather front/back borders too
+        x_edge = min(ki, n_cx - ki) / 2.5
+        r_out, r_in = [], []
+        for ia in range(n_cseg + 1):
+            ang = math.radians(-22.0 + 224.0 * ia / float(n_cseg))
+            ca, sa = math.cos(ang), math.sin(ang)
+            # Taper cloth thickness smoothly to 0 along bottom hem so lower edge slopes <=36 deg (0 lip!)
+            hem_t = min(ia, n_cseg - ia) / 3.5
+            t_cloth = (0.78 * s) * min(1.0, hem_t) * min(1.0, x_edge)
+            # Raised double ornamental border hem + crisp 45-deg diamond-quilted brocade lattice!
+            d_wave = 0.0
+            if 3 <= ia <= n_cseg - 3 and 2 <= ki <= n_cx - 2:
+                arc_s = ia * 0.72
+                x_s = (cx_v / s) * 0.68
+                q1 = math.cos(1.45 * (x_s + arc_s))
+                q2 = math.cos(1.45 * (x_s - arc_s))
+                # Sharp raised diamond cords (both diagonals!)
+                d_wave = 0.44 * s * max(0.0, max(q1, q2) ** 3)
+            elif (ia in (3, n_cseg - 3) or ki in (2, n_cx - 2)) and 2 <= ia <= n_cseg - 2 and 1 <= ki <= n_cx - 1:
+                # Raised ornamental piping trim framing the blanket!
+                d_wave = 0.34 * s
+            off = t_cloth + d_wave
+            py_in = (hy_c - 0.9 * s) * ca
+            pz_in = z_mid_c + (rz_c - 0.9 * s) * sa
+            py_out = (hy_c + off) * ca
+            pz_out = z_mid_c + (rz_c + off) * sa
+            r_in.append(bm_cap.verts.new((cx_v, py_in, pz_in)))
+            r_out.append(bm_cap.verts.new((cx_v, py_out, pz_out)))
+        c_in_rings.append(r_in)
+        c_out_rings.append(r_out)
+    for ri in range(len(c_out_rings) - 1):
+        for ia in range(n_cseg):
+            bm_cap.faces.new((c_out_rings[ri][ia], c_out_rings[ri + 1][ia], c_out_rings[ri + 1][ia + 1], c_out_rings[ri][ia + 1]))
+            bm_cap.faces.new((c_in_rings[ri][ia + 1], c_in_rings[ri + 1][ia + 1], c_in_rings[ri + 1][ia], c_in_rings[ri][ia]))
+        bm_cap.faces.new((c_in_rings[ri][0], c_out_rings[ri][0], c_out_rings[ri + 1][0], c_in_rings[ri + 1][0]))
+        bm_cap.faces.new((c_out_rings[ri][-1], c_in_rings[ri][-1], c_in_rings[ri + 1][-1], c_out_rings[ri + 1][-1]))
+    for ia in range(n_cseg):
+        bm_cap.faces.new((c_in_rings[0][ia], c_in_rings[0][ia + 1], c_out_rings[0][ia + 1], c_out_rings[0][ia]))
+        bm_cap.faces.new((c_out_rings[-1][ia], c_out_rings[-1][ia + 1], c_in_rings[-1][ia + 1], c_in_rings[-1][ia]))
+    add_sub(bm_cap, "Caparison", smooth_levels=1)
+
+    # Sculpted teardrop tassels along lower caparison hem + proud carved temple bell on each flank (<=38 deg!)
+    for y_side in (-1.0, +1.0):
+        bm_hm = bmesh.new()
+        for kb in range(8):
+            bx = (-9.0 + kb * 2.0) * s
+            by = y_side * (7.75 * s - 0.020 * (bx / s) ** 2 * s)
+            add_teardrop_bead(bm_hm, bx, by, 23.5 * s, 0.54 * s, 0.50 * s, 1.15 * s, y_in_dir=-y_side)
+        # Sculpted hanging temple bell medallion tapering cleanly inward at base (<=36 deg!)
+        add_teardrop_bead(bm_hm, -2.0 * s, y_side * 7.85 * s, 23.2 * s, 1.45 * s, 0.85 * s, 2.45 * s, y_in_dir=-y_side)
+        add_sub(bm_hm, f"HemBells_{y_side}")
+
+    # Smooth rounded lotus howdah saddle cushion crowning the arched back!
+    bm_pad = bmesh.new()
+    add_ellipsoid_to_bm(bm_pad, -2.2 * s, 0.0, 38.0 * s, 5.6 * s, 3.9 * s, 1.85 * s, u_seg=22, v_seg=10)
+    add_sub(bm_pad, "HowdahPad", smooth_levels=1)
+
+    # Ceremonial Neck Garland (Mala) draping from shoulders across chest (tapered teardrop beads -> 0 floating verts!)
+    bm_ml = bmesh.new()
+    for kb in range(9):
+        t_g = -1.0 + 2.0 * kb / 8.0
+        gx = (7.2 + 3.0 * (1.0 - t_g * t_g)) * s
+        gy = 6.3 * s * t_g
+        gz = (25.2 + 9.8 * (t_g * t_g)) * s
+        add_teardrop_bead(bm_ml, gx, gy, gz, 0.72 * s, 0.72 * s, 0.92 * s, y_in_dir=(-1.0 if gy > 0.5 else (+1.0 if gy < -0.5 else 0.0)))
+    add_sub(bm_ml, "NeckMala")
+
+    # 5. REGAL INDIAN ELEPHANT HEAD — SMOOTH INTEGRATED TWIN KUMBHA CROWN, CALM EYES & THIN CURVED EARS!
+    # Main cranial head lofted cleanly so brow, cheeks, and twin domes blend organically (no stacked marble look!)
+    bm_hd = bmesh.new()
+    add_ellipsoid_to_bm(bm_hd, 11.4 * s, 0.0, 33.8 * s, 6.2 * s, 6.3 * s, 7.4 * s, u_seg=24, v_seg=14, pitch_deg=-12.0)
+    add_sub(bm_hd, "Cranium", smooth_levels=1)
+
+    # Smoothly integrated Asian Twin Kumbha Crown Swells + central cranial bridge (noble profile, peaks at 43.2*s!)
+    bm_kr = bmesh.new()
+    add_ellipsoid_to_bm(bm_kr, 10.6 * s, 0.0, 38.8 * s, 4.4 * s, 4.4 * s, 3.6 * s, u_seg=18, v_seg=10)
+    add_sub(bm_kr, "CrownBridge")
+    for y_side in (-1.0, +1.0):
+        bm_kd = bmesh.new()
+        add_ellipsoid_to_bm(bm_kd, 10.7 * s, y_side * 1.95 * s, 39.6 * s, 4.15 * s, 3.25 * s, 3.55 * s, u_seg=18, v_seg=10)
+        add_sub(bm_kd, f"KumbhaDome_{y_side}")
+
+        # Subtle refined brow ridge & calm small almond eye (recessed organically under brow, NOT giant spheres!)
+        bm_br = bmesh.new()
+        add_ellipsoid_to_bm(bm_br, 13.9 * s, y_side * 4.95 * s, 35.6 * s, 1.95 * s, 0.95 * s, 0.80 * s, u_seg=14, v_seg=8, pitch_deg=15.0)
+        add_sub(bm_br, f"Brow_{y_side}")
+        bm_ey = bmesh.new()
+        add_ellipsoid_to_bm(bm_ey, 14.1 * s, y_side * 5.25 * s, 34.1 * s, 0.82 * s, 0.50 * s, 0.58 * s, u_seg=12, v_seg=8)
+        add_sub(bm_ey, f"Eye_{y_side}")
+        # Subtle lower eyelid / cheek ridge supporting eye cleanly
+        bm_ck = bmesh.new()
+        add_ellipsoid_to_bm(bm_ck, 13.6 * s, y_side * 5.05 * s, 32.8 * s, 1.85 * s, 0.95 * s, 0.95 * s, u_seg=12, v_seg=8)
+        add_sub(bm_ck, f"Cheek_{y_side}")
+
+        # THIN CURVED ORGANIC SWEPT-BACK ASIAN ELEPHANT EAR (rolled top fold, continuous deep root -> ZERO pinholes!)
+        bm_ear = bmesh.new()
+        ear_specs = [
+            # (z, x_front, x_back, y_root, y_tip, thickness)
+            (23.2 * s,  9.8 * s,  8.0 * s, 4.0 * s, 6.7 * s, 1.35 * s),
+            (25.4 * s, 10.2 * s,  6.2 * s, 4.2 * s, 8.1 * s, 1.45 * s),  # 32 deg outward sweep!
+            (28.2 * s, 10.5 * s,  4.8 * s, 4.3 * s, 9.2 * s, 1.50 * s),
+            (31.2 * s, 10.6 * s,  4.1 * s, 4.3 * s, 9.7 * s, 1.50 * s),  # Widest graceful curve!
+            (34.2 * s, 10.5 * s,  4.2 * s, 4.2 * s, 9.8 * s, 1.45 * s),
+            (37.0 * s, 10.2 * s,  5.0 * s, 3.9 * s, 9.3 * s, 1.40 * s),
+            (39.4 * s,  9.8 * s,  6.4 * s, 3.4 * s, 8.3 * s, 1.45 * s),  # Classic Asian ear folded top rim!
+            (40.9 * s,  9.4 * s,  7.8 * s, 2.8 * s, 6.6 * s, 1.25 * s),
+        ]
+        e_rings = []
+        n_ep = 12
+        for (ze, xf, xb, yr, yt, tk) in ear_specs:
+            pts_e = []
+            # Smooth continuous curved almond cross-section from back tip (xb, yt) deeply into head root (xf, yr)!
+            for i in range(n_ep):
+                th = 2.0 * math.pi * i / float(n_ep)
+                u_e = 0.5 * (1.0 - math.cos(th))  # 0 at back tip -> 1 at front root hinge
+                bow = math.sin(math.pi * u_e) * (0.95 * s)
+                side_off = math.sin(th) * (0.5 * tk)
+                px = xb + u_e * (xf - xb)
+                py_mag = yt + u_e * (yr - yt) + bow + side_off
+                pts_e.append((px, y_side * py_mag))
+            if y_side < 0:
+                pts_e = list(reversed(pts_e))
+            e_rings.append([bm_ear.verts.new((px, py, ze)) for (px, py) in pts_e])
+        bm_ear.faces.new(list(reversed(e_rings[0])))
+        bm_ear.faces.new(e_rings[-1])
+        for ri in range(len(e_rings) - 1):
+            for i in range(n_ep):
+                j = (i + 1) % n_ep
+                bm_ear.faces.new((e_rings[ri][i], e_rings[ri][j], e_rings[ri + 1][j], e_rings[ri + 1][i]))
+        add_sub(bm_ear, f"Ear_{y_side}", smooth_levels=2)
+
+    # Refined Ornate Forehead Nettipattam Tiara (sleek embossed headband + sculpted central lotus crest!)
+    bm_tiara = bmesh.new()
+    tiara_st = [
+        (13.6 * s, -4.4 * s, 36.8 * s, 0.65 * s, 0.55 * s),
+        (15.2 * s, -2.8 * s, 38.2 * s, 0.72 * s, 0.62 * s),
+        (16.1 * s,  0.0,     38.9 * s, 0.85 * s, 0.75 * s),
+        (15.2 * s, +2.8 * s, 38.2 * s, 0.72 * s, 0.62 * s),
+        (13.6 * s, +4.4 * s, 36.8 * s, 0.65 * s, 0.55 * s),
+    ]
+    # Build sleek flush tiara relief beads embedded cleanly into brow (0 floating vertices!)
+    for (tx_n, ty_n, tz_n, rx_n, rz_n) in tiara_st:
+        add_teardrop_bead(bm_tiara, tx_n - 0.25 * s, ty_n, tz_n, rx_n, rx_n, rz_n * 1.15, y_in_dir=0.0)
+    # Central forehead lotus emblem (tilted smoothly against brow slope!)
+    add_ellipsoid_to_bm(bm_tiara, 16.0 * s, 0.0, 38.4 * s, 0.95 * s, 1.45 * s, 1.65 * s, u_seg=14, v_seg=8, pitch_deg=-18.0)
+    add_sub(bm_tiara, "Nettipattam")
+
+    # 6. ICONIC HAMPI CURLED TRUNK GROUNDED ON A CARVED FRONT LOTUS PEDESTAL (OPEN DAYLIGHT BEHIND TRUNK!)
+    # 6a. Sculpted 8-petal Stone Lotus Offering Pedestal rising at front (X = +16.2*s, Z = 3.4..12.6*s)
+    lotus_rings = []
+    n_lpet = 16
+    for zl, rl_base, pet_amp in [
+        (3.4 * s,  3.3 * s, 0.12 * s),
+        (6.0 * s,  2.5 * s, 0.10 * s),
+        (8.8 * s,  2.7 * s, 0.20 * s),
+        (11.4 * s, 3.5 * s, 0.40 * s),
+        (12.6 * s, 3.0 * s, 0.18 * s),
+    ]:
+        pts_lp = []
+        for i in range(n_lpet):
+            th = 2.0 * math.pi * i / float(n_lpet)
+            rr = rl_base + pet_amp * (1.0 if i % 2 == 0 else -1.0)
+            pts_lp.append((16.2 * s + rr * math.cos(th), rr * math.sin(th)))
+        lotus_rings.append((zl, pts_lp))
+    sub_objs.append(make_loft_polygon_stack(lotus_rings, "Ele_FrontLotusPlinth"))
+    bm_bud = bmesh.new()
+    add_ellipsoid_to_bm(bm_bud, 15.8 * s, 0.0, 13.8 * s, 1.75 * s, 1.75 * s, 2.05 * s, u_seg=14, v_seg=10)
+    add_sub(bm_bud, "LotusBud")
+
+    # 6b. 39-deg Pointed Throat / Chin Arch tucked neatly behind trunk (OPEN DAYLIGHT below, zero sticking edge!)
+    bm_th = bmesh.new()
+    th_prof_xz = [
+        (+8.2 * s,  12.5 * s),
+        (+8.2 * s,  29.5 * s),
+        (+15.4 * s, 29.5 * s),
+        (+16.2 * s, 21.0 * s),  # Hugs inside the back curve of the trunk cleanly!
+        (+15.8 * s, 14.0 * s),
+        (+12.0 * s, 18.6 * s),  # 39-deg pointed arch between chest & trunk -> OPEN DAYLIGHT below!
+    ]
+    r0 = [bm_th.verts.new((px, -2.3 * s, pz)) for (px, pz) in th_prof_xz]
+    r1 = [bm_th.verts.new((px, +2.3 * s, pz)) for (px, pz) in th_prof_xz]
+    bm_th.faces.new(r0)
+    bm_th.faces.new(list(reversed(r1)))
+    for i in range(len(th_prof_xz)):
+        j = (i + 1) % len(th_prof_xz)
+        bm_th.faces.new((r0[j], r0[i], r1[i], r1[j]))
+    add_sub(bm_th, "ThroatArch")
+
+    # 6c. Ring-Wrinkled Muscular Curled Trunk sweeping smoothly from brow down onto Lotus Pedestal!
+    bm_trunk = bmesh.new()
+    trunk_pts = [
+        (13.6 * s, 0.0, 34.4 * s, 4.35 * s, 4.60 * s),
+        (15.2 * s, 0.0, 31.8 * s, 4.00 * s, 4.20 * s),
+        (16.6 * s, 0.0, 28.8 * s, 3.65 * s, 3.80 * s),
+        (17.7 * s, 0.0, 25.6 * s, 3.35 * s, 3.45 * s),
+        (18.4 * s, 0.0, 22.3 * s, 3.05 * s, 3.15 * s),
+        (18.6 * s, 0.0, 19.0 * s, 2.85 * s, 2.95 * s),
+        (18.4 * s, 0.0, 15.8 * s, 2.65 * s, 2.75 * s),
+        (17.6 * s, 0.0, 13.3 * s, 2.45 * s, 2.55 * s),  # Seated directly on front lotus plinth!
+        (16.2 * s, 0.0, 12.6 * s, 2.25 * s, 2.35 * s),  # Graceful curl gripping lotus bud!
+        (14.5 * s, 0.0, 13.7 * s, 1.85 * s, 1.95 * s),
+    ]
+    trunk_dense = []
+    for k in range(len(trunk_pts) - 1):
+        p0, p1 = trunk_pts[k], trunk_pts[k + 1]
+        for sub_i in range(3):
+            t_s = sub_i / 3.0
+            wrinkle = 1.0 + 0.042 * math.sin(math.pi * 2.0 * sub_i / 3.0) if (1 <= k <= 6) else 1.0
+            trunk_dense.append((
+                p0[0] + t_s * (p1[0] - p0[0]),
+                0.0,
+                p0[2] + t_s * (p1[2] - p0[2]),
+                (p0[3] + t_s * (p1[3] - p0[3])) * wrinkle,
+                (p0[4] + t_s * (p1[4] - p0[4])) * wrinkle,
+            ))
+    trunk_dense.append(trunk_pts[-1])
+    add_xz_tube_to_bm(bm_trunk, trunk_dense, n_seg=24, cap=True)
+    add_sub(bm_trunk, "Trunk", smooth_levels=1)
+
+    # 7. TWIN PROUD FORWARD-SWEEPING CARVED TUSKS (sleek organic lip-sheath, <=42 deg lower slope!)
+    for y_side in (-1.0, +1.0):
+        bm_tk = bmesh.new()
+        tusk_st = [
+            (13.2 * s, y_side * 3.45 * s, 26.8 * s, 1.80 * s, 1.70 * s),
+            (15.2 * s, y_side * 3.55 * s, 26.7 * s, 1.50 * s, 1.45 * s),
+            (17.2 * s, y_side * 3.45 * s, 27.1 * s, 1.24 * s, 1.20 * s),
+            (19.2 * s, y_side * 3.25 * s, 28.2 * s, 0.94 * s, 0.90 * s),
+            (20.9 * s, y_side * 3.00 * s, 29.9 * s, 0.56 * s, 0.54 * s),
+        ]
+        add_xz_tube_to_bm(bm_tk, tusk_st, n_seg=14, cap=True)
+        add_sub(bm_tk, f"Tusk_{y_side}", smooth_levels=1)
+        # Sleek tucked muscular lip-sheath directly hugging underside of tusk base (<=41 deg, zero protruding lobe!)
+        bm_tf = bmesh.new()
+        tf_st = [
+            (12.8 * s, y_side * 3.25 * s, 25.0 * s, 1.25 * s, 1.15 * s),
+            (14.8 * s, y_side * 3.40 * s, 26.0 * s, 1.15 * s, 1.05 * s),
+            (16.6 * s, y_side * 3.35 * s, 26.7 * s, 0.85 * s, 0.80 * s),
+            (18.0 * s, y_side * 3.22 * s, 27.4 * s, 0.55 * s, 0.52 * s),
+        ]
+        add_xz_tube_to_bm(bm_tf, tf_st, n_seg=12, cap=True)
+        add_sub(bm_tf, f"TuskSheath_{y_side}")
+
+    # FUSE ALL ORGANIC ANATOMY VIA HIGH-RES VOXEL REMESH -> ONE SEAMLESS MUSEUM-GRADE GRANITE STATUE!
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in sub_objs:
+        o.select_set(True)
+    body = sub_objs[0]
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.join()
+    body.name = "Elephant_OrganicBody"
+
+    rem = body.modifiers.new(name="VoxelSculpt", type="REMESH")
+    rem.mode = "VOXEL"
+    rem.voxel_size = 0.19 * s
+    rem.adaptivity = 0.07
+    rem.use_smooth_shade = False
+    bpy.ops.object.modifier_apply(modifier=rem.name)
+
+    sm = body.modifiers.new(name="StoneSmooth", type="SMOOTH")
+    sm.factor = 0.42
+    sm.iterations = 3
+    bpy.ops.object.modifier_apply(modifier=sm.name)
+    clean_obj(body)
+
+    # 8. UNION CRISP ARCHITECTURAL STEPPED GRANITE PEDESTAL BASE (Z = 0.0 .. 4.4*s, razor-flat Z=0!)
+    ped_tiers = [
+        (0.0,     -19.1 * s, +19.6 * s, -9.2 * s, +9.2 * s, 0.9 * s),
+        (0.45,    -19.5 * s, +20.0 * s, -9.6 * s, +9.6 * s, 1.0 * s),
+        (1.6 * s, -19.5 * s, +20.0 * s, -9.6 * s, +9.6 * s, 1.0 * s),
+        (2.2 * s, -18.9 * s, +19.4 * s, -9.0 * s, +9.0 * s, 0.9 * s),
+        (3.0 * s, -18.9 * s, +19.4 * s, -9.0 * s, +9.0 * s, 0.9 * s),
+        (3.6 * s, -19.4 * s, +19.9 * s, -9.5 * s, +9.5 * s, 1.0 * s),
+        (4.4 * s, -18.8 * s, +19.3 * s, -8.9 * s, +8.9 * s, 0.9 * s),
+    ]
+    ped_rings = [(z, rect_pts_bounds(xa, xb, ya, yb, ch)) for (z, xa, xb, ya, yb, ch) in ped_tiers]
+    ele = make_loft_polygon_stack(ped_rings, "Hampi_Elephant")
+    apply_bool(ele, body, "UNION", delete_tool=True)
+
+    # 9. CUT 2x UNDERSIDE 45-DEG PEAKED REGISTRATION SOCKETS MATCHING UPAPITHA FORECOURT LUGS!
+    # Ensure socket apex stays strictly inside the 4.4*s pedestal + solid legs (note: at X=±9.0, Y=0
+    # the underbelly is open above Z=4.4, so we place 2 solid stone plinth bosses directly under the legs
+    # OR keep socket z_wall=2.25*s with 4.6*s->3.0*s taper so z_apex = 2.25 + 0.52*3.44 = 4.04*s < 4.4*s!).
+    edx = cfg["ele_lug_dx"]
+    sock_cuts = []
+    for sx in (-1.0, +1.0):
+        sock_cuts.append(make_peaked_socket(
+            sx * edx, 0.0, -0.5, 2.05 * s + 0.30,
+            5.6 * s + 2.0 * fc, 5.6 * s + 2.0 * fc,
+            3.4 * s + 2.0 * fc, 3.4 * s + 2.0 * fc,
+            f"EleBotSock_{sx}"
+        ))
+    batch_difference(ele, sock_cuts)
+
+    # Rotate 180 deg around Z so elephant faces -X directly in STL coordinates (matches Upapitha forecourt!),
+    # and mirror across Y=0 for Right Elephant so both striding outer legs are symmetrically mirrored!
+    mat_z180 = Matrix.Rotation(math.radians(180.0), 4, "Z")
+    for v in ele.data.vertices:
+        p = mat_z180 @ v.co
+        if mirror_y:
+            p.y = -p.y
+        v.co = p
+    ele.data.update()
+    clean_obj(ele)
+    seat_z_zero(ele)
+    ele.name = "Elephant_Right" if mirror_y else "Elephant_Left"
+    return ele
+
+
+def build_front_stone_steps(cfg: Dict[str, float]) -> bpy.types.Object:
+    """Module 8B (`--variant elephants`): Iconic Miniature Hampi Stone Ceremonial Staircase / Ladder!
+    Nestled precisely in the central processional aisle between the two front elephants:
+      - 7 crisp carved granite steps rising from the -X forecourt up toward the Garbhagriha threshold
+      - Twin sculpted Vijayanagara Hastihasta stepped-scroll side balustrades (0.00 mm² overhang!)
+      - 2x underside 45-deg peaked registration sockets locking onto Upapitha's forecourt lugs.
+    """
+    s = cfg["scale"]
+    fc = cfg["fit_clear"]
+    half_x = 8.2 * s    # 16.4*s deep along X (X_local in [-8.2, +8.2] -> 2.3*s clear of Carriage!)
+    half_y = 8.0 * s    # 16.0*s wide along Y (2.5*s clear of each elephant!)
+    h_top = 18.2 * s
+
+    # Build monolithic stepped riser core (7 ascending steps from -X front -> +X carriage!)
+    n_steps = 7
+    step_dx = (2.0 * half_x - 2.6 * s) / float(n_steps)
+    step_dz = (h_top - 1.6 * s) / float(n_steps)
+    inner_y = half_y - 2.2 * s
+
+    # Base plinth slab (Z = 0 .. 1.8*s with <=42 deg bottom bed chamfer -> 0.00 mm² OH46!)
+    base_rings = [
+        (0.0,     rect_pts_bounds(-half_x + 0.35, +half_x - 0.35, -half_y + 0.35, +half_y - 0.35, 0.5 * s)),
+        (0.50,    rect_pts_bounds(-half_x,        +half_x,        -half_y,        +half_y,        0.6 * s)),
+        (1.8 * s, rect_pts_bounds(-half_x,        +half_x,        -half_y,        +half_y,        0.6 * s)),
+    ]
+    steps_obj = make_loft_polygon_stack(base_rings, "Front_Stone_Steps")
+
+    parts: List[bpy.types.Object] = []
+    # 7 crisp carved granite risers ascending toward +X (toward Carriage!)
+    for k in range(n_steps):
+        x_start = -half_x + 1.4 * s + k * step_dx
+        z_hi = 1.6 * s + (k + 1) * step_dz
+        parts.append(make_box(x_start, +half_x, -inner_y - 0.4, +inner_y + 0.4, 1.4 * s, z_hi, f"StepRiser_{k}"))
+
+    # Twin sculpted Hastihasta curved Vijayanagara side balustrades (pulled 0.65*s inside base corner chamfer -> 0.00 mm² OH!)
+    for y_side in (-1.0, +1.0):
+        ya = min(y_side * (inner_y - 0.3 * s), y_side * (half_y - 0.25 * s))
+        yb = max(y_side * (inner_y - 0.3 * s), y_side * (half_y - 0.25 * s))
+        # Clean X-Z extruded profile swept along Y (strictly inside chamfered plinth -> 0.00 mm² overhang!)
+        prof_xz = [
+            (-half_x + 0.65 * s, 1.4 * s),
+            (+half_x - 0.65 * s, 1.4 * s),
+            (+half_x - 0.65 * s, h_top + 1.6 * s),
+            (+half_x - 2.6 * s,  h_top + 1.6 * s),
+            (+2.5 * s,           h_top * 0.72),
+            (-2.0 * s,           h_top * 0.50),
+            (-5.5 * s,           h_top * 0.32),
+            (-half_x + 1.2 * s,  4.8 * s),
+            (-half_x + 0.65 * s, 3.8 * s),
+        ]
+        bm_bal = bmesh.new()
+        r0 = [bm_bal.verts.new((px, ya, pz)) for (px, pz) in prof_xz]
+        r1 = [bm_bal.verts.new((px, yb, pz)) for (px, pz) in prof_xz]
+        bm_bal.faces.new(r0)
+        bm_bal.faces.new(list(reversed(r1)))
+        np_b = len(prof_xz)
+        for i in range(np_b):
+            j = (i + 1) % np_b
+            bm_bal.faces.new((r0[j], r0[i], r1[i], r1[j]))
+        parts.append(finalize_bm(bm_bal, f"HastihastaBal_{y_side}"))
+
+        # Decorative carved lotus finial boss seated cleanly inside the balustrade corner (0.00 mm² overhang!)
+        parts.append(make_cyl(-half_x + 1.45 * s, y_side * (inner_y + 0.9 * s), 1.6 * s, 5.2 * s, 1.0 * s, 0.78 * s, 14, f"BalBoss_{y_side}"))
+
+    batch_union(steps_obj, parts)
+
+    # 2x underside 45-deg peaked registration sockets matching Upapitha forecourt step lugs!
+    cuts = []
+    for sy in (-1.0, +1.0):
+        cuts.append(make_peaked_socket(
+            0.0, sy * cfg["step_lug_y"], -0.5, 2.0 * s + 0.35,
+            4.2 * s + 2.0 * fc, 4.2 * s + 2.0 * fc,
+            2.6 * s + 2.0 * fc, 2.6 * s + 2.0 * fc,
+            f"StepBotSock_{sy}"
+        ))
+    batch_difference(steps_obj, cuts)
+    clean_obj(steps_obj)
+    seat_z_zero(steps_obj)
+    return steps_obj
+
+
 # =============================================================================
 # 4. MANDATORY MAKER'S MARK, STRICT DFM & EXACT BOOLEAN COLLISION AUDITOR
 # =============================================================================
@@ -2213,6 +3087,44 @@ def audit_mesh_dfm(stl_path: str, name: str) -> Dict[str, object]:
                 oh60_area += a
 
     tri_count = len(bm.faces)
+
+    # True floating-island check: any connected local-Z-minimum vertex plateau above Z = zmin + 0.25
+    # with NO downward-connecting edge AND genuine >45-deg downward overhang area >= 0.15 mm²
+    # (catches every Bambu Studio floating region while ignoring 0.002 mm voxel/Boolean seam ripples
+    # sitting on solid upward-facing horizontal decks!).
+    local_mins = [
+        v for v in bm.verts
+        if v.co.z > zmin + 0.25
+        and all(e.other_vert(v).co.z >= v.co.z - 1e-4 for e in v.link_edges)
+        and any(f.normal.z < -0.71 for f in v.link_faces)
+    ]
+    visited_v = set()
+    floating_islands = 0
+    for v in local_mins:
+        if v in visited_v:
+            continue
+        z0 = v.co.z
+        stack = [v]
+        has_lower = False
+        down_faces = set()
+        while stack:
+            cur = stack.pop()
+            if cur in visited_v:
+                continue
+            visited_v.add(cur)
+            for f in cur.link_faces:
+                if f.normal.z < -0.71:
+                    down_faces.add(f)
+            for e in cur.link_edges:
+                ov = e.other_vert(cur)
+                if ov.co.z < z0 - 1e-3:
+                    has_lower = True
+                elif abs(ov.co.z - z0) <= 1e-3 and ov not in visited_v:
+                    stack.append(ov)
+        down_area = sum(f.calc_area() for f in down_faces)
+        if not has_lower and down_area >= 0.15:
+            floating_islands += 1
+
     bm.free()
     bpy.data.objects.remove(obj, do_unlink=True)
 
@@ -2223,6 +3135,7 @@ def audit_mesh_dfm(stl_path: str, name: str) -> Dict[str, object]:
         "vol_cm3": round(vol_cm3, 2),
         "non_manifold": nm,
         "boundary": bd,
+        "floating_islands": floating_islands,
         "bed_area_mm2": round(bed_area, 1),
         "max_oh_deg": round(max_oh_deg, 1),
         "oh46_mm2": round(oh46_area, 2),
@@ -2231,7 +3144,8 @@ def audit_mesh_dfm(stl_path: str, name: str) -> Dict[str, object]:
     }
     assert nm == 0 and bd == 0, f"MANIFOLD FAIL on {name}: nm={nm}, bd={bd}"
     assert vol_cm3 > 0.0, f"INVERTED VOLUME FAIL on {name}: vol={vol_cm3}"
-    if name in ("Kapota_Eaves_Cornice", "Lotus_Wheel", "Sanctum_Diffuser_Core", "Linen_Drum_Shade"):
+    assert floating_islands == 0, f"FLOATING ISLAND FAIL on {name}: floating_islands={floating_islands}"
+    if name in ("Kapota_Eaves_Cornice", "Lotus_Wheel", "Tower_Lug_Pin", "Front_Stone_Steps", "Sanctum_Diffuser_Core", "Linen_Drum_Shade"):
         assert oh46_area == 0.0, f"OVERHANG >46° FAIL on {name}: oh46={oh46_area:.2f} mm² (max={max_oh_deg:.1f}°)"
     return res
 
@@ -2269,8 +3183,25 @@ def assemble_world_scene(parts_dir: str, cfg: Dict[str, float]) -> Dict[str, bpy
     asm["Kapota"] = kap
 
     load_at("vimana_temple_tower.stl",     "Vimana",   (0, 0, cfg["z_vimana"]))
-    load_at("sanctum_diffuser_core.stl",   "Diffuser", (0, 0, cfg["z_carriage"] + 26.5 * s))
+    load_at("sanctum_diffuser_core.stl",   "Diffuser", (0, 0, cfg["z_carriage"] + 25.5 * s))
     load_at("linen_drum_shade.stl",        "Shade",    (0, 0, cfg["z_shade"]))
+
+    # Place 4 Press-In Tower Alignment Lug Pins locking Kapota top <-> Vimana bottom!
+    kvlx, kvly = cfg["kv_lug_x"], cfg["kv_lug_y"]
+    z_tp = cfg["z_vimana"] - 0.5 * cfg["z_eps"]
+    for idx, (sx, sy) in enumerate(((-1, -1), (+1, -1), (-1, +1), (+1, +1))):
+        tp = import_stl(os.path.join(parts_dir, "tower_lug_pin.stl"), f"TowerPin_{idx}")
+        xs_t = [v.co.x for v in tp.data.vertices]
+        ys_t = [v.co.y for v in tp.data.vertices]
+        zs_t = [v.co.z for v in tp.data.vertices]
+        translate_mesh(tp, -0.5 * (min(xs_t) + max(xs_t)), -0.5 * (min(ys_t) + max(ys_t)), -0.5 * (min(zs_t) + max(zs_t)))
+        mat_y = Matrix.Rotation(math.radians(-90.0), 4, "Y")
+        for v in tp.data.vertices:
+            v.co = mat_y @ v.co
+        tp.data.update()
+        clean_obj(tp, merge_dist=0.0)
+        translate_mesh(tp, sx * kvlx, sy * kvly, z_tp)
+        asm[f"TowerPin_{idx}"] = tp
 
     # Place 4 Monolithic Lotus Wheels + 4 Axle Pins on Front (-Y) and Back (+Y) protruding wheel pads!
     y_pad_out = 0.5 * cfg["car_d"] + 2.8 * s
@@ -2298,6 +3229,13 @@ def assemble_world_scene(parts_dir: str, cfg: Dict[str, float]) -> Dict[str, bpy
         translate_mesh(p_obj, sx * wx, y_sign * (y_pad_out + 0.5 * y_gap), wz)
         asm[f"Pin_{idx}"] = p_obj
 
+    # Hampi Front Elephants Edition: place 2 mirrored caparisoned elephants & central stone staircase on -X forecourt!
+    if cfg.get("variant") == "elephants":
+        z_fore = cfg["z_carriage"]  # Sits at z_upapitha + up_h + z_eps (exact same deck as Carriage!)
+        load_at("elephant_left.stl",     "Elephant_Left",  (cfg["ele_x"], -cfg["ele_y"], z_fore))
+        load_at("elephant_right.stl",    "Elephant_Right", (cfg["ele_x"], +cfg["ele_y"], z_fore))
+        load_at("front_stone_steps.stl", "Front_Steps",    (cfg["step_x"], 0.0,          z_fore))
+
     return asm
 
 
@@ -2311,6 +3249,10 @@ def run_boolean_collision_audit(asm: Dict[str, bpy.types.Object]) -> List[Tuple[
         ("Carriage", "Mandapa"),
         ("Mandapa",  "Kapota"),
         ("Kapota",   "Vimana"),
+        ("Kapota",   "TowerPin_0"),
+        ("Vimana",   "TowerPin_0"),
+        ("Kapota",   "TowerPin_3"),
+        ("Vimana",   "TowerPin_3"),
         ("Vimana",   "Shade"),
         ("Carriage", "Diffuser"),
         ("Mandapa",  "Diffuser"),
@@ -2324,6 +3266,19 @@ def run_boolean_collision_audit(asm: Dict[str, bpy.types.Object]) -> List[Tuple[
         ("Carriage", "Wheel_2"),
         ("Wheel_2",  "Pin_2"),
     ]
+    if "Elephant_Left" in asm:
+        pairs.extend([
+            ("Upapitha",    "Elephant_Left"),
+            ("Upapitha",    "Elephant_Right"),
+            ("Upapitha",    "Front_Steps"),
+            ("Carriage",    "Elephant_Left"),
+            ("Carriage",    "Elephant_Right"),
+            ("Carriage",    "Front_Steps"),
+            ("Front_Steps", "Elephant_Left"),
+            ("Front_Steps", "Elephant_Right"),
+            ("Wheel_0",     "Elephant_Left"),
+            ("Wheel_2",     "Elephant_Right"),
+        ])
     results = []
     for a_name, b_name in pairs:
         obj_a = asm[a_name].copy()
@@ -2506,12 +3461,22 @@ def render_all_previews(asm: Dict[str, bpy.types.Object], cfg: Dict[str, float],
 
     z_mid_char = 72.0 * s
     z_mid_full = 122.0 * s
-    diag_views = [
-        ("Front Elevation (-Y) - Chariot Detail", (0, -360 * s, z_mid_char),       (0, 0, z_mid_char), "ORTHO", 184 * s, True),
-        ("Right Side (+X) - Maker's Mark & End",  (360 * s, 0, z_mid_char),        (0, 0, z_mid_char), "ORTHO", 184 * s, True),
-        ("Top Plan (+Z) - Vimana & Eaves",        (0, -0.1, 380 * s),              (0, 0, z_mid_char), "ORTHO", 148 * s, True),
-        ("3/4 Isometric - Full Lamp Assembly",    (-295 * s, -345 * s, 235 * s),   (0, 0, z_mid_full), "PERSP", 52.0,    False),
-    ]
+    is_ele = cfg.get("variant") == "elephants"
+    xc_diag = -18.0 * s if is_ele else 0.0
+    if is_ele:
+        diag_views = [
+            ("Side Elevation (-Y) - Chariot & Elephants", (xc_diag, -380 * s, z_mid_char),     (xc_diag, 0, z_mid_char), "ORTHO", 214 * s, True),
+            ("Front Elevation (-X) - Elephants & Steps",  (-380 * s, 0, z_mid_char),           (xc_diag, 0, z_mid_char), "ORTHO", 184 * s, True),
+            ("Top Plan (+Z) - Forecourt & Vimana",        (xc_diag, -0.1, 390 * s),            (xc_diag, 0, z_mid_char), "ORTHO", 186 * s, True),
+            ("3/4 Isometric - Elephants Edition Lamp",    (-335 * s, -345 * s, 235 * s),       (-14 * s, 0, z_mid_full), "PERSP", 50.0,    False),
+        ]
+    else:
+        diag_views = [
+            ("Front Elevation (-Y) - Chariot Detail", (0, -360 * s, z_mid_char),       (0, 0, z_mid_char), "ORTHO", 184 * s, True),
+            ("Right Side (+X) - Maker's Mark & End",  (360 * s, 0, z_mid_char),        (0, 0, z_mid_char), "ORTHO", 184 * s, True),
+            ("Top Plan (+Z) - Vimana & Eaves",        (0, -0.1, 380 * s),              (0, 0, z_mid_char), "ORTHO", 148 * s, True),
+            ("3/4 Isometric - Full Lamp Assembly",    (-295 * s, -345 * s, 235 * s),   (0, 0, z_mid_full), "PERSP", 52.0,    False),
+        ]
     panels = []
     for idx, (lbl, loc, tgt, ctype, val, hide_shade) in enumerate(diag_views):
         asm["Shade"].hide_render = hide_shade
@@ -2572,7 +3537,10 @@ def render_all_previews(asm: Dict[str, bpy.types.Object], cfg: Dict[str, float],
     scene.render.resolution_x = 1200
     scene.render.resolution_y = 1200
     scene.cycles.samples = 96
-    aim((-235 * s, -445 * s, 168 * s), (0.0, 0.0, 118 * s), "PERSP", 54.0)
+    if is_ele:
+        aim((-310 * s, -430 * s, 175 * s), (-15.0 * s, 0.0, 114 * s), "PERSP", 50.0)
+    else:
+        aim((-235 * s, -445 * s, 168 * s), (0.0, 0.0, 118 * s), "PERSP", 54.0)
     twilight_path = os.path.join(previews_dir, "twilight_look_b_hero.png")
     scene.render.filepath = twilight_path
     bpy.ops.render.render(write_still=True)
@@ -2598,6 +3566,18 @@ def render_all_previews(asm: Dict[str, bpy.types.Object], cfg: Dict[str, float],
     bpy.ops.render.render(write_still=True)
     print(f"Saved Craft Macro Closeup -> {macro_path}")
 
+    # 4. Dedicated Front Elephants & Stone Stairs Macro Closeup (Elephants Edition!)
+    if is_ele:
+        asm["Shade"].hide_render = True
+        scene.render.resolution_x = 1200
+        scene.render.resolution_y = 1000
+        scene.cycles.samples = 80
+        aim((-178 * s, -130 * s, 76 * s), (-50.0 * s, -2.0 * s, 42.0 * s), "PERSP", 62.0)
+        ele_macro_path = os.path.join(previews_dir, "elephant_forecourt_closeup.png")
+        scene.render.filepath = ele_macro_path
+        bpy.ops.render.render(write_still=True)
+        print(f"Saved Elephant Forecourt Macro Closeup -> {ele_macro_path}")
+
 
 # =============================================================================
 # 6. MAIN ENTRYPOINT
@@ -2607,65 +3587,72 @@ def main() -> None:
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description="Build Ratha Lamp parametric STLs & renders.")
     parser.add_argument("--mode", choices=["test", "hero"], default="test")
+    parser.add_argument("--variant", choices=["standard", "elephants"], default="standard")
     parser.add_argument("--skip-renders", action="store_true")
     args = parser.parse_args(argv)
 
-    cfg = get_config(args.mode)
-    suffix = "" if args.mode == "test" else "_hero"
+    cfg = get_config(args.mode, args.variant)
+    mode_sfx = "" if args.mode == "test" else "_hero"
+    var_sfx = "" if args.variant == "standard" else "_elephants"
+    suffix = f"{mode_sfx}{var_sfx}"
     parts_dir = os.path.join(PROJ_DIR, f"parts{suffix}")
     previews_dir = os.path.join(PROJ_DIR, f"previews{suffix}")
     os.makedirs(parts_dir, exist_ok=True)
     os.makedirs(previews_dir, exist_ok=True)
 
     print(f"\n======================================================================")
-    print(f"Building Ratha Lamp — mode={args.mode!r} (scale={cfg['scale']:.2f})")
+    print(f"Building Ratha Lamp — mode={args.mode!r}, variant={args.variant!r} (scale={cfg['scale']:.2f})")
     print(f"Chariot height: {cfg['z_top_vimana'] - cfg['z_upapitha']:.1f} mm | Full Lamp w/ Shade: {cfg['z_shade'] + cfg['shade_h']:.1f} mm")
     print(f"======================================================================\n")
 
     reset_scene()
 
-    # Build & export all 10 print-oriented watertight STLs
+    # Build & export all print-oriented watertight STLs
     parts_to_export = []
 
-    print("[1/8] Building Timber Plinth Base (wood-swap ready + ballast wells)...")
+    print("[1/9] Building Timber Plinth Base (wood-swap ready + ballast wells)...")
     plinth = build_timber_plinth(cfg)
     export_stl(plinth, os.path.join(parts_dir, "timber_plinth_base.stl"))
     parts_to_export.append(("timber_plinth_base.stl", "Timber_Plinth_Base"))
 
-    print("[2/8] Building Stone Upapitha Pedestal (bas-relief frieze bays)...")
+    print("[2/9] Building Stone Upapitha Pedestal (bas-relief frieze bays)...")
     upapitha = build_upapitha_pedestal(cfg)
     up_stl = os.path.join(parts_dir, "upapitha_stone_pedestal.stl")
     export_stl(upapitha, up_stl)
     parts_to_export.append(("upapitha_stone_pedestal.stl", "Upapitha_Stone_Pedestal"))
 
-    print("[3/8] Building Carriage & Stepped Adhishthana (Kumuda teeth, axle beam, brackets, balconies)...")
+    print("[3/9] Building Carriage & Stepped Adhishthana (Kumuda teeth, axle beam, brackets, balconies)...")
     carriage = build_carriage_adhishthana(cfg)
     export_stl(carriage, os.path.join(parts_dir, "carriage_adhishthana.stl"))
     parts_to_export.append(("carriage_adhishthana.stl", "Carriage_Adhishthana"))
 
-    print("[4/8] Building Sculpted Monolithic Lotus Wheel (288×96 polar relief) & Hex Axle Pin...")
+    print("[4/9] Building Sculpted Monolithic Lotus Wheel (288×96 polar relief) & Hex Axle Pin...")
     wheel, pin = build_lotus_wheel_and_pin(cfg)
     export_stl(wheel, os.path.join(parts_dir, "lotus_wheel.stl"))
     export_stl(pin, os.path.join(parts_dir, "wheel_axle_pin.stl"))
     parts_to_export.append(("lotus_wheel.stl", "Lotus_Wheel"))
     parts_to_export.append(("wheel_axle_pin.stl", "Wheel_Axle_Pin"))
 
-    print("[5/8] Building Open Pillared Mandapa Colonnade (16 Vijayanagara pillars + 4 Garbhagriha doorways)...")
+    print("[5/9] Building Open Pillared Mandapa Colonnade (16 Vijayanagara pillars + 4 top lugs)...")
     mandapa = build_mandapa_colonnade(cfg)
     export_stl(mandapa, os.path.join(parts_dir, "mandapa_colonnade.stl"))
     parts_to_export.append(("mandapa_colonnade.stl", "Mandapa_Colonnade"))
 
-    print("[6/8] Building Split Overhanging Kapota Eaves Cornice (inverted zero-support orientation)...")
+    print("[6/9] Building Split Overhanging Kapota Eaves Cornice (inverted zero-support + dual lug sockets)...")
     _, kap_print = build_kapota_eaves(cfg)
     export_stl(kap_print, os.path.join(parts_dir, "kapota_eaves_cornice.stl"))
     parts_to_export.append(("kapota_eaves_cornice.stl", "Kapota_Eaves_Cornice"))
 
-    print("[7/8] Building Reconstructed Dravida Vimana Temple Tower (Shala + Kuta pavilions)...")
+    print("[7/9] Building Reconstructed Dravida Vimana Temple Tower & 4× Tower Alignment Lug Pins...")
     vimana = build_vimana_tower(cfg)
     export_stl(vimana, os.path.join(parts_dir, "vimana_temple_tower.stl"))
     parts_to_export.append(("vimana_temple_tower.stl", "Vimana_Temple_Tower"))
 
-    print("[8/8] Building Sanctum Diffuser Core & 120-Rib Woven-Linen Drum Shade...")
+    tower_pin = build_tower_lug_pin(cfg)
+    export_stl(tower_pin, os.path.join(parts_dir, "tower_lug_pin.stl"))
+    parts_to_export.append(("tower_lug_pin.stl", "Tower_Lug_Pin"))
+
+    print("[8/9] Building Sanctum Diffuser Core & 120-Rib Woven-Linen Drum Shade...")
     diffuser = build_sanctum_diffuser_core(cfg)
     export_stl(diffuser, os.path.join(parts_dir, "sanctum_diffuser_core.stl"))
     parts_to_export.append(("sanctum_diffuser_core.stl", "Sanctum_Diffuser_Core"))
@@ -2674,12 +3661,26 @@ def main() -> None:
     export_stl(shade, os.path.join(parts_dir, "linen_drum_shade.stl"))
     parts_to_export.append(("linen_drum_shade.stl", "Linen_Drum_Shade"))
 
+    if args.variant == "elephants":
+        print("[9/9] Building 2× Zero-Support Sculpted Hampi Caparisoned Elephants & Central Stone Steps...")
+        ele_l = build_hampi_elephant(cfg, mirror_y=False)
+        export_stl(ele_l, os.path.join(parts_dir, "elephant_left.stl"))
+        parts_to_export.append(("elephant_left.stl", "Elephant_Left"))
+
+        ele_r = build_hampi_elephant(cfg, mirror_y=True)
+        export_stl(ele_r, os.path.join(parts_dir, "elephant_right.stl"))
+        parts_to_export.append(("elephant_right.stl", "Elephant_Right"))
+
+        steps = build_front_stone_steps(cfg)
+        export_stl(steps, os.path.join(parts_dir, "front_stone_steps.stl"))
+        parts_to_export.append(("front_stone_steps.stl", "Front_Stone_Steps"))
+
     # Apply Mandatory Side Maker's Mark BEFORE running final audits & collision checks!
     print("\n--- Applying Mandatory Side Maker's Mark (`cartouche` on +X Upapitha) ---")
     apply_side_makers_mark(up_stl, cfg)
 
-    # Strict Per-Part DFM & Watertight Manifold Audit
-    print("\n--- Running Strict DFM & Watertight Manifold Audit (Post-Mark) ---")
+    # Strict Per-Part DFM, Floating-Island & Watertight Manifold Audit
+    print("\n--- Running Strict DFM, Floating-Island & Watertight Manifold Audit (Post-Mark) ---")
     reset_scene()
     dfm_reports = []
     for fname, pname in parts_to_export:
@@ -2689,11 +3690,12 @@ def main() -> None:
             f"  [PASS] {pname:24s} | {rep['tris']:6d} tris | "
             f"{rep['bbox_mm'][0]:5.1f}×{rep['bbox_mm'][1]:5.1f}×{rep['bbox_mm'][2]:5.1f} mm | "
             f"vol={rep['vol_cm3']:6.2f} cm³ | bed={rep['bed_area_mm2']:6.1f} mm² | "
-            f"OH50={rep['oh50_mm2']:.2f} OH60={rep['oh60_mm2']:.2f} | nm={rep['non_manifold']} bd={rep['boundary']}"
+            f"OH50={rep['oh50_mm2']:.2f} OH60={rep['oh60_mm2']:.2f} | fl={rep['floating_islands']} nm={rep['non_manifold']} bd={rep['boundary']}"
         )
 
     # Full Assembled World Scene + Strict EXACT Boolean Collision Audit!
-    print("\n--- Running Exact 3D Boolean Collision & Interference Simulation (17 Pairs) ---")
+    n_pairs = 31 if args.variant == "elephants" else 21
+    print(f"\n--- Running Exact 3D Boolean Collision & Interference Simulation ({n_pairs} Pairs) ---")
     reset_scene()
     asm = assemble_world_scene(parts_dir, cfg)
     col_results = run_boolean_collision_audit(asm)
@@ -2704,6 +3706,7 @@ def main() -> None:
         json.dump(
             {
                 "mode": args.mode,
+                "variant": args.variant,
                 "config": cfg,
                 "dfm_parts": dfm_reports,
                 "boolean_collisions": [{"a": a, "b": b, "vol_mm3": v} for a, b, v in col_results],
@@ -2711,7 +3714,7 @@ def main() -> None:
             fp,
             indent=2,
         )
-    print(f"\nAll DFM & Boolean collision checks PASSED! Report -> {audit_path}")
+    print(f"\nAll DFM, Floating-Island & Boolean collision checks PASSED! Report -> {audit_path}")
 
     if not args.skip_renders:
         print("\n--- Rendering 4-View Diagnostic Sheet, Twilight Look-B Hero & Macro Closeup ---")

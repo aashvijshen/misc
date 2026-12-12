@@ -1,18 +1,21 @@
 # Project: Ratha Lamp — Hampi Stone Chariot Heritage Light (`ratha_lamp`)
 
-![Twilight Look-B Hero Render](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/twilight_look_b_hero.png)
+![Twilight Look-B Hero Render (Front Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/twilight_look_b_hero.png)
+![Elephant Forecourt & Stone Steps Closeup](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png)
+![4-View Diagnostic Sheet (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/diagnostic_views.png)
 ![Craft Closeup: Lotus Wheels, Kumuda Teeth & Side Maker's Mark](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/craft_closeup_wheels_and_mark.png)
-![4-View Diagnostic Sheet](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/diagnostic_views.png)
-![Bambu Lab A1 4-Plate Layout](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/a1_3mf_plates_sheet.png)
+![Bambu Lab A1 4-Plate Layout (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
 
 ---
 
 ## 1. Goal & Requirements
 - **Purpose**: Recreate the iconic **Stone Chariot of Hampi's Vitthala Temple** (complete with its historically reconstructed Vijayanagara *Dravida Vimana* tower, inspired by the Esmaric Vijaya Lamp) as a museum-detail, modular, zero-support tabletop heritage lamp for the **Bambu Lab A1**, elevated with **Look B — Subtle Sanctum Bleeding Light** (a warm `2200K` *diya*-like glow emanating from inside the recessed *garbhagriha* sanctum doorway and rim-lighting the open pillared *mandapa* colonnade).
-- **Two-Stage Parametric Roadmap** (single canonical generator `build_ratha_lamp.py` supports both `--mode test` and `--mode hero`):
+- **Two-Stage & Two-Variant Parametric Roadmap** (single canonical generator `build_ratha_lamp.py` supports `--mode test|hero` and `--variant standard|elephants`):
   - **Stage 1 — Test & Finishing Practice Edition (`--mode test`, Current Build):**
-    - Stone Chariot height: **`125.4 mm`** (`137.5 mm` with `12.0 mm` Timber Plinth; **`237.6 mm`** full lamp with tapered woven-linen drum shade).
-    - Footprint: **`112.0 × 104.0 mm`** plinth (`100.0 × 92.0 mm` stone *Upapitha* pedestal; `Ø36.0 mm` monolithic lotus wheels; `Ø151.4 × 100.0 mm` drum shade).
+    - Stone Chariot height: **`123.8 mm`** (`135.9 mm` with `12.0 mm` Timber Plinth & seated `1.6 mm` eaves skirt; **`236.0 mm`** full lamp with tapered woven-linen drum shade).
+    - Footprint:
+      - **Version 1 — Standard Edition (`--variant standard`)**: **`112.0 × 104.0 mm`** plinth (`100.0 × 92.0 mm` stone *Upapitha* pedestal; `Ø36.0 mm` lotus wheels; `Ø151.4 × 100.0 mm` drum shade).
+      - **Version 2 — Hampi Front Elephants Edition (`--variant elephants`)**: **`150.0 × 104.0 mm`** extended forecourt plinth (`138.0 × 92.0 mm` 6-bay *Upapitha* forecourt) carrying **2 mirrored zero-support sculpted caparisoned granite elephants** flanking the **miniature Hampi carved stone staircase**, sharing 100% of upper chariot components with Version 1!
     - Lighting: **Dual standard `Ø37.5 mm` LED Tealights** (Tealight #1 inside the hollow *Garbhagriha* sanctum well with `Ø26 mm` underside finger switch port for Look B; Tealight #2 seated in the recessed *Vimana* crown cup inside the drum shade for raking downlight).
   - **Stage 2 — Full-Scale Hero Table Lamp (`--mode hero`, scale `1.80×`):**
     - Stone Chariot height: **`~225.7 mm`** (`~247.3 mm` with plinth; **`~397 mm`** full lamp with `Ø240 mm` shade).
@@ -27,21 +30,24 @@
 
 ---
 
-## 2. Component Breakdown (10 Unique Parametric Parts, 16 Printed Instances across 4 Plates)
-- [x] **Plate 1 (`0.40 mm`, Walnut/Brown PLA, `30%` Gyroid, `0` supports):**
-  - `timber_plinth_base.stl` (`1×`): Chamfered `112 × 104 × 12 mm` plinth with 3 concealed top-fill ballast wells, `Ø26 mm` underside tealight switch access / M10 port, rear `45°` gabled wire slot, `4× Ø10.4 mm` silicone bumper recesses, and `4×` wood-swap tapered registration lugs.
+## 2. Component Breakdown (11 Unique V1 Parts / 14 Unique V2 Parts across 4 Plates)
+- [x] **Plate 1 (`0.40 mm`, `0.12 mm HQ`, Walnut/Brown PLA, `30%` Gyroid, `0` supports):**
+  - `timber_plinth_base.stl` (`1×`): Chamfered `112 × 104 × 12 mm` (V1) or `150 × 104 × 12 mm` (V2 forecourt) plinth with concealed top-fill ballast wells, `Ø26 mm` underside tealight switch access / M10 port, rear `45°` gabled wire slot, `4× Ø10.4 mm` silicone bumper recesses, and `4×` (V1) / `6×` (V2) wood-swap tapered registration lugs.
   - `wheel_axle_pin.stl` (`4×`): Printed flat on side (`100%` solid) for maximum horizontal layer-grain shear strength; hexagonal/diamond `45°`-roofed key profile clocks all 4 wheels cleanly.
-- [x] **Plate 2 (`0.40 mm`, Warm Ivory/White PLA, `1.26 mm` translucent walls, `0` supports):**
+  - `tower_lug_pin.stl` (`4×`): Printed flat on side (`100%` solid, `OH46 = 0.00 mm²`); symmetric `39.8°`-chamfered square pins that press-fit (`0.14 mm`) into `Kapota`'s top sockets to permanently act as protruding top lugs locking `Vimana` (`0.22 mm` slip-fit) with zero rotational play.
+- [x] **Plate 2 (`0.40 mm`, `0.16 mm`, Warm Ivory/White PLA, `1.26 mm` translucent walls, `0` supports):**
   - `linen_drum_shade.stl` (`1×`): `Ø151.4 → Ø128 × 100 mm` tapered drum shade with `120` delicate vertical woven-linen micro-ribs, rolled top/bottom borders, and a flat-on-bed (`Z = 0`) 3-arm spider mount leaving `>82%` open bottom annulus for raking downlight.
-  - `sanctum_diffuser_core.stl` (`1×`): `36`-fluted `1.26 mm` translucent inner sanctum lantern + vertical `+Y` anti-rotation key spline that simultaneously diffuses Tealight #1 into Look-B warmth *and* concentrically aligns Carriage, *Mandapa*, *Kapota*, and *Vimana*.
-- [x] **Plate 3 (`0.40 mm` + `Arachne` [Test] / optional `0.20 mm` [Hero], Desert Tan Matte PLA, `30%` Gyroid, `0` supports):**
-  - `upapitha_stone_pedestal.stl` (`1×`): `100 × 92 × 13 mm` stepped chamfered stone pedestal with recessed alternating diamond-lotus & temple-pilaster relief bays on all 4 sides, central `Ø39.8 mm` Tealight #1 seating well, and the **Right Side (`+X`) `cartouche` Maker's Mark**.
+  - `sanctum_diffuser_core.stl` (`1×`): `36`-fluted `1.26 mm` translucent inner sanctum lantern (`66.5 mm` tall) + vertical `+Y` anti-rotation key spline that diffuses Tealight #1 into Look-B warmth with `0.8 mm` top headroom below `Vimana`.
+- [x] **Plate 3 (`0.40 mm`, `0.12 mm HQ + Arachne`, Desert Tan Matte PLA, `30%` Gyroid, `0` supports):**
+  - `upapitha_stone_pedestal.stl` (`1×`): `100 × 92 × 13 mm` (V1) or `138 × 92 × 13 mm` (V2 6-bay forecourt w/ elephant & step lugs) stone pedestal with recessed alternating diamond-lotus & temple-pilaster relief bays, central `Ø39.8 mm` Tealight #1 well, and the **`+X` `cartouche` Maker's Mark** (unobstructed right/rear bay).
   - `carriage_adhishthana.stl` (`1×`): Cruciform *Pancharatha* lower carriage with wavy *padma* foot, full-perimeter chiseled `45°` diamond-faceted *tripatta kumuda* stone teeth, end-face octagonal yoke bosses & `4×` corbel brackets, broadside vertically-ribbed axle drum, `4×` keyed wheel pads/sockets, `3` cascading `≤42°` ledges with fluted *kantham* reeds, and miniature central *kudu* balconies.
-  - `lotus_wheel.stl` (`4×`): Printed **FLAT face-up** (`57,056` triangles per wheel, `288 × 96` exact polar heightfield!) featuring beveled chiseled tire rim, `48`-pearl outer beaded cord ring, `12`-wave braided sinuous floral vine-scroll channel, inner filigree ring, `12 + 12` double-layered sculpted lotus petals with convex mid-ribs, proud turned conical *nabhi* hub, and a `45°`-peaked rear hex socket with `≥2.2 mm` solid hub wall.
-- [x] **Plate 4 (`0.40 mm` + `Arachne` [Test] / optional `0.20 mm` [Hero], Desert Tan Matte PLA, `30%` Gyroid, `0` supports):**
-  - `mandapa_colonnade.stl` (`1×`): Stepped stylobate floor with central arched *kudu* niches & flanking miniature corner shrines, **`16` freestanding 9-tier sculpted Vijayanagara pillars** (stepped *pitha*, *saduram*, fluted octagonal *kattu*, *malasthana* band, *kumbha* capital, `45°` flared *pushpa-potika* brackets), `4` projected *garbhagriha* temple doorways with `45°` corbelled arches, and `4` diagonal corner colonnade rim-light slits (Look B).
-  - `kapota_eaves_cornice.stl` (`1×`): Printed **INVERTED (`0.00 mm²` overhang!)** so the bold cantilevered eaves + rhythmic dentil/*kudu*/*yali* perimeter balustrade and 2-terrace stepped Hampi roof shoulder print completely support-free.
-  - `vimana_temple_tower.stl` (`1×`): Reconstructed Vijayanagara *Dravida Vimana* with `4` central projected horseshoe-arch *shala* pavilions (containing sculpted miniature deity silhouettes), `4` corner *kuta* miniature domed shrines, underside `45°`-V-roofed annular diffuser groove, top `Ø39.8 mm` Tealight #2 cup, `Ø10.8 mm` central conduit, and drum shade collar.
+  - `mandapa_colonnade.stl` (`1×`): Stepped stylobate floor with central arched *kudu* niches & flanking miniature corner shrines, **`16` freestanding 9-tier sculpted Vijayanagara pillars**, `4` projected *garbhagriha* temple doorways, `4` diagonal corner Look-B rim-light slits, and **`4×` integral top alignment lugs** locking `Kapota`.
+  - `kapota_eaves_cornice.stl` (`1×`): Printed **INVERTED (`OH46 = 0.00 mm²`!)** with `1.0 mm` vertical bed collar, `39.5°`/`42.6°` stepped Hampi roof, bold cantilevered eaves & dentil balustrade, `4×` underside soffit sockets for `Mandapa` lugs, and `4×` top-deck `45°`-peaked sockets for `Tower_Lug_Pin`.
+  - `vimana_temple_tower.stl` (`1×`): Reconstructed Vijayanagara *Dravida Vimana* with `4` central *shala* pavilions, `4` corner *kuta* shrines, `4×` asymmetric rectangular underside `45°`-peaked lug sockets, annular diffuser V-groove, top `Ø39.8 mm` Tealight #2 cup, and drum shade collar.
+- [x] **Plate 4 (`0.40 mm`, `0.08 mm Extra Fine + Arachne`, Desert Tan Matte PLA, `8` Top Layers, `0` supports):**
+  - `lotus_wheel.stl` (`4×`): Printed **FLAT face-up** (`57,056` triangles per wheel, `288 × 96` exact polar heightfield!) with beveled chiseled rim, `48`-pearl outer cord ring, `12`-wave vine scroll, `12 + 12` double-layered lotus petals, proud conical *nabhi* hub, and `45°`-peaked rear hex socket.
+  - *(V2 Elephants Edition only)* `elephant_left.stl` & `elephant_right.stl` (`1×` each): Mirrored zero-support sculpted caparisoned Vijayanagara granite elephants (`40.9 × 19.8 × 43.1 mm`, `4` truly freestanding striding legs over a `39°` pointed underbelly vault, curled trunks grounded on carved 8-petal lotus pedestals, `45°` diamond-quilted caparison, anklets, toenails, twin *kumbha* domes, and `2×` underside registration sockets).
+  - *(V2 Elephants Edition only)* `front_stone_steps.stl` (`1×`): Iconic miniature 7-step Hampi stone staircase flanked by twin *hastihasta* curved balustrades (`OH46 = 0.00 mm²`), keyed between the two elephants.
 
 ---
 
@@ -58,38 +64,44 @@
 
 ---
 
-## 4. Verification Summary (Post-Maker's-Mark DFM + 17-Pair EXACT Boolean Collision Audit)
+## 4. Verification Summary (Post-Maker's-Mark DFM, Floating-Island & 21/31-Pair EXACT Boolean Collision Audit)
 
-Verified programmatically via [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json) (**10/10 parts `0` non-manifold / `0` boundary edges**, **17/17 mating pairs = `0.000000 mm³` interference**):
+Verified programmatically via [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json) (V1: **11/11 parts `fl=0 nm=0 bd=0`**, **21/21 pairs = `0.000000 mm³`**) and [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report_elephants.json) (V2: **14/14 parts `fl=0 nm=0 bd=0`**, **31/31 pairs = `0.000000 mm³`**):
 
-| Printable STL (`parts/`) | Print Orientation | BBox (`mm`) | Tris | Volume (`cm³`) | Bed Area (`mm²`) | `nm / bd` | Overhang Notes (`0` Supports) |
+| Printable STL | Print Orientation | BBox (`mm`) | Tris | Volume (`cm³`) | Bed Area (`mm²`) | `fl / nm / bd` | Overhang Notes (`0` Supports) |
 | :--- | :--- | :---: | ---: | ---: | ---: | :---: | :--- |
-| `timber_plinth_base.stl` | Upright `Z=0` | `112.0 × 104.0 × 14.8` | `1,488` | `119.19` | `10,290.0` | `0 / 0` | `0` real overhangs (only `0.45 mm` shallow foot pads) |
-| `upapitha_stone_pedestal.stl` | Upright `Z=0` | `100.0 × 92.0 × 15.6` | `5,250` | `102.19` | `8,224.6` | `0 / 0` | `OH60 = 15.7 mm²` (tiny `0.55 mm` Maker's Mark recess lip) |
-| `carriage_adhishthana.stl` | Upright `Z=0` | `78.0 × 69.6 × 40.6` | `11,484` | `120.06` | `3,020.4` | `0 / 0` | `OH50/OH60 = 9.63 mm²`; **0 floating islands**; brackets, yoke cradle, ribs & 3 ledges `≤43°` |
-| `lotus_wheel.stl` (`×4`) | **FLAT Face-Up** | `36.0 × 36.0 × 10.6` | `57,056` | `4.37` | `941.9` | `0 / 0` | **`OH50 = 0.00 mm²`** (peaked `45°` rear hex socket!) |
-| `wheel_axle_pin.stl` (`×4`) | **FLAT on Side** | `7.6 × 6.4 × 5.1` | `44` | `0.16` | `11.9` | `0 / 0` | **`OH50 = 0.00 mm²`** |
-| `mandapa_colonnade.stl` | Upright `Z=0` | `73.4 × 66.6 × 38.0` | `10,818` | `58.41` | `3,020.6` | `0 / 0` | `OH60 = 22.3 mm²`; all 16 pillars & 4 corbel doorways `≤45°` |
-| `kapota_eaves_cornice.stl` | **INVERTED `Z=0`** | `86.4 × 78.4 × 14.2` | `3,800` | `51.64` | `2,936.2` | `0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (incl. `Z=0`! `1.0 mm` vertical bed collar + `39.5°`/`42.6°` terraces) |
-| `vimana_temple_tower.stl` | Upright `Z=0` | `67.6 × 59.3 × 25.0` | `5,128` | `46.97` | `3,035.3` | `0 / 0` | `OH60 = 22.2 mm²`; `45°`-V-roofed annular diffuser groove |
-| `sanctum_diffuser_core.stl` | Upright `Z=0` | `36.2 × 37.9 × 67.4` | `1,248` | `8.21` | `121.9` | `0 / 0` | **`OH50 = 0.00 mm²`** |
-| `linen_drum_shade.stl` | Upright `Z=0` | `151.4 × 151.4 × 100.0` | `6,874` | `61.95` | `2,305.2` | `0 / 0` | **`OH50 = 0.00 mm²`** (3-arm spider flat on `Z=0`!) |
+| `timber_plinth_base.stl` (V1 / V2) | Upright `Z=0` | `112×104×14.8` / `150×104×14.8` | `1,488` / `1,620` | `119.19` / `158.69` | `10,290` / `14,172` | `0 / 0 / 0` | `0` real overhangs (only `0.45 mm` shallow foot pads) |
+| `upapitha_stone_pedestal.stl` (V1 / V2) | Upright `Z=0` | `100×92×15.6` / `138×92×15.6` | `5,250` / `6,152` | `102.19` / `146.83` | `8,225` / `11,550` | `0 / 0 / 0` | `OH60 = 15.7 mm²` (tiny `0.55 mm` Maker's Mark recess lip) |
+| `carriage_adhishthana.stl` | Upright `Z=0` | `78.0 × 69.6 × 40.6` | `11,484` | `120.06` | `3,020.4` | `0 / 0 / 0` | `OH50/OH60 = 9.63 mm²`; brackets, yoke cradle, ribs & 3 ledges `≤43°` |
+| `lotus_wheel.stl` (`×4`) | **FLAT Face-Up** | `36.0 × 36.0 × 10.6` | `57,056` | `4.37` | `941.9` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (peaked `45°` rear hex socket!) |
+| `wheel_axle_pin.stl` (`×4`) | **FLAT on Side** | `7.6 × 6.4 × 5.1` | `44` | `0.16` | `11.9` | `0 / 0 / 0` | `OH60 = 0.00 mm²` |
+| `mandapa_colonnade.stl` | Upright `Z=0` | `73.4 × 66.6 × 40.4` | `10,928` | `58.57` | `3,020.6` | `0 / 0 / 0` | `OH60 = 22.3 mm²`; 16 pillars, 4 doorways & 4 top lugs `≤45°` |
+| `kapota_eaves_cornice.stl` | **INVERTED `Z=0`** | `86.4 × 78.4 × 14.2` | `4,020` | `51.10` | `2,848.6` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (dual bottom & top lug sockets + `1.0 mm` bed collar!) |
+| `vimana_temple_tower.stl` | Upright `Z=0` | `67.6 × 59.3 × 25.0` | `5,268` | `46.64` | `2,941.6` | `0 / 0 / 0` | `OH60 = 22.2 mm²`; 4× peaked lug sockets + diffuser V-groove |
+| `tower_lug_pin.stl` (`×4`) | **FLAT on Side** | `5.0 × 4.4 × 4.4` | `60` | `0.09` | `15.6` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (`39.8°` dual end chamfers!) |
+| `sanctum_diffuser_core.stl` | Upright `Z=0` | `36.2 × 37.9 × 66.5` | `1,248` | `8.10` | `121.9` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (`0.8 mm` top headroom!) |
+| `linen_drum_shade.stl` | Upright `Z=0` | `151.4 × 151.4 × 100.0` | `6,874` | `61.95` | `2,305.2` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (3-arm spider flat on `Z=0`!) |
+| `elephant_left/right.stl` *(V2)* | Upright `Z=0` | `40.9 × 19.8 × 43.1` | `108,658` | `14.51` | `646.5` | `0 / 0 / 0` | `OH50 = 58.7 / OH60 = 35.2 mm²`; freestanding legs (`39°` arch), grounded lotus trunk |
+| `front_stone_steps.stl` *(V2)* | Upright `Z=0` | `16.4 × 16.0 × 19.8` | `808` | `2.71` | `201.7` | `0 / 0 / 0` | **`oh46/OH50/OH60 = 0.00 mm²`** (`7` steps + twin *hastihasta* balustrades!) |
 
-- **17/17 EXACT Boolean Collision Checks**: `Plinth ∩ Upapitha`, `Upapitha ∩ Carriage`, `Carriage ∩ Mandapa`, `Mandapa ∩ Kapota`, `Kapota ∩ Vimana`, `Vimana ∩ Shade`, `Carriage/Mandapa/Kapota/Vimana ∩ Diffuser`, `Upapitha/Carriage ∩ Wheel`, `Wheel_0 ∩ Wheel_1`, and `Carriage/Wheel ∩ Pin` — **ALL `= 0.000000 mm³`!**
-- **Bambu Studio `.3mf` Archive**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.13 MiB`, `4` plates, `16` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+- **EXACT Boolean Collision Checks (`0.000000 mm³`)**: All **21/21 pairs** on V1 (including `Mandapa ∩ Kapota` lugs & `Kapota/Vimana ∩ TowerPin`) and all **31/31 pairs** on V2 (adding `Upapitha/Carriage/Steps/Wheels ∩ Elephant_Left/Right` & `Upapitha/Carriage ∩ Front_Steps`) verified **`= 0.000000 mm³`**!
+- **Bambu Studio `.3mf` Archives**:
+  - **Version 1 (Standard)**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.14 MiB`, `4` plates, `20` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+  - **Version 2 (Front Elephants Edition)**: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf) (`5.85 MiB`, `4` plates, `23` instances, `min_margin = 10.3 mm`, `min_gap = 8.0 mm`).
 
 ---
 
 ## 5. Current Status & Active Files
-- **Current Phase**: **Stage 1 Test Edition (`Iter 1.3`) — Physical Print Iterating (`Mandapa` & `Vimana` verified clean; `Kapota` & `Carriage` overhangs/floating regions eliminated & ready to print support-free)**
+- **Current Phase**: **Stage 1 Test Edition (`Iter 1.4`) — Both Standard (V1) and Hampi Front Elephants Edition (V2) built with full positive tier alignment lugs, verified 0 floating islands & 0 collisions, and packaged into Bambu A1 `.3mf` files**
 - **Active Files**:
-  - Parametric Blender Generator: [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/build_ratha_lamp.py)
-  - 3MF Packager Script: [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/export_3mf.py)
-  - Slicer-Ready 4-Plate `.3mf`: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf)
+  - Parametric Blender Generator (`--variant standard|elephants`): [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/build_ratha_lamp.py)
+  - 3MF Packager Script (`--variant standard|elephants`): [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/export_3mf.py)
+  - V1 Slicer-Ready 4-Plate `.3mf`: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf)
+  - V2 Elephants Edition 4-Plate `.3mf`: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)
   - Bambu Lab A1 Print Settings & Quirks Playbook: [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md)
   - Beginner Finishing, Filament & Lighting Guide: [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/FINISHING_AND_HARDWARE_GUIDE.md)
-  - Audit Report: [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json)
-  - Previews: [`diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/diagnostic_views.png), [`twilight_look_b_hero.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/twilight_look_b_hero.png), [`craft_closeup_wheels_and_mark.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/craft_closeup_wheels_and_mark.png), [`a1_3mf_plates_sheet.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/a1_3mf_plates_sheet.png)
+  - Audit Reports: [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json), [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report_elephants.json)
+  - Previews (V1 & V2): [`previews/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/diagnostic_views.png), [`previews_elephants/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/diagnostic_views.png), [`previews_elephants/twilight_look_b_hero.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/twilight_look_b_hero.png), [`previews_elephants/elephant_forecourt_closeup.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png), [`previews_elephants/a1_3mf_plates_sheet.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
 
 ---
 
@@ -147,3 +159,24 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
   - Repackaged `ratha_test_130mm_a1_plates.3mf` (`3.13 MiB`, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
 - **Next Steps**:
   - Print updated `Carriage_Adhishthana`, `Upapitha_Stone_Pedestal`, and `Kapota_Eaves_Cornice` (Plate 3, `0.12 mm High Quality`, `No cooling first: 1 layer`, `Inner/Outer`, `0` supports), plus `4× Lotus_Wheel` (Plate 4, `0.08 mm Extra Fine`) and Plates 1–2.
+
+### Iteration 1.4 - 2026-12-12
+- **Physical Print Feedback**:
+  - Printed Stage 1 chariot looks great, but `Kapota_Eaves_Cornice` and `Vimana_Temple_Tower` lacked positive registration lugs so they could shift/rotate slightly even with the central diffuser core. User requested upper-tier alignment lugs plus a **2nd edition featuring the iconic Hampi front elephants**.
+- **Changes Made (`build_ratha_lamp.py` & `export_3mf.py`)**:
+  - **Full Upper-Tier Positive Lug System (`Mandapa ↔ Kapota ↔ Vimana`)**:
+    - Added `4×` integral tapered lugs on `Mandapa`'s solid inner *Garbhagriha* entablature corners (`(±18.6, ±18.6)`, `5.2 → 3.4 mm`, `2.4 mm` tall) mating into `4×` tapered underside soffit sockets in `Kapota` (open upward when printed inverted -> `0.00 mm²` overhang).
+    - Added `4×` asymmetric rectangular `45°`-peaked sockets at `(±20.0, ±17.5)` in BOTH `Kapota`'s top (`Z_print = 0` inverted, snug `0.14 mm` press-fit) and `Vimana`'s bottom (`Z_print = 0` upright, `0.22 mm` slip-fit), paired with `4×` horizontal-grain `tower_lug_pin.stl` dowels (`5.0 × 4.4 × 4.4 mm`, `39.8°` symmetric chamfers, `OH46 = 0.00 mm²`) printed flat on Plate 1.
+    - Fixed `z_kapota` assembly height to account for `Kapota`'s `1.6 mm` recessed underside eaves skirt dropping over `Mandapa`'s capitals, and shortened `Sanctum_Diffuser_Core` (`66.5 mm`) so `Vimana` always seats dead-flat with `0.8 mm` diffuser headroom.
+  - **Version 2 — Hampi Front Elephants Edition (`--variant elephants`)**:
+    - Extended `Timber_Plinth_Base` (`150 × 104 mm`, `6` lugs, rear `+X` cord slot, extra forecourt ballast well) and `Upapitha_Stone_Pedestal` (`138 × 92 mm`, `6` continuous carved lotus-diamond broadside bays, forecourt registration lugs, unobstructed `+X` rear `cartouche` Maker's Mark).
+    - Sculpted mirrored pair of zero-support caparisoned Vijayanagara granite elephants (`elephant_left.stl`, `elephant_right.stl`, `40.9 × 19.8 × 43.1 mm`) via subdivided organic anatomy + `0.19 mm` voxel remesh: **`4` truly freestanding striding legs** over a `39°` pointed underbelly arch vault (open daylight underneath, zero supports!), curled ring-wrinkled trunks grounded on carved 8-petal front lotus pedestals holding lotus buds, forward-sweeping tusks with tucked lip-sheaths, broad curved Asian ears with continuous deep skull roots, `45°` diamond-quilted caparison (*jhul*) with teardrop flank bells, beaded anklets, toenails, and `2×` underside `45°`-peaked sockets.
+    - Added iconic miniature 7-step Hampi ceremonial staircase (`front_stone_steps.stl`, `OH46 = 0.00 mm²`) with twin *hastihasta* curved balustrades keyed in the central aisle between the two elephants.
+    - Shared 100% of upper chariot components (`Carriage`, `4× Wheels`, `Mandapa`, `Kapota`, `Vimana`, `Diffuser`, `Shade`) between V1 and V2.
+  - **Hardened Automated Audits**: Built the connected local-Z-minimum floating-island detector directly into `audit_mesh_dfm()` (`fl=0` enforced on every part).
+- **Verification**:
+  - **V1 Standard (`--variant standard`)**: `11/11` parts `fl=0 nm=0 bd=0`, `21/21` EXACT Boolean collision pairs `= 0.000000 mm³`; exported `ratha_test_130mm_a1_plates.3mf` (`3.14 MiB`, `4` plates, `20` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+  - **V2 Elephants (`--variant elephants`)**: `14/14` parts `fl=0 nm=0 bd=0` (`Kapota`, `Tower_Lug_Pin`, `Front_Stone_Steps`, `Lotus_Wheel` all `OH46 = 0.00 mm²`), `31/31` EXACT Boolean collision pairs `= 0.000000 mm³`; exported `ratha_test_130mm_elephants_a1_plates.3mf` (`5.85 MiB`, `4` plates, `23` instances, `min_margin = 10.3 mm`, `min_gap = 8.0 mm`, placing `2× Elephants` + `Front_Stone_Steps` on Plate 4 at `0.08 mm Extra Fine`).
+  - Visually verified `previews_elephants/elephant_forecourt_closeup.png`, `diagnostic_views.png`, `twilight_look_b_hero.png`, `craft_closeup_wheels_and_mark.png`, and `a1_3mf_plates_sheet.png` (catching and fixing the tusk sheath lobe and ear hinge pinholes in-loop).
+- **Next Steps**:
+  - Print either the updated upper tiers + `4× Tower_Lug_Pin` (`ratha_test_130mm_a1_plates.3mf`) to lock `Mandapa`/`Kapota`/`Vimana`, or print the extended forecourt + `2×` Elephants + `Front_Stone_Steps` (`ratha_test_130mm_elephants_a1_plates.3mf`, Plate 4 @ `0.08 mm Extra Fine`) to upgrade into the Hampi Front Elephants Edition!
