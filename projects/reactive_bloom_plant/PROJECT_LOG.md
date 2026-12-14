@@ -94,3 +94,8 @@
 
 ### Bambu A1 `.3mf` Packaging — 2026-12-03
 - Packaged native editable Bambu Studio `.3mf` via `export_3mf.py` + shared `tools/bambu_3mf_packager.py`: `reactive_bloom_plant_a1_plates.3mf` (6 Zero-AMS color plates (all 22 unique parts / 28 instances re-oriented flat on Z=0 incl. flat pushrod)).
+
+### Bambu A1 `.3mf` Fast Sanity Plate & Orientation Upgrade — 2026-12-14
+- Rebuilt [`export_3mf.py`](export_3mf.py) and [`reactive_bloom_plant_a1_plates.3mf`](reactive_bloom_plant_a1_plates.3mf) (+ contact sheet [`previews/a1_3mf_plates_sheet.png`](previews/a1_3mf_plates_sheet.png)): **7 plates, 30 unique meshes, 36 instances, `12.12 MiB`**, min margin `17.3 mm`, min gap `12.0 mm`, `0` fake `.gcode`.
+- **Added Plate 1 (`P1_FAST_SANITY_TEST_PETG`)**: Single-spool PETG/Tough-PLA fast sanity test (~60–75 min, zero electronics) bundling `1× flower_stem`, `1× pushrod` (flat), `1× leaf_slider`, `1× stem_leaf`, `1× stamen_hub` (inverted, 0 supports), `1× stamen_crown`, `1× petal_inner`, and `1× petal_outer` to verify pushrod glide, concealed leaf linkage, C-clip snaps, and hand-driven `67.7°` bloom sweep first.
+- **Orientation & Adhesion Fixes (Plates 2–7)**: Aligned `blush_cheek` and `cat_mouth` mathematically onto their planar back faces (`Z = 0`, zero supports), laid `baby_sprout` and `pushrod` flat for stem/beam strength, inverted `stamen_hub` (`0` supports), added bedslinger brims on tall/narrow parts (`flower_stem`, `soil_lid`, `bottom_plunger`, `stamen_crown`, petals, leaves, upright eye strips), and enabled build-plate-only slim tree support inside `sensor_toadstool`.
