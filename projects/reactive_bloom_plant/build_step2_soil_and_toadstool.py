@@ -302,7 +302,8 @@ ballast_locs = [
     ( 22.0, -17.5,  9.5),
 ]
 for bx, by, br in ballast_locs:
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=br + 1.68, depth=11.5, location=(bx, by, 7.92 + 5.75))
+    # Sink outer cylinder 1.0 mm into floor (Z = 6.92..19.42) so Exact Boolean fuses into 1 solid!
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=br + 1.68, depth=12.5, location=(bx, by, 6.92 + 6.25))
     b_outer = bpy.context.active_object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=br, depth=13.0, location=(bx, by, 7.92 + 6.50))
@@ -467,20 +468,47 @@ for deg in (60.0, 180.0, 300.0):
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(soil_lid, ktab, operation='UNION')
 
-# Add Underside Slotted Central Plunger Guide Cylinder (R_outer = 7.60 mm, Z = 34.00 to 62.00 mm)
-bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=7.60, depth=28.00, location=(0.0, 0.0, 48.00))
-p_guide = bpy.context.active_object
-bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# Add Underside Slotted Central Plunger Guide Cylinder + 360° Flared Structural Collar as ONE clean revolved solid:
+#   - Main guide cylinder: R_outer = 7.60 mm, Z = 34.00 to 55.60 mm
+#   - 45° flared collar: R = 7.60 at Z = 55.60 -> R = 11.80 at Z = 59.80 -> R = 11.80 at Z = 65.50
+#     Wraps completely outside the R = 9.80 bayonet undercut so `p_guide` fuses 360° solid into `soil_lid`!
+bm_pg = bmesh.new()
+pg_prof = [
+    (7.60, 34.00),
+    (7.60, 55.60),
+    (11.80, 59.80),
+    (11.80, 65.50),
+]
+pg_rings = []
+for rp, zp in pg_prof:
+    pg_rings.append([bm_pg.verts.new((rp * math.cos(2.0 * math.pi * i / 64), rp * math.sin(2.0 * math.pi * i / 64), zp)) for i in range(64)])
+for ir in range(len(pg_rings) - 1):
+    r0, r1 = pg_rings[ir], pg_rings[ir + 1]
+    for i in range(64):
+        inext = (i + 1) % 64
+        bm_pg.faces.new((r0[i], r0[inext], r1[inext], r1[i]))
+vpg_b = bm_pg.verts.new((0.0, 0.0, 34.00))
+vpg_t = bm_pg.verts.new((0.0, 0.0, 65.50))
+for i in range(64):
+    inext = (i + 1) % 64
+    bm_pg.faces.new((pg_rings[0][inext], pg_rings[0][i], vpg_b))
+    bm_pg.faces.new((pg_rings[-1][i], pg_rings[-1][inext], vpg_t))
+bmesh.ops.recalc_face_normals(bm_pg, faces=bm_pg.faces)
+pg_mesh = bpy.data.meshes.new("PlungerGuideFullMesh")
+bm_pg.to_mesh(pg_mesh)
+bm_pg.free()
+p_guide = bpy.data.objects.new("PlungerGuideFull", pg_mesh)
+bpy.context.collection.objects.link(p_guide)
 apply_boolean(soil_lid, p_guide, operation='UNION')
 
 # Build `moss_inlay` (Meadow Green Snap-In Cushion Ring) & cut matching pocket in `soil_lid`!
-def build_moss_shape(name, expand=0.0, z_floor=67.60):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=14.80 + expand, depth=3.0, location=(0.0, 0.0, z_floor + 1.5))
+def build_moss_shape(name, expand=0.0, z_floor=67.60, height=3.0):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=14.80 + expand, depth=height, location=(0.0, 0.0, z_floor + 0.5 * height))
     moss = bpy.context.active_object
     moss.name = name
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-    bpy.ops.mesh.primitive_cylinder_add(vertices=56, radius=9.60 + expand, depth=2.8, location=(SPROUT_X, SPROUT_Y, z_floor + 1.4))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=56, radius=9.60 + expand, depth=height, location=(SPROUT_X, SPROUT_Y, z_floor + 0.5 * height))
     m_sp = bpy.context.active_object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(moss, m_sp, operation='UNION')
@@ -514,43 +542,56 @@ def build_moss_shape(name, expand=0.0, z_floor=67.60):
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
         apply_boolean(moss, mb_cut, operation='DIFFERENCE')
 
-        env_m = build_moss_shape("MossEnv", expand=-0.02, z_floor=z_floor - 1.0)
-        for v in env_m.data.vertices:
-            if v.co.z > z_floor:
-                v.co.z += 8.0
-        env_m.data.update()
+        env_m = build_moss_shape("MossEnv", expand=-0.02, z_floor=z_floor - 1.0, height=12.0)
         apply_boolean(moss, env_m, operation='INTERSECT')
 
     ensure_manifold(moss)
     return moss
 
-moss_pocket = build_moss_shape("MossPocketCutter", expand=CLEAR_INLAY, z_floor=67.35)
-for v in moss_pocket.data.vertices:
-    if v.co.z > 68.5:
-        v.co.z += 8.0
-moss_pocket.data.update()
+moss_pocket = build_moss_shape("MossPocketCutter", expand=CLEAR_INLAY, z_floor=67.35, height=12.0)
 apply_boolean(soil_lid, moss_pocket, operation='DIFFERENCE')
 
 moss_inlay = build_moss_shape("moss_inlay", expand=0.0, z_floor=67.55)
 
 # Cut Center Interface 1 (Ø16.10mm Twist-Lock Stem Bayonet Socket) through BOTH `soil_lid` and `moss_inlay`!
+# Stops cleanly at Z = 60.80 mm (leaves solid 3.8 mm bridge floor Z = 57.0..60.8 for stem seating & guide fusion!)
 for target in (soil_lid, moss_inlay):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=8.05, depth=22.0, location=(0.0, 0.0, 67.0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=8.05, depth=17.20, location=(0.0, 0.0, 69.40))
     st_cut = bpy.context.active_object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(target, st_cut, operation='DIFFERENCE')
 
-    # 2 Opposing Bayonet Entry Channels at 0° and 180° (width 4.40 mm, R out to 9.75 mm)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 67.0))
+    # 2 Opposing Bayonet Entry Channels at 0° and 180° (width 4.40 mm, R out to 9.75 mm, Z = 60.80..78.00)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 69.40))
     bay_entry = bpy.context.active_object
-    bay_entry.scale = (19.50, 4.40, 22.0)
+    bay_entry.scale = (19.50, 4.40, 17.20)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(target, bay_entry, operation='DIFFERENCE')
 
-# Annular Twist-Lock Undercut inside `soil_lid` (Z = 60.50 to 63.80 mm, R = 9.80 mm) so stem twists 45° to lock!
-bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=9.80, depth=3.30, location=(0.0, 0.0, 62.15))
-bay_lock = bpy.context.active_object
-bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# Annular Twist-Lock Undercut inside `soil_lid` (Z = 60.80 to 63.80 mm, R = 9.80 mm) + 45° self-supporting
+# chamfer roof (Z = 63.80..65.55 mm tapering R=9.80 -> R=8.05) -> ZERO self-occluded overhangs!
+bm_bl = bmesh.new()
+bl_prof = [(9.80, 60.80), (9.80, 63.80), (8.05, 65.55)]
+bl_rings = []
+for rp, zp in bl_prof:
+    bl_rings.append([bm_bl.verts.new((rp * math.cos(2.0 * math.pi * i / 64), rp * math.sin(2.0 * math.pi * i / 64), zp)) for i in range(64)])
+for ir in range(len(bl_rings) - 1):
+    r0, r1 = bl_rings[ir], bl_rings[ir + 1]
+    for i in range(64):
+        inext = (i + 1) % 64
+        bm_bl.faces.new((r0[i], r0[inext], r1[inext], r1[i]))
+vbl_b = bm_bl.verts.new((0.0, 0.0, 60.80))
+vbl_t = bm_bl.verts.new((0.0, 0.0, 65.55))
+for i in range(64):
+    inext = (i + 1) % 64
+    bm_bl.faces.new((bl_rings[0][inext], bl_rings[0][i], vbl_b))
+    bm_bl.faces.new((bl_rings[-1][i], bl_rings[-1][inext], vbl_t))
+bmesh.ops.recalc_face_normals(bm_bl, faces=bm_bl.faces)
+bl_mesh = bpy.data.meshes.new("BayLockMesh")
+bm_bl.to_mesh(bl_mesh)
+bm_bl.free()
+bay_lock = bpy.data.objects.new("BayLock", bl_mesh)
+bpy.context.collection.objects.link(bay_lock)
 apply_boolean(soil_lid, bay_lock, operation='DIFFERENCE')
 
 # Cut Right Companion Bay (Sprout Resting Nest R=5.10 & Bore R=2.85) through BOTH `soil_lid` and `moss_inlay`!
@@ -571,10 +612,10 @@ p_bore = bpy.context.active_object
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(soil_lid, p_bore, operation='DIFFERENCE')
 
-# +X Slot for Baby Sprout Arm (X = 0..10, Y in [-2.80, +2.80], Z = 33.0..56.5)
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(5.0, 0.0, 44.75))
+# +X Slot for Baby Sprout Arm (X = 0..10, Y in [-2.80, +2.80], Z = 33.0..54.8 -> leaves solid ring above Z=54.8!)
+bpy.ops.mesh.primitive_cube_add(size=1.0, location=(5.0, 0.0, 43.90))
 slot_px = bpy.context.active_object
-slot_px.scale = (12.0, 5.60, 23.50)
+slot_px.scale = (12.0, 5.60, 21.80)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(soil_lid, slot_px, operation='DIFFERENCE')
 

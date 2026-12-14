@@ -99,7 +99,7 @@ stamen_crown     = import_stl("stamen_crown.stl", "stamen_crown")
 petal_inner      = import_stl("petal_inner.stl", "petal_inner")
 petal_outer      = import_stl("petal_outer.stl", "petal_outer")
 
-Z_NODE, X_LEAF_PIVOT, L_LEAF_LEVER = 98.00, 4.00, 8.60
+Z_NODE, X_LEAF_PIVOT, L_LEAF_LEVER = 98.00, 4.55, 8.45
 Z_PIVOT, R_PIVOT, L_CAM, DZ_CAM0   = 140.00, 16.50, 9.00, 0.50
 BETA0 = math.asin(DZ_CAM0 / L_CAM)
 

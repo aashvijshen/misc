@@ -155,18 +155,39 @@ PUSHROD_FLAT_OV = {
     "sparse_infill_density": "100%",
 }
 
+FAST_SANITY_BASE = {
+    "layer_height": "0.20",
+    "wall_loops": "2",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "180",
+    "inner_wall_speed": "250",
+}
+
+BABY_SPROUT_OV = {
+    **TREE_SLIM_PLATE_ONLY,
+    "brim_type": "outer_only",
+    "brim_width": "4",
+}
+
+TOADSTOOL_SPOTS_OV = {
+    **TREE_SLIM_PLATE_ONLY,
+    "layer_height": "0.16",
+    "brim_type": "outer_only",
+    "brim_width": "4",
+}
+
 align_cheek_flat = make_flat_back_aligner("blush_cheek.stl")
 
 PART_SPECS = [
-    # --- Plate 1: Single-Spool Fastest Sanity Test (Tough PETG / PLA+, Extruder 4) ---
-    {"name": "Sanity_Flower_Stem", "stl": "flower_stem.stl", "extruder": 4, "overrides": STEM_OV},
-    {"name": "Sanity_Pushrod_Flat", "stl": "pushrod.stl", "extruder": 4, "rot_deg": (90.0, 0.0, 0.0), "overrides": PUSHROD_FLAT_OV},
-    {"name": "Sanity_Leaf_Slider", "stl": "leaf_slider.stl", "extruder": 4, "overrides": ZERO_SUPPORT},
-    {"name": "Sanity_Stem_Leaf", "stl": "stem_leaf.stl", "extruder": 4, "overrides": LEAF_OV},
-    {"name": "Sanity_Stamen_Hub", "stl": "stamen_hub.stl", "extruder": 4, "rot_deg": (180.0, 0.0, 0.0), "overrides": ZERO_SUPPORT},
-    {"name": "Sanity_Stamen_Crown", "stl": "stamen_crown.stl", "extruder": 4, "overrides": STAMEN_CROWN_OV},
-    {"name": "Sanity_Petal_Inner", "stl": "petal_inner.stl", "extruder": 4, "overrides": PETAL_OV},
-    {"name": "Sanity_Petal_Outer", "stl": "petal_outer.stl", "extruder": 4, "overrides": PETAL_OV},
+    # --- Plate 1: Single-Spool Fastest Sanity Test (0.20 mm, 180 mm/s outer wall, ~1h15-1h30) ---
+    {"name": "Sanity_Flower_Stem", "stl": "flower_stem.stl", "extruder": 4, "overrides": {**STEM_OV, **FAST_SANITY_BASE}},
+    {"name": "Sanity_Pushrod_Flat", "stl": "pushrod.stl", "extruder": 4, "rot_deg": (90.0, 0.0, 0.0), "overrides": {**PUSHROD_FLAT_OV, "outer_wall_speed": "180", "inner_wall_speed": "250"}},
+    {"name": "Sanity_Leaf_Slider", "stl": "leaf_slider.stl", "extruder": 4, "overrides": {**ZERO_SUPPORT, **FAST_SANITY_BASE, "wall_loops": "3"}},
+    {"name": "Sanity_Stem_Leaf", "stl": "stem_leaf.stl", "extruder": 4, "overrides": {**LEAF_OV, **FAST_SANITY_BASE}},
+    {"name": "Sanity_Stamen_Hub", "stl": "stamen_hub.stl", "extruder": 4, "rot_deg": (180.0, 0.0, 0.0), "overrides": {**ZERO_SUPPORT, **FAST_SANITY_BASE}},
+    {"name": "Sanity_Stamen_Crown", "stl": "stamen_crown.stl", "extruder": 4, "overrides": {**STAMEN_CROWN_OV, **FAST_SANITY_BASE}},
+    {"name": "Sanity_Petal_Inner", "stl": "petal_inner.stl", "extruder": 4, "overrides": {**PETAL_OV, **FAST_SANITY_BASE}},
+    {"name": "Sanity_Petal_Outer", "stl": "petal_outer.stl", "extruder": 4, "overrides": {**PETAL_OV, **FAST_SANITY_BASE}},
     # --- Plate 2: Matte Peach Pot Shell & Eye Mask (Extruder 1) ---
     {"name": "Pot_Base", "stl": "pot_base.stl", "extruder": 1, "overrides": {**ZERO_SUPPORT, "wall_loops": "4"}},
     {"name": "Eye_Faceplate", "stl": "eye_faceplate.stl", "extruder": 1, "overrides": {**BRIM_UPRIGHT, "layer_height": "0.16"}},
@@ -176,16 +197,16 @@ PART_SPECS = [
     {"name": "Cat_Mouth_Flat", "stl": "cat_mouth.stl", "extruder": 2, "rot_deg": (-90.0, 0.0, 0.0), "overrides": FINE_INLAY},
     # --- Plate 4: Structural Mechatronics in Tough PETG (Extruder 4) ---
     {"name": "Core_Cartridge", "stl": "core_cartridge.stl", "extruder": 4, "overrides": {**ZERO_SUPPORT, "wall_loops": "4"}},
-    {"name": "Actuator_Sled_SG90", "stl": "actuator_sled_sg90.stl", "extruder": 4, "overrides": TREE_SLIM_PLATE_ONLY},
+    {"name": "Actuator_Sled_SG90", "stl": "actuator_sled_sg90.stl", "extruder": 4, "rot_deg": (90.0, 0.0, 0.0), "overrides": TREE_SLIM_PLATE_ONLY},
     {"name": "Bottom_Plunger", "stl": "bottom_plunger.stl", "extruder": 4, "overrides": PLUNGER_OV},
     {"name": "Pushrod_Flat", "stl": "pushrod.stl", "extruder": 4, "rot_deg": (90.0, 0.0, 0.0), "overrides": PUSHROD_FLAT_OV},
     {"name": "Leaf_Slider", "stl": "leaf_slider.stl", "extruder": 4, "overrides": ZERO_SUPPORT},
-    {"name": "Switch_Carrier", "stl": "switch_carrier.stl", "extruder": 4, "overrides": ZERO_SUPPORT},
+    {"name": "Switch_Carrier", "stl": "switch_carrier.stl", "extruder": 4, "overrides": TREE_SLIM_PLATE_ONLY},
     {"name": "Stamen_Hub", "stl": "stamen_hub.stl", "extruder": 4, "rot_deg": (180.0, 0.0, 0.0), "overrides": ZERO_SUPPORT},
     # --- Plate 5: Botanical Greens (Extruder 5) ---
     {"name": "Flower_Stem", "stl": "flower_stem.stl", "extruder": 5, "overrides": STEM_OV},
     {"name": "Stem_Leaf", "stl": "stem_leaf.stl", "extruder": 5, "overrides": LEAF_OV},
-    {"name": "Baby_Sprout_Flat", "stl": "baby_sprout.stl", "extruder": 5, "rot_deg": (90.0, 0.0, 0.0), "overrides": TREE_SLIM_PLATE_ONLY},
+    {"name": "Baby_Sprout_Flat", "stl": "baby_sprout.stl", "extruder": 5, "rot_deg": (90.0, 0.0, 0.0), "overrides": BABY_SPROUT_OV},
     {"name": "Moss_Inlay", "stl": "moss_inlay.stl", "extruder": 5, "overrides": ZERO_SUPPORT},
     # --- Plate 6: Sakura Pink Petals & Blush Cheeks (Extruder 6) ---
     {"name": "Petal_Inner", "stl": "petal_inner.stl", "extruder": 6, "overrides": PETAL_OV},
@@ -194,15 +215,15 @@ PART_SPECS = [
     # --- Plate 7: Small Multi-Color Accents (Extruders 7, 8, 3) ---
     {"name": "Stamen_Crown", "stl": "stamen_crown.stl", "extruder": 7, "overrides": STAMEN_CROWN_OV},
     {"name": "Sensor_Toadstool", "stl": "sensor_toadstool.stl", "extruder": 8, "overrides": {**TREE_SLIM_PLATE_ONLY, "layer_height": "0.16"}},
-    {"name": "Toadstool_Spots", "stl": "toadstool_spots.stl", "extruder": 3, "overrides": {**ZERO_SUPPORT, "layer_height": "0.16"}},
+    {"name": "Toadstool_Spots", "stl": "toadstool_spots.stl", "extruder": 3, "overrides": TOADSTOOL_SPOTS_OV},
 ]
 
 PLATES = [
     {
         "plate_id": 1,
         "name": "P1_FAST_SANITY_TEST_PETG",
-        "short_title": "Plate 1: Fastest Sanity Test (~1 hr)",
-        "subtitle": "1 Spool PETG | Stem + Flat Pushrod + Leaf + Stamen + 2 Petals",
+        "short_title": "Plate 1: Fast Sanity Test (0.20 mm, 180 mm/s)",
+        "subtitle": "1 Spool PETG | Stem + Flat Rod + Closed Slider + Leaf + Stamen + 2 Petals",
         "auto_items": [
             "Sanity_Flower_Stem",
             "Sanity_Pushrod_Flat",

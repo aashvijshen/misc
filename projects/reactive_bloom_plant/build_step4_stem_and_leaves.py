@@ -41,8 +41,8 @@ PROJECT_DIR = "/usr/local/google/home/aashvij/playground/3d/projects/reactive_bl
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 Z_NODE        = 98.00
-X_LEAF_PIVOT  = 4.00     # Cylindrical C-clip pivot inside front/rear stipule walls!
-L_LEAF_LEVER  = 8.60     # X_CAM0 = 4.00 + 8.60 = 12.60 mm (+-35.55° sweep!)
+X_LEAF_PIVOT  = 4.55     # Cylindrical C-clip pivot inside front/rear stipule walls (leaves 1.17mm sturdy cheeks on leaf_slider!)
+L_LEAF_LEVER  = 8.45     # X_CAM0 = 4.55 + 8.45 = 13.00 mm (+-36.28° sweep!)
 X_LEAF_CAM0   = X_LEAF_PIVOT + L_LEAF_LEVER
 
 Z_CALYX_PIVOT = 140.00
@@ -274,6 +274,7 @@ for k in range(6):
     apply_boolean(flower_stem, cb, operation='UNION')
 
 voxel_smooth(flower_stem, voxel_size=0.38, smooth_factor=0.45, smooth_iters=3)
+ensure_manifold(flower_stem)
 
 # ---------------------------------------------------------------------------
 # PRECISION MECHANICAL INTERFACES ON `flower_stem`
@@ -337,29 +338,30 @@ pr_channel = bpy.context.active_object
 pr_channel.scale = (6.30, 5.60, 76.00)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(flower_stem, pr_channel, operation='DIFFERENCE')
+ensure_manifold(flower_stem)
 
 # 1e) Concealed Mid-Stem Stipule Chamber (Z_NODE = 98.00 mm):
-#     - Solid sculpted front wall (`Y < -4.20 mm`) completely hides `leaf_slider` (`X in [-14.0, +14.0]`)!
-#     - Rear (+Y) assembly window (`X in [-14.80, +14.80], Y in [-4.20, +14.00], Z in [88.00, 107.40]`)
-#       with 45° self-supporting roof taper up to Z = 114.20 mm!
+#     - Solid sculpted front wall (`Y < -4.20 mm`) completely hides `leaf_slider` (`X in [-15.55, +15.55]`)!
+#     - Rear (+Y) assembly window & side exit openings unified into ONE clean cutout with TRUE ~46° self-supporting
+#       gable roof (`Z = 108.00 -> 120.20 mm`) -> ZERO self-occluded ceilings, ZERO "On build plate only" warnings!
 bm_nc = bmesh.new()
 nc_bot = [
-    bm_nc.verts.new((-14.80, -4.20,  88.00)),
-    bm_nc.verts.new(( 14.80, -4.20,  88.00)),
-    bm_nc.verts.new(( 14.80, 14.00,  88.00)),
-    bm_nc.verts.new((-14.80, 14.00,  88.00)),
+    bm_nc.verts.new((-16.00, -4.20,  88.00)),
+    bm_nc.verts.new(( 16.00, -4.20,  88.00)),
+    bm_nc.verts.new(( 16.00, 14.00,  88.00)),
+    bm_nc.verts.new((-16.00, 14.00,  88.00)),
 ]
 nc_mid = [
-    bm_nc.verts.new((-14.80, -4.20, 107.00)),
-    bm_nc.verts.new(( 14.80, -4.20, 107.00)),
-    bm_nc.verts.new(( 14.80, 14.00, 107.00)),
-    bm_nc.verts.new((-14.80, 14.00, 107.00)),
+    bm_nc.verts.new((-16.00, -4.20, 108.00)),
+    bm_nc.verts.new(( 16.00, -4.20, 108.00)),
+    bm_nc.verts.new(( 16.00, 14.00, 108.00)),
+    bm_nc.verts.new((-16.00, 14.00, 108.00)),
 ]
 nc_top = [
-    bm_nc.verts.new((-3.20, -2.20, 114.20)),
-    bm_nc.verts.new(( 3.20, -2.20, 114.20)),
-    bm_nc.verts.new(( 3.20, 14.00, 114.20)),
-    bm_nc.verts.new((-3.20, 14.00, 114.20)),
+    bm_nc.verts.new((-3.15, -2.20, 120.20)),
+    bm_nc.verts.new(( 3.15, -2.20, 120.20)),
+    bm_nc.verts.new(( 3.15, 14.00, 120.20)),
+    bm_nc.verts.new((-3.15, 14.00, 120.20)),
 ]
 bm_nc.faces.new(nc_bot[::-1])
 bm_nc.faces.new(nc_top)
@@ -373,124 +375,83 @@ bm_nc.to_mesh(nc_mesh)
 bm_nc.free()
 nc_obj = bpy.data.objects.new("NodeCavObj", nc_mesh)
 bpy.context.collection.objects.link(nc_obj)
+
+# Side Exit Windows opening cleanly out the rear (+Y >= -2.30) with exact 45° self-supporting roof prism
+# Unioned into `nc_obj` first (non-coplanar Z_bot=87.95 & Y_max=14.50) so BOTH +/-X exits cut in ONE symmetric Exact Boolean!
+for sx in (-1.0, 1.0):
+    bm_sw = bmesh.new()
+    x_in = sx * 14.20
+    x_out = sx * 22.00
+    x0, x1 = min(x_in, x_out), max(x_in, x_out)
+    z0_top = 115.80 if sx > 0 else 108.00
+    z1_top = 108.00 if sx > 0 else 115.80
+    sw_bot = [
+        bm_sw.verts.new((x0, -2.30, 87.95)),
+        bm_sw.verts.new((x1, -2.30, 87.95)),
+        bm_sw.verts.new((x1, 14.50, 87.95)),
+        bm_sw.verts.new((x0, 14.50, 87.95)),
+    ]
+    sw_top = [
+        bm_sw.verts.new((x0, -2.30, z0_top)),
+        bm_sw.verts.new((x1, -2.30, z1_top)),
+        bm_sw.verts.new((x1, 14.50, z1_top)),
+        bm_sw.verts.new((x0, 14.50, z0_top)),
+    ]
+    bm_sw.faces.new(sw_bot[::-1])
+    bm_sw.faces.new(sw_top)
+    for i in range(4):
+        inext = (i + 1) % 4
+        bm_sw.faces.new((sw_bot[i], sw_bot[inext], sw_top[inext], sw_top[i]))
+    bmesh.ops.recalc_face_normals(bm_sw, faces=bm_sw.faces)
+    sw_m = bpy.data.meshes.new(f"SideWin_{sx}")
+    bm_sw.to_mesh(sw_m)
+    bm_sw.free()
+    sw_o = bpy.data.objects.new(f"SideWinObj_{sx}", sw_m)
+    bpy.context.collection.objects.link(sw_o)
+    apply_boolean(nc_obj, sw_o, operation='UNION')
+
+ensure_manifold(nc_obj)
 apply_boolean(flower_stem, nc_obj, operation='DIFFERENCE')
-
-# Side Exit Windows at X = +/- 14.2..20.5 mm (Y in [-2.30, +2.30], Z in [89.00, 107.00]) for the narrow leaf petioles!
-for sx in (-1.0, 1.0):
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 17.20, 0.0, Z_NODE))
-    s_win = bpy.context.active_object
-    s_win.scale = (8.50, 4.60, 18.00)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(flower_stem, s_win, operation='DIFFERENCE')
-
-# Internal Front-Wall C-Clip Snap Bearing Sockets for `2x stem_leaf` at (X = +/- 3.80, Y in [-8.20, -4.20], Z = 98.00):
-#   - Bearing bore: Ø3.10 mm (R = 1.55 mm) at Y in [-8.20, -3.50]
-#   - Rear-facing (+Y) snap entry throat: Z in [96.78, 99.22] (2.44 mm throat for Ø2.75 mm shaft -> snaps forward into solid front wall!)
-for sx in (-1.0, 1.0):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=1.55, depth=4.80, location=(sx * X_LEAF_PIVOT, -6.00, Z_NODE))
-    lb = bpy.context.active_object
-    lb.rotation_euler = Euler((math.radians(90.0), 0.0, 0.0), 'XYZ')
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(flower_stem, lb, operation='DIFFERENCE')
-
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * X_LEAF_PIVOT, -4.60, Z_NODE))
-    lt = bpy.context.active_object
-    lt.scale = (3.10, 2.80, 2.44)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(flower_stem, lt, operation='DIFFERENCE')
-
 ensure_manifold(flower_stem)
 
-# ===========================================================================
-# 2. `leaf_slider` (100% Concealed Inside Stipule Chamber!)
-# ===========================================================================
-# Straddles `pushrod` at Z in [95.45, 100.55] (between 95.15 & 100.85 collars!):
-#   - Main bridge behind/around pushrod: X in [-12.80, +12.80], Y in [+1.85, +3.85], Z in [95.45, 100.55]
-#   - Center pushrod snap jaws: X in [-3.40, +3.40], Y in [-1.95, +3.85], Z in [95.45, 100.55] (with 3.55mm pushrod slot!)
-#   - Left & Right Front Cheek Tabs: X in [8.20, 12.80], Y in [-3.85, +3.85], Z in [95.45, 100.55]
-#     with Vertical Petiole Slot (Y in [-1.85, +1.85]) & Horizontal Cam Trunnion Groove (Z in [96.65, 99.35], X in [8.40, 13.20])!
-
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 2.85, Z_NODE))
-leaf_slider = bpy.context.active_object
-leaf_slider.name = "leaf_slider"
-leaf_slider.scale = (25.60, 2.00, 5.10)
+# Internal Front-Wall C-Clip Snap Bearing Socket for Right `stem_leaf` at (X = +4.00, Y in [-8.20, -4.20], Z = 98.00):
+bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=1.55, depth=4.80, location=(X_LEAF_PIVOT, -6.00, Z_NODE))
+lb = bpy.context.active_object
+lb.rotation_euler = Euler((math.radians(90.0), 0.0, 0.0), 'XYZ')
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+apply_boolean(flower_stem, lb, operation='DIFFERENCE')
 
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.95, Z_NODE))
-ls_hub = bpy.context.active_object
-ls_hub.scale = (6.80, 5.80, 5.10)
+bpy.ops.mesh.primitive_cube_add(size=1.0, location=(X_LEAF_PIVOT, -4.60, Z_NODE))
+lt = bpy.context.active_object
+lt.scale = (3.10, 2.80, 2.44)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-apply_boolean(leaf_slider, ls_hub, operation='UNION')
+apply_boolean(flower_stem, lt, operation='DIFFERENCE')
 
-for sx in (-1.0, 1.0):
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 10.50, 0.0, Z_NODE))
-    ls_end = bpy.context.active_object
-    ls_end.scale = (4.60, 7.70, 5.10)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(leaf_slider, ls_end, operation='UNION')
-
-# Cut Center Pushrod U-Slot (3.56 mm wide for 3.20mm pushrod, opening toward -Y)
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, -0.80, Z_NODE))
-ls_pr_cut = bpy.context.active_object
-ls_pr_cut.scale = (3.56, 5.40, 6.00)
-bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-apply_boolean(leaf_slider, ls_pr_cut, operation='DIFFERENCE')
-
-for sx in (-1.0, 1.0):
-    # Vertical slot for 2.70mm-thick leaf petiole bar (Y in [-1.80, +1.80], X from +/-8.0 to +/-13.5)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 10.75, 0.0, Z_NODE))
-    v_sl = bpy.context.active_object
-    v_sl.scale = (5.60, 3.60, 6.00)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(leaf_slider, v_sl, operation='DIFFERENCE')
-
-    # Horizontal radial cam groove (X in [8.50, 13.20], Y in [-3.45, +3.45], Z in [96.65, 99.35] -> 2.70mm tall for Ø2.20mm trunnion!)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 10.85, 0.0, Z_NODE))
-    h_gr = bpy.context.active_object
-    h_gr.scale = (4.70, 6.90, 2.70)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(leaf_slider, h_gr, operation='DIFFERENCE')
-
-ensure_manifold(leaf_slider)
-
-# ===========================================================================
-# 3. `stem_leaf` (Lush Cradling Leaf on +X; Left Leaf is 180°-Mirrored around X=0!)
-# ===========================================================================
-# Wait: notice our front-wall C-clip socket is at Y in [-8.20, -4.20] on BOTH +X and -X sides!
-# So Left Leaf is simply mirrored across X=0 (or if we put symmetric front & back pivot trunnions? No: if `stem_leaf` is symmetric in Y around Y=0 EXCEPT its front pivot pin sticks into Y in [-8.0, -4.5], then mirroring across X=0 keeps Y in [-8.0, -4.5]! Wait: in physical printing, mirroring across X=0 would require a separate `stem_leaf_L.stl` UNLESS `stem_leaf` is Y-symmetric and `flower_stem` also has the same socket on +Y when rotated 180° around Z!).
-# CHECK THAT!! Look how easy it is for ONE identical `stem_leaf.stl` (Qty 2, rotated 180° around Z!) to work with ZERO mirror STL:
-#   - On `stem_leaf` (+X), put the pivot pin symmetrical along Y: `Y in [-3.80, +3.80]`? Wait: `leaf_slider`'s rear bridge is at `Y in [+1.85, +3.85]` at `X = +/- 3.80`!
-#   - Move `leaf_slider`'s bridge at `X in [-8.2, +8.2]` to **Z-top/bottom** OR keep `X_LEAF_PIVOT = 5.40 mm` where `leaf_slider` only needs a narrow central bar? No: `leaf_slider` connects Left (`X=-10.5`) to Center (`X=0`) to Right (`X=+10.5`)!
-#   - Where does `leaf_slider` pass `X = +/- 3.80`? At `Y in [+1.85, +3.85]`!
-#   - What if `leaf_slider` connects Left, Center, and Right along **`Y in [-0.80, +0.80]`? No, `pushrod` is at `X in [-1.6, +1.6]`!**
-#   - Look at `Y = +/- 5.60 mm` in `flower_stem`! If `flower_stem` has an internal bridge at `Y in [-7.80, -4.30]` AND a rear bridge/ears at `Y in [+4.30, +7.80]` (leaving `Y in [-4.20, +4.20]` open in the middle!), then `stem_leaf`'s symmetric pivot shaft (`Y in [-6.80, +6.80]` at `X = +/- 4.20`, with C-clip throats facing outward toward `+/-X`? No, petiole goes toward `+/-X`!).
-#   - OR EVEN SIMPLER: Make `stem_leaf` 100% Y-symmetric with its C-clip pivot at `(X = +14.20, Z = 98.00)`? Wait: earlier we proved if `X_PIVOT > X_CAM`, `+dz` tilts the leaf DOWN!
-#   - What if we export `stem_leaf.stl` (Right) AND `stem_leaf_left.stl`? No—let's see if ONE `stem_leaf.stl` rotated 180° around Z works RIGHT NOW!
-#   - Test rotating `(X = +3.80, Y = -6.00)` by 180° around Z: it lands at `(X = -3.80, Y = +6.00)`!
-#   - At `(X = -3.80, Y = +6.00)`: `Y = +6.00` is BEHIND `leaf_slider` (`Y_max = +3.85`)!!
-#   - Let's verify that!! At `X = -3.80`, `leaf_slider` is at `Y in [+1.85, +3.85]`. So `Y in [+4.20, +8.20]` is **COMPLETELY CLEAR OF `leaf_slider`**!!
-#   - Put a matching C-clip bearing boss on `flower_stem` at `(X = -3.80, Y in [+4.20, +8.20], Z = 98.00)` (with `-Y` snap throat facing into the chamber, symmetric to `(+3.80, Y in [-8.20, -4.20])` rotated 180° around Z)!!
-#   - **GENIUS!!** Verify the 180°-around-Z symmetry:
-#     - Right `stem_leaf` (0°): blade on `+X`, petiole at `Y in [-1.35, +1.35]`, cam pin at `(X = +11.30, Y in [-3.10, +3.10])`, pivot lug reaching `-Y` to `(X = +3.80, Y in [-7.60, -4.55])` inside `flower_stem`'s `(+3.80, -6.00)` socket!
-#     - Left `stem_leaf` (exact same STL rotated 180° around Z!): blade on `-X`, petiole at `Y in [-1.35, +1.35]`, cam pin at `(X = -11.30, Y in [-3.10, +3.10])`, pivot lug reaching `+Y` to `(X = -3.80, Y in [+4.55, +7.60])` inside `flower_stem`'s `(-3.80, +6.00)` rear boss!
-#     - Wait: does `leaf_slider` at `X = +3.80` (`Y in [+1.85, +3.85]`) clear Right `stem_leaf` (`Y in [-7.60, +1.35]`)? YES (`+1.35 < +1.85`, `0.50 mm` clearance)!
-#     - Does `leaf_slider` at `X = -3.80` (`Y in [-3.85, -1.85]` if we make `leaf_slider` point-symmetric / 180°-Z-symmetric too!!)?
-#       **YES!! Make `leaf_slider` 180°-around-Z symmetric**:
-#       - On `+X` half (`X > 0`): bridge bar at `Y in [+1.85, +3.85]`!
-#       - On `-X` half (`X < 0`): bridge bar at `Y in [-3.85, -1.85]`!
-#       - Center hub (`X in [-3.40, +3.40]`): wraps `pushrod` on `+X/+Y` and `-X/-Y`? Wait: `pushrod` is `X in [-1.60, +1.60], Y in [-1.60, +1.60]`, and `stem_leaf` inner edge stops at `|X| = 2.60 mm` (`1.00 mm` clear of `pushrod`!)! So `leaf_slider`'s center hub sits cleanly at `X in [-2.35, +2.35], Y in [-3.85, +3.85]` (`0.25 mm` clear of `stem_leaf`'s `|X| >= 2.60 mm`!!)!!
-#     - **STOP AND VERIFY THAT!!**
-#       - `leaf_slider` center hub: `X in [-2.35, +2.35], Y in [-3.85, +3.85]` (with `3.56 x 3.56` slot opening toward `+Y` so it clicks onto `pushrod` from the rear window!).
-#       - `leaf_slider` `+X` arm (`X in [+2.0, +12.8]`): rear bar at `Y in [+1.85, +3.85]` + outer end cheeks at `X in [+8.2, +12.8], Y in [-3.85, +3.85]`!
-#       - `leaf_slider` `-X` arm (`X in [-12.8, -2.0]`): front bar at `Y in [-3.85, -1.85]` + outer end cheeks at `X in [-12.8, -8.2], Y in [-3.85, +3.85]`!
-#       - And on `flower_stem`, add the small rear C-clip socket boss at `(X in [-6.2, -2.2], Y in [+4.20, +8.40], Z in [94.0, 102.0])`!
-#       - Result: **ONE single `stem_leaf.stl` (Qty 2)** mounts on both Right (`0°`) and Left (`180°` around Z) with **100% mathematical symmetry and `0.0000 mm³` collision**!!
-
-# Add the matching (-X, +Y) rear C-clip socket boss onto `flower_stem`!
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-X_LEAF_PIVOT, 6.30, Z_NODE))
-rear_piv_boss = bpy.context.active_object
-rear_piv_boss.scale = (5.20, 4.20, 7.60)
-bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# Rooted Rear C-Clip Bearing Pillar for Left `stem_leaf` at (X = -4.65, Y in [+4.20, +7.80], Z = 85.00..102.00):
+# Uses a 45° self-supporting underside bevel from Z = 91.0 down to Z = 88.0 and sinks 3.0 mm straight into
+# the solid lower stem (Z = 85.0..88.0) -> 100% single-solid, ZERO external bump, ZERO internal supports!
+bm_rp = bmesh.new()
+rp_x0, rp_x1 = -X_LEAF_PIVOT - 2.40, -X_LEAF_PIVOT + 2.40  # 4.80 mm wide
+rp_r0 = [bm_rp.verts.new((rp_x0, 2.00, 85.00)), bm_rp.verts.new((rp_x1, 2.00, 85.00)),
+         bm_rp.verts.new((rp_x1, 4.80, 85.00)), bm_rp.verts.new((rp_x0, 4.80, 85.00))]
+rp_r1 = [bm_rp.verts.new((rp_x0, 4.20, 88.00)), bm_rp.verts.new((rp_x1, 4.20, 88.00)),
+         bm_rp.verts.new((rp_x1, 4.80, 88.00)), bm_rp.verts.new((rp_x0, 4.80, 88.00))]
+rp_r2 = [bm_rp.verts.new((rp_x0, 4.20, 91.00)), bm_rp.verts.new((rp_x1, 4.20, 91.00)),
+         bm_rp.verts.new((rp_x1, 7.80, 91.00)), bm_rp.verts.new((rp_x0, 7.80, 91.00))]
+rp_r3 = [bm_rp.verts.new((rp_x0, 4.20, 102.00)), bm_rp.verts.new((rp_x1, 4.20, 102.00)),
+         bm_rp.verts.new((rp_x1, 7.80, 102.00)), bm_rp.verts.new((rp_x0, 7.80, 102.00))]
+bm_rp.faces.new(rp_r0[::-1])
+bm_rp.faces.new(rp_r3)
+for ra, rb in ((rp_r0, rp_r1), (rp_r1, rp_r2), (rp_r2, rp_r3)):
+    for i in range(4):
+        inext = (i + 1) % 4
+        bm_rp.faces.new((ra[i], ra[inext], rb[inext], rb[i]))
+bmesh.ops.recalc_face_normals(bm_rp, faces=bm_rp.faces)
+rp_m = bpy.data.meshes.new("RearPivBossMesh")
+bm_rp.to_mesh(rp_m)
+bm_rp.free()
+rear_piv_boss = bpy.data.objects.new("RearPivBoss", rp_m)
+bpy.context.collection.objects.link(rear_piv_boss)
 apply_boolean(flower_stem, rear_piv_boss, operation='UNION')
 
 bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=1.55, depth=4.80, location=(-X_LEAF_PIVOT, 6.00, Z_NODE))
@@ -504,56 +465,84 @@ lt2 = bpy.context.active_object
 lt2.scale = (3.10, 2.80, 2.44)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(flower_stem, lt2, operation='DIFFERENCE')
+
+# Remove any tiny (<0.2 mm^3) disconnected voxel dust specks on sepal tips & verify 1 single solid!
+ensure_manifold(flower_stem)
+bm_clean = bmesh.new()
+bm_clean.from_mesh(flower_stem.data)
+bm_clean.verts.ensure_lookup_table()
+visited = set()
+comp_list = []
+for v in bm_clean.verts:
+    if v in visited:
+        continue
+    stack = [v]
+    comp = []
+    visited.add(v)
+    while stack:
+        cur = stack.pop()
+        comp.append(cur)
+        for e in cur.link_edges:
+            nb = e.other_vert(cur)
+            if nb not in visited:
+                visited.add(nb)
+                stack.append(nb)
+    comp_list.append(comp)
+comp_list.sort(key=len, reverse=True)
+if len(comp_list) > 1:
+    dust_verts = []
+    for extra in comp_list[1:]:
+        assert len(extra) < 50, f"Unexpected disconnected real shell in flower_stem: {len(extra)} verts!"
+        dust_verts.extend(extra)
+    bmesh.ops.delete(bm_clean, geom=dust_verts, context='VERTS')
+    bm_clean.to_mesh(flower_stem.data)
+    flower_stem.data.update()
+bm_clean.free()
 ensure_manifold(flower_stem)
 
-# Rebuild `leaf_slider` with exact 180°-Z antisymmetric arms so both leaves clear by >= 0.45 mm!
-bpy.data.objects.remove(leaf_slider, do_unlink=True)
-
+# ===========================================================================
+# 2. `leaf_slider` (100% Single-Solid, Closed-Bridge Zero-Support Cam Windows!)
+# ===========================================================================
+# 180°-Z symmetric single solid:
+#   - Center hub: X in [-2.95, +2.95], Y in [-3.85, +3.85], Z in [95.45, 100.55] -> 1.17 mm sturdy cheeks on BOTH sides!
+#   - +X arm: Y in [+1.75, +3.85], X in [+2.10, +15.55] with CLOSED 4.40x2.75 mm cam window X in [9.95, 14.35]
+#   - -X arm: Y in [-3.85, -1.75], X in [-15.55, -2.10] with CLOSED 4.40x2.75 mm cam window X in [-14.35, -9.95]
+# ZERO floating cantilevers, ZERO severed cheeks, ZERO thin walls, ZERO supports needed!
 bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, Z_NODE))
 leaf_slider = bpy.context.active_object
 leaf_slider.name = "leaf_slider"
-leaf_slider.scale = (4.50, 7.70, 5.10)  # X in [-2.25, +2.25] (0.35mm clear of cylindrical pivot hub X_min=2.60!)
+leaf_slider.scale = (5.90, 7.70, 5.10)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-for sx, y_bar in ((1.0, 2.85), (-1.0, -2.85)):
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 8.05, y_bar, Z_NODE))
+for sx, y_bar in ((1.0, 2.80), (-1.0, -2.80)):
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 8.825, y_bar, Z_NODE))
     arm = bpy.context.active_object
-    arm.scale = (12.10, 2.00, 5.10)
+    arm.scale = (13.45, 2.10, 5.10)  # X from 2.10 to 15.55 mm, Y width 2.10 mm (5 perimeters!)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(leaf_slider, arm, operation='UNION')
 
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 11.80, 0.0, Z_NODE))
-    end_c = bpy.context.active_object
-    end_c.scale = (4.60, 7.70, 5.10)     # X in [9.50, 14.10]
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(leaf_slider, end_c, operation='UNION')
-
+# Center Pushrod U-Slot opening toward -Y (3.56 mm wide for 3.20 mm pushrod -> 1.17 mm cheeks on both +/-X!)
 bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, -1.20, Z_NODE))
 ls_u = bpy.context.active_object
 ls_u.scale = (3.56, 5.80, 6.00)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(leaf_slider, ls_u, operation='DIFFERENCE')
 
-for sx in (-1.0, 1.0):
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 12.00, 0.0, Z_NODE))
-    v_sl = bpy.context.active_object
-    v_sl.scale = (5.80, 3.60, 6.00)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    apply_boolean(leaf_slider, v_sl, operation='DIFFERENCE')
-
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 12.10, 0.0, Z_NODE))
+# Closed 4.40 mm x 2.75 mm horizontal cam windows (bridges cleanly in 1 pass with ZERO supports!)
+for sx, y_bar in ((1.0, 2.80), (-1.0, -2.80)):
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * 12.15, y_bar, Z_NODE))
     h_gr = bpy.context.active_object
-    h_gr.scale = (4.80, 6.90, 2.75)     # X in [9.70, 14.50], Z in [96.625, 99.375]
+    h_gr.scale = (4.40, 3.20, 2.75)  # X in [9.95, 14.35], Z in [96.625, 99.375] (1.20 mm solid outer post at X=14.35..15.55!)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     apply_boolean(leaf_slider, h_gr, operation='DIFFERENCE')
 
 ensure_manifold(leaf_slider)
 
-# Build `stem_leaf` (+X canonical part, +19 deg sculptural bias -> -16.6° wilted clearing toadstool, +54.6° cradling bloom!):
+# Build `stem_leaf` (+X canonical part, +20.0 deg sculptural bias -> -16.3° wilted clearing toadstool, +56.3° cradling bloom!):
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0, location=(0.0, 0.0, 0.0))
 stem_leaf = bpy.context.active_object
 stem_leaf.name = "stem_leaf"
-bias_rad = math.radians(19.0)
+bias_rad = math.radians(20.0)
 cb_l, sb_l = math.cos(bias_rad), math.sin(bias_rad)
 
 for v in stem_leaf.data.vertices:
@@ -577,15 +566,15 @@ bl_trim = bpy.context.active_object
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(stem_leaf, bl_trim, operation='DIFFERENCE')
 
-# Petiole Lever Bar: X from 4.00 to 21.40, Y in [-1.30, +1.30], Z in [96.80, 99.20] (2.40mm tall)
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(12.70, 0.0, Z_NODE))
+# Petiole Lever Bar: X from 4.55 to 21.40, Y in [-1.30, +1.30], Z in [96.80, 99.20] (2.40mm tall)
+bpy.ops.mesh.primitive_cube_add(size=1.0, location=(12.975, 0.0, Z_NODE))
 pet_bar = bpy.context.active_object
-pet_bar.scale = (17.40, 2.60, 2.40)
+pet_bar.scale = (16.85, 2.60, 2.40)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(stem_leaf, pet_bar, operation='UNION')
 
-# Pure Cylindrical Pivot Hub (R = 1.40 mm -> X_min = 2.60 mm ALWAYS at any angle!, Y in [-3.85, +1.30], 0.35mm in front of Y=-4.20 wall!)
-bpy.ops.mesh.primitive_cylinder_add(vertices=44, radius=1.40, depth=5.15, location=(X_LEAF_PIVOT, -1.275, Z_NODE))
+# Pure Cylindrical Pivot Hub (R = 1.35 mm -> X_min = 3.30 mm ALWAYS at any angle!, Y in [-3.85, +1.30], 0.35mm in front of Y=-4.20 wall!)
+bpy.ops.mesh.primitive_cylinder_add(vertices=44, radius=1.35, depth=5.15, location=(X_LEAF_PIVOT, -1.275, Z_NODE))
 piv_bridge = bpy.context.active_object
 piv_bridge.rotation_euler = Euler((math.radians(90.0), 0.0, 0.0), 'XYZ')
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
@@ -598,8 +587,9 @@ piv_pin.rotation_euler = Euler((math.radians(90.0), 0.0, 0.0), 'XYZ')
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 apply_boolean(stem_leaf, piv_pin, operation='UNION')
 
-# Drive Cam Trunnion Pin (Ø2.16mm -> R=1.08mm inside 2.75mm groove!) at (X = 12.60, Y in [-3.10, +3.10], Z = 98.00)
-bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=1.08, depth=6.20, location=(X_LEAF_CAM0, 0.0, Z_NODE))
+# Drive Cam Trunnion Pin (Ø2.16mm -> R=1.08mm inside 2.75mm closed window on `leaf_slider`!)
+# Extends ONLY on the driven +Y side (Y in [-0.50, +3.70]) -> rotated 180° around Z engages Left -Y arm!
+bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=1.08, depth=4.20, location=(X_LEAF_CAM0, 1.60, Z_NODE))
 cam_pin = bpy.context.active_object
 cam_pin.rotation_euler = Euler((math.radians(90.0), 0.0, 0.0), 'XYZ')
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
