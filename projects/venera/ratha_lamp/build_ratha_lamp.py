@@ -32,7 +32,8 @@ Zero-Support Hybrid-Nozzle Modular Architecture (10 parts across 3 Bambu A1 plat
  10. `linen_drum_shade.stl`        (0.40 mm) — 120-rib woven-linen tapered drum shade w/ flat 3-arm spider
 
 Run via:
-  blender -b -P projects/ratha_lamp/build_ratha_lamp.py -- --mode test
+  blender -b -P projects/venera/ratha_lamp/build_ratha_lamp.py -- --mode test
+  blender -b -P projects/venera/ratha_lamp/build_ratha_lamp.py -- --mode test --variant elephants
 """
 
 import argparse
@@ -48,7 +49,21 @@ import bpy
 from mathutils import Euler, Matrix, Vector, noise
 
 PROJ_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(PROJ_DIR, "..", ".."))
+
+
+def _find_repo_root(start_dir: str) -> str:
+    cur = start_dir
+    for _ in range(6):
+        if os.path.isdir(os.path.join(cur, "tools")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return os.path.abspath(os.path.join(start_dir, "..", "..", ".."))
+
+
+REPO_ROOT = _find_repo_root(PROJ_DIR)
 TOOLS_DIR = os.path.join(REPO_ROOT, "tools")
 
 # =============================================================================

@@ -1,4 +1,4 @@
-# Ratha Lamp — Beginner's Filament, Sandstone Finishing, Print & Lighting Guide
+# Venera — Beginner's Filament, Sandstone Finishing, Print & Lighting Guide
 
 > **Designed for:** First-time post-processing on a single-extruder **Bambu Lab A1** (**100% `0.40 mm` nozzle for Stage 1 Test — zero nozzle swap!**, optional hybrid `0.40 / 0.20 mm` for Stage 2 Hero) in **Bangalore**—100% PLA, zero toxic fumes, zero sanding, zero supports, and zero AMS required!
 
@@ -26,9 +26,9 @@ You do **not** need PETG, ABS, resin, or an enclosure. **Matte PLA** prints with
 
 ## 2. Bambu Lab A1 Stage 1 Print Checklist (All-`0.40 mm` Nozzle, `0` Supports, Luxury `30%` Gyroid Weight)
 
-> **Full Slicer & Printer Playbook:** See [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) for detailed Bambu A1 quirks (Layer-1 cooling fan ramp, `Inner/Outer` wall order, dish-soap PEI washing, Matte PLA drying, and global preset gotchas).
+> **Full Slicer & Printer Playbook:** See [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) for detailed Bambu A1 quirks (Layer-1 cooling fan ramp, `Inner/Outer` wall order, dish-soap PEI washing, Matte PLA drying, and global preset gotchas).
 
-Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) in Bambu Studio. **All 4 plates use your installed `0.40 mm` nozzle** (`~12–14 hrs` total print time, zero nozzle swap, `0` supports, `0` brim required on a clean textured PEI plate!).
+Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (or [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)) in Bambu Studio. **All 4 plates use your installed `0.40 mm` nozzle** (`~12–14 hrs` total print time, zero nozzle swap, `0` supports, `0` brim required on a clean textured PEI plate!).
 
 | Plate | Nozzle | Bambu Studio Preset | Filament | Key Slicer Settings | Parts on Plate |
 | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -108,8 +108,8 @@ Regular PLA is slick plastic, so water-based paint beads off unless you give it 
 ### Stage 2 Full Hero Edition (`230 mm` Chariot / `395 mm` Full Lamp) — Hardware & Wood Slab Upgrade
 Once you love your Stage 1 Test and finishing technique, generate the Stage 2 Hero plates via:
 ```bash
-blender -b -P projects/ratha_lamp/build_ratha_lamp.py -- --mode hero
-python3 projects/ratha_lamp/export_3mf.py --mode hero
+blender -b -P projects/venera/ratha_lamp/build_ratha_lamp.py -- --mode hero
+python3 projects/venera/ratha_lamp/export_3mf.py --mode hero
 ```
 - **Recommended Lighting Option 1 (5V USB Dual-Zone Dimmer — ~₹350–₹450):**
   - `5V` USB inline dimmer cable (`₹180–250`, Amazon.in) routed through the rear gabled plinth slot & central core.

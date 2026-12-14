@@ -1,10 +1,10 @@
 # Project: Ratha Lamp — Hampi Stone Chariot Heritage Light (`ratha_lamp`)
 
-![Twilight Look-B Hero Render (Front Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/twilight_look_b_hero.png)
-![Elephant Forecourt & Stone Steps Closeup](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png)
-![4-View Diagnostic Sheet (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/diagnostic_views.png)
-![Craft Closeup: Lotus Wheels, Kumuda Teeth & Side Maker's Mark](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/craft_closeup_wheels_and_mark.png)
-![Bambu Lab A1 4-Plate Layout (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
+![Twilight Look-B Hero Render (Front Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/twilight_look_b_hero.png)
+![Elephant Forecourt & Stone Steps Closeup](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png)
+![4-View Diagnostic Sheet (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/diagnostic_views.png)
+![Craft Closeup: Lotus Wheels, Kumuda Teeth & Side Maker's Mark](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews/craft_closeup_wheels_and_mark.png)
+![Bambu Lab A1 4-Plate Layout (Elephants Edition)](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
 
 ---
 
@@ -24,7 +24,7 @@
   - **Stage 1 Test Edition (`--mode test`)**: **100% single-nozzle `0.40 mm`** (`0.12 mm` HQ + `Arachne` on Plates 3–4, `~12–14 hrs` total, zero nozzle swap!).
   - **Stage 2 Hero Edition (`--mode hero`)**: Supports either **All-`0.40 mm`** (`~35 hrs`, best commercial `₹/printer-hr`) or **Hybrid `0.40 mm` + `0.20 mm`** (`0.20 mm` reserved for collector/master-mold detail on Wheels, *Mandapa*, *Kapota* & *Vimana*).
 - **Target Material & Weighting**:
-  - Premium **Matte PLA** (*Bambu PLA Matte Desert Tan* / *eSUN ePLA-Matte Almond Yellow* / *Polymaker PolyTerra Savannah Yellow*) or regular PLA primed with White Acrylic Gesso + burnt-umber wash + cream dry-brush (see [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/FINISHING_AND_HARDWARE_GUIDE.md)).
+  - Premium **Matte PLA** (*Bambu PLA Matte Desert Tan* / *eSUN ePLA-Matte Almond Yellow* / *Polymaker PolyTerra Savannah Yellow*) or regular PLA primed with White Acrylic Gesso + burnt-umber wash + cream dry-brush (see [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/FINISHING_AND_HARDWARE_GUIDE.md)).
   - **Luxury Heavy Feel**: `30%` Gyroid infill across structural & stone plates PLUS **3 concealed top-fill ballast wells** inside `Timber_Plinth_Base` (for steel M8/M10 nuts, washers, or dry plaster).
 - **Maker's Mark**: **`cartouche`** mode (flush raised emblem inside recessed stadium pocket) applied via `tools/maker_mark.py` centered on the **Right Side (`+X`) vertical stone frieze bay** of `upapitha_stone_pedestal.stl` (`width = 18.0 mm`, `depth = 0.55 mm` on Stage 1 Test; `30.0 mm × 0.70 mm` on Hero), flanked symmetrically by sculpted lotus-diamond relief bays.
 
@@ -66,7 +66,7 @@
 
 ## 4. Verification Summary (Post-Maker's-Mark DFM, Floating-Island & 21/31-Pair EXACT Boolean Collision Audit)
 
-Verified programmatically via [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json) (V1: **11/11 parts `fl=0 nm=0 bd=0`**, **21/21 pairs = `0.000000 mm³`**) and [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report_elephants.json) (V2: **14/14 parts `fl=0 nm=0 bd=0`**, **31/31 pairs = `0.000000 mm³`**):
+Verified programmatically via [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/verification_report.json) (V1: **11/11 parts `fl=0 nm=0 bd=0`**, **21/21 pairs = `0.000000 mm³`**) and [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/verification_report_elephants.json) (V2: **14/14 parts `fl=0 nm=0 bd=0`**, **31/31 pairs = `0.000000 mm³`**):
 
 | Printable STL | Print Orientation | BBox (`mm`) | Tris | Volume (`cm³`) | Bed Area (`mm²`) | `fl / nm / bd` | Overhang Notes (`0` Supports) |
 | :--- | :--- | :---: | ---: | ---: | ---: | :---: | :--- |
@@ -86,22 +86,23 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
 
 - **EXACT Boolean Collision Checks (`0.000000 mm³`)**: All **21/21 pairs** on V1 (including `Mandapa ∩ Kapota` lugs & `Kapota/Vimana ∩ TowerPin`) and all **31/31 pairs** on V2 (adding `Upapitha/Carriage/Steps/Wheels ∩ Elephant_Left/Right` & `Upapitha/Carriage ∩ Front_Steps`) verified **`= 0.000000 mm³`**!
 - **Bambu Studio `.3mf` Archives**:
-  - **Version 1 (Standard)**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.14 MiB`, `4` plates, `20` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
-  - **Version 2 (Front Elephants Edition)**: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf) (`5.85 MiB`, `4` plates, `23` instances, `min_margin = 10.3 mm`, `min_gap = 8.0 mm`).
+  - **Version 1 (Standard)**: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (`3.14 MiB`, `4` plates, `20` instances, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
+  - **Version 2 (Front Elephants Edition)**: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf) (`5.85 MiB`, `4` plates, `23` instances, `min_margin = 10.3 mm`, `min_gap = 8.0 mm`).
 
 ---
 
 ## 5. Current Status & Active Files
+- **Product Line**: **[Venera Heritage Monument Lighting Line](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/README.md)** — Monument #01 (`projects/venera/ratha_lamp/`)
 - **Current Phase**: **Stage 1 Test Edition (`Iter 1.4`) — Both Standard (V1) and Hampi Front Elephants Edition (V2) built with full positive tier alignment lugs, verified 0 floating islands & 0 collisions, and packaged into Bambu A1 `.3mf` files**
 - **Active Files**:
-  - Parametric Blender Generator (`--variant standard|elephants`): [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/build_ratha_lamp.py)
-  - 3MF Packager Script (`--variant standard|elephants`): [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/export_3mf.py)
-  - V1 Slicer-Ready 4-Plate `.3mf`: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf)
-  - V2 Elephants Edition 4-Plate `.3mf`: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)
-  - Bambu Lab A1 Print Settings & Quirks Playbook: [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md)
-  - Beginner Finishing, Filament & Lighting Guide: [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/FINISHING_AND_HARDWARE_GUIDE.md)
-  - Audit Reports: [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report.json), [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/verification_report_elephants.json)
-  - Previews (V1 & V2): [`previews/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews/diagnostic_views.png), [`previews_elephants/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/diagnostic_views.png), [`previews_elephants/twilight_look_b_hero.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/twilight_look_b_hero.png), [`previews_elephants/elephant_forecourt_closeup.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png), [`previews_elephants/a1_3mf_plates_sheet.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
+  - Parametric Blender Generator (`--variant standard|elephants`): [`build_ratha_lamp.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/build_ratha_lamp.py)
+  - 3MF Packager Script (`--variant standard|elephants`): [`export_3mf.py`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/export_3mf.py)
+  - V1 Slicer-Ready 4-Plate `.3mf`: [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_a1_plates.3mf)
+  - V2 Elephants Edition 4-Plate `.3mf`: [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)
+  - Bambu Lab A1 Print Settings & Quirks Playbook: [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md)
+  - Beginner Finishing, Filament & Lighting Guide: [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/FINISHING_AND_HARDWARE_GUIDE.md)
+  - Audit Reports: [`verification_report.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/verification_report.json), [`verification_report_elephants.json`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/verification_report_elephants.json)
+  - Previews (V1 & V2): [`previews/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews/diagnostic_views.png), [`previews_elephants/diagnostic_views.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/diagnostic_views.png), [`previews_elephants/twilight_look_b_hero.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/twilight_look_b_hero.png), [`previews_elephants/elephant_forecourt_closeup.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/elephant_forecourt_closeup.png), [`previews_elephants/a1_3mf_plates_sheet.png`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/previews_elephants/a1_3mf_plates_sheet.png)
 
 ---
 
@@ -138,7 +139,7 @@ Verified programmatically via [`verification_report.json`](file:///usr/local/goo
   - **Drop-In `Kapota` Fix (`build_ratha_lamp.py`)**: Preserved exact `kap_h = 14.2 mm` height, bore, and key notch (100% compatible with already-printed `Mandapa` & `Vimana`!), widened top crown slightly (`68×60 → 70×62 mm`, increasing bed contact to `2,936.2 mm²`), added a **`1.0 mm` vertical `0.0°` Layer 1–8 bed collar**, and re-spaced the 2 Hampi roof terraces to **`39.5°` and `42.6°`** (`max_oh = 42.6°`, `oh46/oh50/oh60 = 0.00 mm²`!).
   - **Hardened `audit_mesh_dfm()`**: Now audits ALL non-bed faces down to `Z = 0.0` (`f_zmax > zmin + 0.08`) and strictly asserts `oh46_area == 0.0` on `Kapota`, `Lotus_Wheel`, `Sanctum_Diffuser_Core`, and `Linen_Drum_Shade`. Verified **10/10 manifold (`0/0`)** and **17/17 Boolean collision checks = `0.000000 mm³`**.
   - **Optimized 4-Plate `.3mf` Layout (`export_3mf.py`)**: Grouped all 5 stone tiers onto Plate 3 (`0.12 mm High Quality`, `Arachne`, `Inner/Outer`) and isolated the `4× Lotus_Wheel` pieces onto Plate 4 (`0.08 mm Extra Fine`, `8` top layers, ~1.5–2 hrs), regenerating `ratha_test_130mm_a1_plates.3mf` (`3.13 MiB`, `min_margin = 10.5 mm`, `min_gap = 8.0 mm`).
-  - **Added Permanent Slicer/Printer Playbook**: Created [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) documenting the Layer-1 cooling fan fix (`No cooling for the first: 1` layer), `Inner/Outer` wall order, `0.12mm High Quality` vs `Fine`, `Arachne`, Matte PLA moisture/temp rules, dish-soap PEI prep, and Z-hop safety.
+  - **Added Permanent Slicer/Printer Playbook**: Created [`BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) documenting the Layer-1 cooling fan fix (`No cooling for the first: 1` layer), `Inner/Outer` wall order, `0.12mm High Quality` vs `Fine`, `Arachne`, Matte PLA moisture/temp rules, dish-soap PEI prep, and Z-hop safety.
 - **Next Steps**:
   - Reprint **only `Kapota_Eaves_Cornice`** (~1.5 hrs, with `No cooling first: 1 layer` + `Inner/Outer`) and complete Plates 1, 2, 3 (remaining `Upapitha`/`Carriage`), and 4 (`4×` Wheels @ `0.08 mm Extra Fine`).
 

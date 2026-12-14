@@ -1,12 +1,12 @@
-# Ratha Lamp — Bambu Lab A1 Print Settings, Filament Quirks & Quality Playbook
+# Venera — Bambu Lab A1 Print Settings, Filament Quirks & Quality Playbook
 
-> Permanent reference capturing every Bambu Lab A1 bed-slinger quirk, filament behavior, and Bambu Studio slicer setting discovered while printing and iterating on **Ratha Lamp** (`0.40 mm` single-nozzle Stage 1 & optional `0.40 / 0.20 mm` Stage 2 Hero). Keep this open alongside Bambu Studio when slicing!
+> Shared reference for the **Venera** architectural monument lighting line, capturing every Bambu Lab A1 bed-slinger quirk, filament behavior, and Bambu Studio slicer setting discovered while printing and iterating on **Ratha Lamp** (`0.40 mm` single-nozzle Stage 1 & optional `0.40 / 0.20 mm` Stage 2 Hero). Keep this open alongside Bambu Studio when slicing!
 
 ---
 
 ## 1. Quick-Reference Plate Strategy (Stage 1 — All `0.40 mm` Nozzle, Zero Swaps!)
 
-Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/ratha_test_130mm_a1_plates.3mf). Grouping the 5 architectural tiers onto Plate 3 (`0.12 mm High Quality`) and isolating the **`4×` flat Lotus Wheels** onto Plate 4 (`0.08 mm Extra Fine`) gives you near-resin wheel sharpness in only ~1.5–2 hrs without slowing down the large heavy tiers.
+Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (or [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)). Grouping the 5 architectural tiers onto Plate 3 (`0.12 mm High Quality`) and isolating the **`4×` flat Lotus Wheels** (plus `2×` Elephants & Steps on V2) onto Plate 4 (`0.08 mm Extra Fine`) gives you near-resin detail in only ~1.5–2.5 hrs without slowing down the large heavy tiers.
 
 | Plate | Objects | Filament | Bambu Studio Preset | Wall Loops & Generator | Infill | Outer Wall Speed | Key Extra Settings |
 | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -42,7 +42,7 @@ Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/pl
 - Locking **`Outer Wall Speed = 45 mm/s`** (while leaving inner walls & infill fast!) adds only ~10–15 minutes per plate and produces a dead-uniform matte mineral finish from base to crown.
 
 ### E. Why Fuzzy Skin MUST Stay OFF on Ratha Lamp
-- Unlike big organic planters or coarse boulder lamps, Ratha Lamp has `0.9–1.3 mm` architectural carvings (lotus petals, pearl rings, dentils, Maker's Mark). Even `0.10 mm` Fuzzy Skin blurs these edges and tightens mating tolerances. Leave **Fuzzy Skin OFF** and use the 15-minute burnt-umber wash + dry-brush in [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/ratha_lamp/FINISHING_AND_HARDWARE_GUIDE.md) for authentic chiseled granite texture!
+- Unlike big organic planters or coarse boulder lamps, Venera monument lamps have `0.9–1.3 mm` architectural carvings (lotus petals, pearl rings, dentils, Maker's Mark). Even `0.10 mm` Fuzzy Skin blurs these edges and tightens mating tolerances. Leave **Fuzzy Skin OFF** and use the 15-minute burnt-umber wash + dry-brush in [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/FINISHING_AND_HARDWARE_GUIDE.md) for authentic chiseled granite texture!
 
 ---
 

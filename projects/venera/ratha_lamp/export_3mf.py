@@ -10,8 +10,8 @@ Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` (Zero Nozz
 Stage 2 Hero Edition (`--mode hero`) — Optional Hybrid `0.40 mm` + `0.20 mm` (or All-`0.40 mm`) Multi-Plate Pack!
 
 Run via:
-  python3 projects/ratha_lamp/export_3mf.py --mode test --variant standard
-  python3 projects/ratha_lamp/export_3mf.py --mode test --variant elephants
+  python3 projects/venera/ratha_lamp/export_3mf.py --mode test --variant standard
+  python3 projects/venera/ratha_lamp/export_3mf.py --mode test --variant elephants
 """
 
 import argparse
@@ -19,7 +19,22 @@ import os
 import sys
 
 PROJ_DIR = os.path.dirname(os.path.abspath(__file__))
-TOOLS_DIR = os.path.abspath(os.path.join(PROJ_DIR, "..", "..", "tools"))
+
+
+def _find_tools_dir(start_dir: str) -> str:
+    cur = start_dir
+    for _ in range(6):
+        cand = os.path.join(cur, "tools")
+        if os.path.isdir(cand):
+            return cand
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return os.path.abspath(os.path.join(start_dir, "..", "..", "..", "tools"))
+
+
+TOOLS_DIR = _find_tools_dir(PROJ_DIR)
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
