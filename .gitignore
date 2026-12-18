@@ -15,6 +15,7 @@
 !tools/mapmaker/**
 !tools/showcase/**
 !tools/esp32c3_tester/**
+!tools/disk_refresh/**
 
 # Whitelist parametric source scripts, docs, and compressed .3mf deliverables in projects
 !projects/**/*.py
@@ -47,6 +48,10 @@ tools/esp32c3_tester/firmware/.pio/
 tools/esp32c3_tester/firmware/.pio/**
 tools/esp32c3_tester/.venv/
 tools/esp32c3_tester/.venv/**
+tools/disk_refresh/manifests/
+tools/disk_refresh/manifests/**
+tools/disk_refresh/**/manifests/
+tools/disk_refresh/**/manifests/**
 **/__pycache__/
 **/__pycache__/**
 **/*.pyc
