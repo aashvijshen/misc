@@ -44,7 +44,8 @@
 
 ---
 
-## 3. Printer, Tolerances & 4-Plate Bambu Lab A1 Profiles
+## 3. Printer, Tolerances & 4-Plate Bambu Lab A1 Profiles (Lean Quality-First)
+- **Dedicated Print & Overnight Combining Guide**: See **[`PRINT_SETTINGS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/PRINT_SETTINGS.md)** for full per-plate slicer presets, overnight multi-plate combining recipes, and assembly steps.
 - **Target Printer**: Bambu Lab A1 (`256 × 256 × 256 mm` Textured PEI plate, single-extruder `0.40 mm` nozzle, `0.42 mm` line width, **0 supports across all 4 plates**).
 - **Parameterized Clearances**:
   - `fit_clear = 0.22 mm` — slip-fit clearance for every tier's integral tapered alignment lugs and `45°` peaked sockets (zero loose pins required!).
@@ -52,13 +53,13 @@
   - `diffuser_wall = 1.26 mm` (`3 × 0.42 mm` solid translucent perimeters; `>= 0.8 mm` radial gap at every tier).
   - `m10_conduit_r = 5.4 mm` (`Ø10.8 mm` Roof 5 conduit) / `m10_pipe_r = 5.2 mm` (`Ø10.4 mm` `Pagoda_Lamp_Neck` M10 × 1.0 threaded brass rod bore).
 - **Two Verified Standalone 4-Plate `.3mf` Deliverables** (both `min_margin = 10.8 mm`, `min_gap = 7.3 mm`, `38` instances):
-  - **Spire Edition**: [`kyoto_pagoda_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/kyoto_pagoda_a1_plates.3mf) (`2.59 MiB`, `~420 g` PLA)
-  - **Lampshade Edition**: [`kyoto_pagoda_lampshade_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/kyoto_pagoda_lampshade_a1_plates.3mf) (`2.58 MiB`, `~436 g` PLA)
-  - **Plate 1 (Dark Walnut / Roasted Cedar PLA — `0.12 mm HQ + Arachne`, `30%` Gyroid, `~168 g`)**: Plinth Base + Stories 1–5 (`6` clean monolithic parts, zero loose pins!).
-  - **Plate 2 (Matte Charcoal / Antique Bronze PLA — `0.08 mm Extra Fine + Arachne`, `Inner/Outer`, `40 mm/s` outer / `20–25 mm/s` overhangs, `30%` Gyroid)**: All 5 **UPRIGHT** true-*Sori* roofs (`<= 58.7°` underside soffit -> `>= 69%` line overlap at `0.08 mm` -> **0 supports** while printing all *Kawara* tiles, *Nokimaru* medallions, *Kudari-mune* ridges & upturned *Onigawara* crests 100% face-up!) + `Pagoda_Sorin_Spire` (`30 mm/s`, `100%` solid) **OR** `Pagoda_Lamp_Neck` (`35 mm/s`, `4` walls, `30%` Gyroid) + `24×` *Futaku* wind-bells (`25 mm/s`, `100%` solid).
-  - **Plate 3 (Kyoto Granite / Matte Stone PLA — `0.12 mm HQ + Arachne`, `30%` Gyroid, `~58 g`)**: 3-tier molded `Pagoda_Stone_Base` w/ 5 stairs & proud Rear Maker's Mark plaque.
-  - **Plate 4 (Warm Ivory PLA — `0.16 mm`, `3` solid walls `1.26 mm`, Aligned seam, `5 mm` outer brim, `~23 g`)**: `Pagoda_Diffuser_Core`.
-- **Ballast & Tabletop Heft**: `+80–120 g` steel M8/M10 nuts or lead/steel shot inside the 3 concealed plinth wells brings tabletop weight to **`~520–560 g`** (especially stabilizing when mounting a linen/*Washi* shade).
+  - **Spire Edition**: [`kyoto_pagoda_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/kyoto_pagoda_a1_plates.3mf) (`~285 g` PLA, **~32% less filament & ~45–50% faster** vs v3.0!)
+  - **Lampshade Edition**: [`kyoto_pagoda_lampshade_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/kyoto_pagoda_lampshade_a1_plates.3mf) (`~300 g` PLA)
+  - **Plate 1 (Dark Walnut / Roasted Cedar PLA — `0.16 mm Optimal`, `10%` Gyroid, `100–120 mm/s`, `Arachne`, `~112 g`)**: Plinth Base (ironing OFF — covered by Stone Base; real weight in ballast wells!) + Stories 1–5 (`6` clean monolithic parts, zero loose pins!).
+  - **Plate 2 (Matte Charcoal / Antique Bronze PLA — `0.08 mm Extra Fine`, `10%` Gyroid, `100 mm/s` outer wall + `25–30 mm/s` overhang slowdown, `Inner/Outer` + `Arachne`, `~135–150 g`)**: All 5 **UPRIGHT** true-*Sori* roofs (`<= 58.7°` soffit -> `0` supports; lighter roofs lower CG!) + `Pagoda_Sorin_Spire` **OR** `Pagoda_Lamp_Neck` + `24×` *Futaku* wind-bells.
+  - **Plate 3 (Kyoto Granite / Matte Stone PLA — `0.20 mm Standard`, `10%` Gyroid, `120 mm/s`, `3` walls + `Arachne`, `~37 g`)**: 3-tier molded `Pagoda_Stone_Base` w/ 5 stairs & proud Rear Maker's Mark plaque.
+  - **Plate 4 (Warm Ivory PLA — `0.24 mm Draft`, `3` solid walls `1.26 mm` / `0%` infill, `120 mm/s`, Aligned seam, `5 mm` outer brim, `~23 g`)**: `Pagoda_Diffuser_Core`.
+- **Ballast & Tabletop Heft**: `+100–150 g` steel M8/M10 nuts or washers inside the 3 concealed plinth wells brings tabletop weight to **`~410–460 g`** with a much lower center of gravity than heavy plastic roof infill.
 - **Shared Bambu A1 Rules**: Follow [BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/BAMBU_A1_PRINT_SETTINGS_AND_QUIRKS.md) (`No cooling first 1 layer`, `100%` cooling from Layer 2 onward, `Inner/Outer`, `Arachne`, `Fuzzy Skin = OFF`).
 
 ---

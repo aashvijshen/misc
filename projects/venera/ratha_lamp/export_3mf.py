@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Export native editable Bambu Lab A1 multi-plate `.3mf` project for Ratha Lamp.
 
-Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` (Zero Nozzle Swap, Luxury 30% Gyroid):
-  - Plate 1 (0.40 mm, 0.12 mm HQ): Timber Plinth Base + 4× Wheel Axle Pins + 4× Tower Lug Pins (Dark Walnut/Brown PLA)
-  - Plate 2 (0.40 mm, 0.16 mm):    120-Rib Woven-Linen Drum Shade (optional) + Fluted Sanctum Diffuser Core (Warm Ivory/White PLA)
-  - Plate 3 (0.40 mm, 0.12 mm HQ + Arachne): All 5 Stone Tiers (Upapitha w/ Side Maker's Mark, Carriage, Mandapa, Inverted Kapota, Vimana)
-  - Plate 4 (0.40 mm, 0.08 mm Extra Fine + Arachne): 4× Flat Monolithic Lotus Wheels (+ 2× Sculpted Elephants & Front Stone Steps on `--variant elephants`!)
+Stage 1 Test Edition (`--mode test`) — 100% Single-Nozzle `0.40 mm` Lean Quality-First Profile (0 Supports):
+  - Plate 1 (0.20 mm Standard, 10% Gyroid, 120 mm/s): Timber Plinth Base (ballast wells replace plastic infill!) + 8× Solid Pins
+  - Plate 2 (0.24 mm Draft, 3 Walls / 0% Infill, 120 mm/s): Optional Woven-Linen Drum Shade + Fluted Sanctum Diffuser Core
+  - Plate 3 (0.16 mm Optimal, 10% Gyroid, 100 mm/s + Arachne): All 5 Stone Tiers (Upapitha, Carriage, Mandapa, Inverted Kapota, Vimana)
+  - Plate 4 (0.08 mm Extra Fine, 10% Gyroid, 100 mm/s + Arachne): 4× Flat Monolithic Lotus Wheels (+ 2× Elephants & Steps on `--variant elephants`)
+
+See `PRINT_SETTINGS.md` for full per-plate Bambu Studio presets & overnight plate-combining recipes.
 
 Stage 2 Hero Edition (`--mode hero`) — Optional Hybrid `0.40 mm` + `0.20 mm` (or All-`0.40 mm`) Multi-Plate Pack!
 
@@ -40,73 +42,79 @@ if TOOLS_DIR not in sys.path:
 
 from bambu_3mf_packager import pack_bambu_3mf
 
-# Luxury-heft Bambu A1 slicer overrides (0 supports across every plate!)
-PLINTH_HEAVY_04 = {
-    "enable_support": "0",
-    "wall_loops": "4",
-    "bottom_shell_layers": "5",
-    "top_shell_layers": "5",
-    "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "ironing_type": "top",
-    "outer_wall_speed": "55",
-}
-
-AXLE_PIN_SOLID_04 = {
-    "enable_support": "0",
-    "wall_loops": "6",
-    "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "100%",
-    "outer_wall_speed": "45",
-}
-
-DIFFUSER_SHADE_04 = {
+# Lean Quality-First Bambu Lab A1 overrides: keep ONLY settings that physically improve quality (0 supports!)
+PLINTH_LEAN_04 = {
     "enable_support": "0",
     "wall_loops": "3",
-    "bottom_shell_layers": "4",
-    "top_shell_layers": "4",
     "sparse_infill_pattern": "gyroid",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "120",
+}
+
+# Tiny load-bearing wheel & tower pins (<1.5 g total for all 8 pins): stay solid for shear strength!
+AXLE_PIN_SOLID_04 = {
+    "enable_support": "0",
+    "wall_loops": "4",
     "sparse_infill_density": "100%",
-    "outer_wall_speed": "45",
+    "outer_wall_speed": "80",
+}
+
+# Plate 2 (0.24 mm Draft): 1.26 mm translucent walls are 100% filled by 3 perimeters -> 0% sparse infill!
+DIFFUSER_SHADE_LEAN_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
+    "sparse_infill_density": "0%",
+    "outer_wall_speed": "120",
     "seam_position": "aligned",
 }
 
-STONE_DETAIL_04 = {
+# Plate 3 (0.16 mm Optimal): 10% Gyroid + 100 mm/s outer wall + auto overhang slowdown (30/25 mm/s) for Kapota & Carriage!
+STONE_DETAIL_LEAN_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
+    "sparse_infill_pattern": "gyroid",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "100",
+    "overhang_2_4_speed": "30",
+    "overhang_3_4_speed": "25",
+    "wall_generator": "arachne",
+    "wall_infill_order": "inner wall/outer wall/infill",
+    "seam_position": "back",
+}
+
+# Plate 4 (0.08 mm Extra Fine): shallow flat-carved Lotus Wheels (+ Elephants/Steps) — 10% Gyroid, 100 mm/s + overhang slowdown!
+WHEEL_FINE_LEAN_04 = {
     "enable_support": "0",
     "wall_loops": "3",
     "bottom_shell_layers": "5",
-    "top_shell_layers": "5",
+    "top_shell_layers": "7",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "45",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "100",
+    "overhang_2_4_speed": "30",
+    "overhang_3_4_speed": "25",
     "wall_generator": "arachne",
     "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
-WHEEL_FINE_04 = {
+STONE_DETAIL_LEAN_02 = {
     "enable_support": "0",
-    "wall_loops": "3",
-    "bottom_shell_layers": "6",
-    "top_shell_layers": "8",
+    "wall_loops": "4",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "45",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "75",
     "wall_generator": "arachne",
     "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
-STONE_DETAIL_02 = {
-    "enable_support": "0",
-    "wall_loops": "5",
-    "bottom_shell_layers": "6",
-    "top_shell_layers": "6",
+PROJECT_SETTINGS_LEAN = {
+    "print_settings_id": "0.16mm Optimal @BBL A1",
+    "layer_height": "0.16",
+    "outer_wall_speed": "100",
+    "sparse_infill_density": "10%",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "45",
-    "wall_generator": "arachne",
-    "seam_position": "back",
 }
 
 FILAMENTS_TEST = [
@@ -130,13 +138,13 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
     previews_dir = os.path.join(PROJ_DIR, f"previews{suffix}")
     os.makedirs(previews_dir, exist_ok=True)
 
-    stone_ov = STONE_DETAIL_04 if mode == "test" else STONE_DETAIL_02
-    wheel_ov = WHEEL_FINE_04 if mode == "test" else STONE_DETAIL_02
+    stone_ov = STONE_DETAIL_LEAN_04 if mode == "test" else STONE_DETAIL_LEAN_02
+    wheel_ov = WHEEL_FINE_LEAN_04 if mode == "test" else STONE_DETAIL_LEAN_02
     filaments = FILAMENTS_TEST if mode == "test" else FILAMENTS_HERO
 
     part_specs = [
-        # Plate 1: Plinth, 4x Wheel Axle Pins & 4x Tower Alignment Lug Pins (0.40 mm)
-        {"name": "Timber_Plinth_Base", "stl": "timber_plinth_base.stl", "extruder": 1, "overrides": PLINTH_HEAVY_04},
+        # Plate 1: Plinth, 4x Wheel Axle Pins & 4x Tower Alignment Lug Pins (0.20 mm Standard)
+        {"name": "Timber_Plinth_Base", "stl": "timber_plinth_base.stl", "extruder": 1, "overrides": PLINTH_LEAN_04},
         {"name": "Wheel_Axle_Pin_1",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Wheel_Axle_Pin_2",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Wheel_Axle_Pin_3",   "stl": "wheel_axle_pin.stl",     "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
@@ -145,12 +153,12 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
         {"name": "Tower_Lug_Pin_2",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Tower_Lug_Pin_3",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
         {"name": "Tower_Lug_Pin_4",    "stl": "tower_lug_pin.stl",      "extruder": 1, "overrides": AXLE_PIN_SOLID_04},
-        # Plate 2: Translucent Drum Shade & Look-B Sanctum Diffuser (0.40 mm)
-        {"name": "Linen_Drum_Shade",      "stl": "linen_drum_shade.stl",      "extruder": 2, "overrides": DIFFUSER_SHADE_04},
-        {"name": "Sanctum_Diffuser_Core", "stl": "sanctum_diffuser_core.stl", "extruder": 2, "overrides": DIFFUSER_SHADE_04},
+        # Plate 2: Translucent Drum Shade & Look-B Sanctum Diffuser (0.24 mm Draft)
+        {"name": "Linen_Drum_Shade",      "stl": "linen_drum_shade.stl",      "extruder": 2, "overrides": DIFFUSER_SHADE_LEAN_04},
+        {"name": "Sanctum_Diffuser_Core", "stl": "sanctum_diffuser_core.stl", "extruder": 2, "overrides": DIFFUSER_SHADE_LEAN_04},
         # Stone Chariot Tiers & 4x Flat Lotus Wheels
-        {"name": "Upapitha_Stone_Pedestal", "stl": "upapitha_stone_pedestal.stl", "extruder": 3, "overrides": STONE_DETAIL_04},
-        {"name": "Carriage_Adhishthana",    "stl": "carriage_adhishthana.stl",    "extruder": 3, "overrides": STONE_DETAIL_04},
+        {"name": "Upapitha_Stone_Pedestal", "stl": "upapitha_stone_pedestal.stl", "extruder": 3, "overrides": STONE_DETAIL_LEAN_04},
+        {"name": "Carriage_Adhishthana",    "stl": "carriage_adhishthana.stl",    "extruder": 3, "overrides": STONE_DETAIL_LEAN_04},
         {"name": "Lotus_Wheel_FL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
         {"name": "Lotus_Wheel_FR",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
         {"name": "Lotus_Wheel_BL",          "stl": "lotus_wheel.stl",             "extruder": 3, "overrides": wheel_ov},
@@ -180,33 +188,33 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
         plates = [
             {
                 "plate_id": 1,
-                "name": "P1_04mm_TimberPlinth_Axle_and_TowerPins",
-                "short_title": "Plate 1 (0.40 mm, 0.12 HQ): Plinth & 8× Pins",
-                "subtitle": "Walnut/Brown PLA | 30% Gyroid + Ballast Wells | 4× Axle + 4× Tower Lug Pins | 0 Supports",
+                "name": "P1_04mm_020Standard_TimberPlinth_and_8Pins",
+                "short_title": "Plate 1 (0.20 Standard): Plinth & 8× Pins",
+                "subtitle": "Walnut/Brown PLA | 10% Gyroid + Ballast Wells | 120 mm/s | 8× Solid Pins | 0 Supp",
                 "auto_items": p1_items,
                 "gap_mm": 10.0,
             },
             {
                 "plate_id": 2,
-                "name": "P2_04mm_LinenShade_and_SanctumDiffuser",
-                "short_title": "Plate 2 (0.40 mm, 0.16): Shade & Diffuser",
-                "subtitle": "Warm Ivory/White PLA | 3 Solid Walls (1.26 mm) | Skip Shade if Real Linen",
+                "name": "P2_04mm_024Draft_LinenShade_and_SanctumDiffuser",
+                "short_title": "Plate 2 (0.24 Draft): Shade & Diffuser",
+                "subtitle": "Warm Ivory PLA | 3 Walls (0% Infill) | 120 mm/s | Skip Shade if Real Linen",
                 "auto_items": ["Linen_Drum_Shade", "Sanctum_Diffuser_Core"],
                 "gap_mm": 14.0,
             },
             {
                 "plate_id": 3,
-                "name": "P3_04mm_All5_StoneChariotTiers",
-                "short_title": "Plate 3 (0.40 mm, 0.12 HQ): All 5 Stone Tiers",
-                "subtitle": "Desert Tan Matte PLA | Arachne + Inner/Outer | Full Tier Lugs | 30% Gyroid | 0 Supports",
+                "name": "P3_04mm_016Optimal_All5_StoneChariotTiers",
+                "short_title": "Plate 3 (0.16 Optimal): All 5 Stone Tiers",
+                "subtitle": "Desert Tan Matte PLA | 10% Gyroid | 100 mm/s + Overhang Slowdown | Arachne | 0 Supp",
                 "auto_items": ["Upapitha_Stone_Pedestal", "Carriage_Adhishthana", "Kapota_Eaves_Cornice", "Mandapa_Colonnade", "Vimana_Temple_Tower"],
                 "gap_mm": 8.0,
             },
             {
                 "plate_id": 4,
                 "name": "P4_04mm_008ExtraFine_Wheels_Elephants" if variant == "elephants" else "P4_04mm_008ExtraFine_4xLotusWheels",
-                "short_title": "Plate 4 (0.40 mm, 0.08 Fine): Wheels, Elephants & Steps" if variant == "elephants" else "Plate 4 (0.40 mm, 0.08 Extra Fine): 4× Wheels",
-                "subtitle": "Desert Tan Matte PLA | 0.08 mm Extra Fine + Arachne | 8 Top Layers | 0 Supports",
+                "short_title": "Plate 4 (0.08 Fine): Wheels, Elephants & Steps" if variant == "elephants" else "Plate 4 (0.08 Extra Fine): 4× Wheels",
+                "subtitle": "Desert Tan Matte PLA | 10% Gyroid | 100 mm/s + Arachne | 7 Top Layers | 0 Supp",
                 "auto_items": p4_items,
                 "gap_mm": 10.0,
             },
@@ -214,40 +222,40 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
         out_name = "ratha_test_130mm_elephants_a1_plates.3mf" if variant == "elephants" else "ratha_test_130mm_a1_plates.3mf"
         out_3mf = os.path.join(PROJ_DIR, out_name)
         var_lbl = " — Front Elephants Edition" if variant == "elephants" else ""
-        title = f"Ratha Lamp{var_lbl} — Stage 1 Test Edition (130 mm Stone Chariot / All-0.40 mm)"
-        sub = "All-0.40 mm Single-Nozzle Plates | Full Tier Lugs | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
+        title = f"Ratha Lamp{var_lbl} — Stage 1 Test Edition (130 mm Stone Chariot / Lean Profile)"
+        sub = "Lean Quality Profile | 0.08 Wheels/Elephants, 0.16 Tiers, 0.20 Plinth, 0.24 Shade/Diffuser | 10% Gyroid | 0 Supports"
     else:
         # Hero 235mm scale splits cleanly across plates so every big piece fits 256x256 mm comfortably!
         plates = [
             {
                 "plate_id": 1,
                 "name": "P1_04mm_Hero_TimberPlinth_and_Pins",
-                "short_title": "Plate 1 (0.40 mm): Hero Plinth & 8× Pins",
-                "subtitle": "Walnut PLA | 0.12 mm HQ | 30% Gyroid | 0 Supports",
+                "short_title": "Plate 1 (0.20 Standard): Hero Plinth & 8× Pins",
+                "subtitle": "Walnut PLA | 10% Gyroid + Ballast Wells | 120 mm/s | 0 Supports",
                 "auto_items": p1_items,
                 "gap_mm": 10.0,
             },
             {
                 "plate_id": 2,
                 "name": "P2_04mm_Hero_LinenDrumShade",
-                "short_title": "Plate 2 (0.40 mm): Hero Ø240 mm Drum Shade",
-                "subtitle": "Warm Ivory PLA | 0.16 mm | 3 Solid Walls | 0 Supports",
+                "short_title": "Plate 2 (0.24 Draft): Hero Ø240 mm Drum Shade",
+                "subtitle": "Warm Ivory PLA | 3 Walls (0% Infill) | 120 mm/s | 0 Supports",
                 "auto_items": ["Linen_Drum_Shade"],
                 "gap_mm": 8.0,
             },
             {
                 "plate_id": 3,
                 "name": "P3_04mm_Hero_Upapitha_and_Diffuser",
-                "short_title": "Plate 3 (0.40 mm): Hero Upapitha & Diffuser",
-                "subtitle": "Sandstone Matte PLA (or split Diffuser) | 0.12 mm | 0 Supports",
+                "short_title": "Plate 3 (0.16 Optimal): Hero Upapitha & Diffuser",
+                "subtitle": "Sandstone Matte PLA (or split Diffuser) | 10% Gyroid | 0 Supports",
                 "auto_items": ["Upapitha_Stone_Pedestal", "Sanctum_Diffuser_Core"],
                 "gap_mm": 10.0,
             },
             {
                 "plate_id": 4,
                 "name": "P4_04mm_Hero_Carriage_Adhishthana",
-                "short_title": "Plate 4 (0.40 mm): Hero Carriage Base",
-                "subtitle": "Sandstone Matte PLA | 0.12 mm HQ | 30% Gyroid | 0 Supports",
+                "short_title": "Plate 4 (0.16 Optimal): Hero Carriage Base",
+                "subtitle": "Sandstone Matte PLA | 10% Gyroid | 100 mm/s | 0 Supports",
                 "auto_items": ["Carriage_Adhishthana"],
                 "gap_mm": 10.0,
             },
@@ -255,7 +263,7 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
                 "plate_id": 5,
                 "name": "P5_02mm_Hero_4xLotusWheels_and_Vimana",
                 "short_title": "Plate 5 (0.20 mm): Hero 4× Wheels & Vimana",
-                "subtitle": "Sandstone Matte PLA | 0.08 mm Fine + Arachne | 0 Supports",
+                "subtitle": "Sandstone Matte PLA | 0.08 mm Fine + Arachne | 10% Gyroid | 0 Supports",
                 "auto_items": p4_items + ["Vimana_Temple_Tower"],
                 "gap_mm": 10.0,
             },
@@ -263,7 +271,7 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
                 "plate_id": 6,
                 "name": "P6_02mm_Hero_Mandapa_and_Kapota",
                 "short_title": "Plate 6 (0.20 mm): Hero Mandapa & Kapota",
-                "subtitle": "Sandstone Matte PLA | 0.08 mm Fine + Arachne | 0 Supports",
+                "subtitle": "Sandstone Matte PLA | 0.08 mm Fine + Arachne | 10% Gyroid | 0 Supports",
                 "auto_items": ["Mandapa_Colonnade", "Kapota_Eaves_Cornice"],
                 "gap_mm": 10.0,
             },
@@ -272,10 +280,10 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
         out_3mf = os.path.join(PROJ_DIR, out_name)
         var_lbl = " — Front Elephants Edition" if variant == "elephants" else ""
         title = f"Ratha Lamp{var_lbl} — Stage 2 Hero Edition (230 mm Stone Chariot / 395 mm Lamp)"
-        sub = "Hybrid 0.40/0.20 mm Zero-AMS Plates | Full Tier Lugs | 30% Gyroid Luxury Heft | Look-B Sanctum Glow | 0 Supports"
+        sub = "Hybrid 0.40/0.20 mm Zero-AMS Plates | 10% Gyroid + Ballast Wells | Look-B Sanctum Glow | 0 Supports"
 
     pack_bambu_3mf(
-        namespace_tag=f"ratha_lamp.{mode}.{variant}.v2",
+        namespace_tag=f"ratha_lamp.{mode}.{variant}.v2_lean",
         title=title,
         subtitle=sub,
         filaments=filaments,
@@ -284,6 +292,7 @@ def export_for_mode(mode: str = "test", variant: str = "standard") -> None:
         parts_dir=parts_dir,
         out_3mf=out_3mf,
         out_sheet=os.path.join(previews_dir, "a1_3mf_plates_sheet.png"),
+        project_settings_overrides=PROJECT_SETTINGS_LEAN,
     )
 
 

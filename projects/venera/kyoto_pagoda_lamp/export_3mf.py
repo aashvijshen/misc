@@ -7,16 +7,17 @@ Supports BOTH hot-swappable editions on the exact same pagoda body (`--variant s
      for Option A Combo Universal `Pagoda_Lamp_Neck` (M10 brass lamp-rod bore + Ø39.8 mm tealight/puck well
      + 3× spider-wire notches for real oatmeal linen/Washi shades!)
 
-Authentic 3-Tone + Warm Ivory Single-Nozzle (`0.40 mm`, Zero AMS, Zero Supports — 38 Printed Instances, 0 Loose Pins!):
-  - Plate 1 (0.40 mm, 0.12 mm HQ + Arachne): Dark Walnut / Roasted Cedar PLA —
-      Gallery Walnut Plinth (6.8 mm braided-cord rear slot) + 5 Detailed Shoji Timber Stories
-  - Plate 2 (0.40 mm, 0.08 mm Extra Fine + Arachne): Matte Charcoal / Antique Bronze PLA —
-      5 UPRIGHT True-Sori Kawara Roofs (v3.1 <=58.8° OH margin, universal Roof 5 4-lug + Ø10.8 mm M10 conduit!)
-      + Openwork 9-Ring Sorin Spire (OR Option A Combo Lamp Neck) + 24x Futaku Wind-Bells
-  - Plate 3 (0.40 mm, 0.12 mm HQ + Arachne): Kyoto Granite / Matte Stone PLA —
+Lean Quality-First Single-Nozzle Profile (`0.40 mm`, Zero AMS, Zero Supports — ~285–300 g PLA total, 0 Loose Pins!):
+  - Plate 1 (0.16 mm Optimal, 10% Gyroid, 100–120 mm/s): Dark Walnut / Roasted Cedar PLA —
+      Gallery Walnut Plinth (ballast wells replace plastic infill!) + 5 Detailed Shoji Timber Stories
+  - Plate 2 (0.08 mm Extra Fine, 10% Gyroid, 100 mm/s + 25–30 mm/s overhang slowdown): Matte Charcoal / Bronze PLA —
+      5 UPRIGHT True-Sori Kawara Roofs + Openwork 9-Ring Sorin Spire (OR Option A Combo Lamp Neck) + 24x Wind-Bells
+  - Plate 3 (0.20 mm Standard, 10% Gyroid, 120 mm/s): Kyoto Granite / Matte Stone PLA —
       3-Tier Molded Kidan Foundation w/ Running-Bond Ashlar Masonry, 5-Step Stairs & Proud Rear (+Y) Maker's Mark
-  - Plate 4 (0.40 mm, 0.16 mm + 5 mm Outer Brim): Warm Ivory / Bone White PLA —
-      Continuous 1.26 mm 32-Flute Tapered Shoji Diffuser Core (open center passes braided lamp cord invisibly!)
+  - Plate 4 (0.24 mm Draft, 3 Solid Walls / 0% infill, 120 mm/s, 5 mm Brim): Warm Ivory / Bone White PLA —
+      Continuous 1.26 mm 32-Flute Tapered Shoji Diffuser Core
+
+See `PRINT_SETTINGS.md` for full per-plate Bambu Studio presets & overnight plate-combining recipes.
 
 Run via:
   python3 projects/venera/kyoto_pagoda_lamp/export_3mf.py --variant both
@@ -48,109 +49,104 @@ if TOOLS_DIR not in sys.path:
 
 from bambu_3mf_packager import pack_bambu_3mf
 
-PLINTH_HEAVY_04 = {
+# Lean Quality-First Bambu Lab A1 overrides: keep ONLY settings that physically improve quality!
+PLINTH_LEAN_04 = {
     "enable_support": "0",
-    "wall_loops": "4",
-    "bottom_shell_layers": "5",
-    "top_shell_layers": "5",
+    "wall_loops": "3",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "ironing_type": "top",
-    "outer_wall_speed": "55",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "120",
 }
 
-TIMBER_STORY_04 = {
+TIMBER_STORY_LEAN_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
+    "sparse_infill_pattern": "gyroid",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "100",
+    "wall_generator": "arachne",
+    "wall_infill_order": "inner wall/outer wall/infill",
+    "seam_position": "back",
+}
+
+# Plate 2: 0.08 mm Extra Fine + Inner/Outer + Arachne ONLY where geometry needs it (57–58.7° Sori roofs + curved tiles).
+# 10% Gyroid lowers top weight (better stability!) and 100 mm/s outer wall keeps upright walls fast while auto overhang
+# slowdown (25–30 mm/s) protects ONLY the sweeping soffit.
+ROOF_008_LEAN = {
     "enable_support": "0",
     "wall_loops": "3",
     "bottom_shell_layers": "5",
-    "top_shell_layers": "5",
+    "top_shell_layers": "7",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "45",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "100",
+    "overhang_2_4_speed": "30",
+    "overhang_3_4_speed": "25",
     "wall_generator": "arachne",
     "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
-# Plate 2: 0.08 mm Extra Fine + Inner/Outer + Arachne for UPRIGHT True-Sori Roofs w/ Kudari-mune ridges & Onigawara!
-ROOF_008_FINE = {
+SORIN_008_LEAN = {
     "enable_support": "0",
-    "layer_height": "0.08",
     "wall_loops": "3",
-    "bottom_shell_layers": "6",
-    "top_shell_layers": "8",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "40",
-    "overhang_2_4_speed": "25",
-    "overhang_3_4_speed": "20",
+    "sparse_infill_density": "15%",
+    "outer_wall_speed": "60",
     "wall_generator": "arachne",
     "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
-SORIN_008_FINE = {
-    "enable_support": "0",
-    "layer_height": "0.08",
-    "wall_loops": "4",
-    "bottom_shell_layers": "6",
-    "top_shell_layers": "8",
-    "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "100%",
-    "outer_wall_speed": "30",
-    "wall_generator": "arachne",
-    "wall_infill_order": "inner wall/outer wall/infill",
-    "seam_position": "back",
-}
-
-LAMP_NECK_008_FINE = {
-    "enable_support": "0",
-    "layer_height": "0.08",
-    "wall_loops": "4",
-    "bottom_shell_layers": "6",
-    "top_shell_layers": "8",
-    "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "35",
-    "wall_generator": "arachne",
-    "wall_infill_order": "inner wall/outer wall/infill",
-    "seam_position": "back",
-}
-
-BELL_008_FINE = {
-    "enable_support": "0",
-    "layer_height": "0.08",
-    "wall_loops": "4",
-    "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "100%",
-    "outer_wall_speed": "25",
-    "wall_generator": "arachne",
-}
-
-STONE_BASE_04 = {
+LAMP_NECK_008_LEAN = {
     "enable_support": "0",
     "wall_loops": "3",
     "bottom_shell_layers": "5",
-    "top_shell_layers": "5",
+    "top_shell_layers": "7",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "30%",
-    "outer_wall_speed": "45",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "100",
     "wall_generator": "arachne",
     "wall_infill_order": "inner wall/outer wall/infill",
     "seam_position": "back",
 }
 
-DIFFUSER_CORE_04 = {
+BELL_008_LEAN = {
     "enable_support": "0",
     "wall_loops": "3",
-    "bottom_shell_layers": "4",
-    "top_shell_layers": "4",
+    "sparse_infill_density": "15%",
+    "outer_wall_speed": "60",
+    "wall_generator": "arachne",
+}
+
+# Plate 3: 0.20 mm Standard — boxy ashlar stone & stairs; 3 walls block LED bleed through 0.55 mm Maker's Mark!
+STONE_BASE_LEAN_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "100%",
-    "outer_wall_speed": "45",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "120",
+    "wall_generator": "arachne",
+    "seam_position": "back",
+}
+
+# Plate 4: 0.24 mm Draft — vertical fluted cylinder behind Shoji screens; 3 walls (1.26 mm) print solid with 0% infill!
+DIFFUSER_CORE_LEAN_04 = {
+    "enable_support": "0",
+    "wall_loops": "3",
+    "sparse_infill_density": "0%",
+    "outer_wall_speed": "120",
     "seam_position": "aligned",
     "brim_type": "outer_only",
     "brim_width": "5",
+}
+
+PROJECT_SETTINGS_LEAN = {
+    "print_settings_id": "0.16mm Optimal @BBL A1",
+    "layer_height": "0.16",
+    "outer_wall_speed": "100",
+    "sparse_infill_density": "10%",
+    "sparse_infill_pattern": "gyroid",
 }
 
 FILAMENTS = [
@@ -177,12 +173,12 @@ def export_variant(variant: str) -> None:
 
     part_specs = [
         # Plate 1: Plinth + 5 Shoji Timber Stories (ZERO loose lug pins!)
-        {"name": "Pagoda_Plinth_Base", "stl": "pagoda_plinth_base.stl", "extruder": 1, "overrides": PLINTH_HEAVY_04},
-        {"name": "Pagoda_Story_1",     "stl": "pagoda_story_1.stl",     "extruder": 1, "overrides": TIMBER_STORY_04},
-        {"name": "Pagoda_Story_2",     "stl": "pagoda_story_2.stl",     "extruder": 1, "overrides": TIMBER_STORY_04},
-        {"name": "Pagoda_Story_3",     "stl": "pagoda_story_3.stl",     "extruder": 1, "overrides": TIMBER_STORY_04},
-        {"name": "Pagoda_Story_4",     "stl": "pagoda_story_4.stl",     "extruder": 1, "overrides": TIMBER_STORY_04},
-        {"name": "Pagoda_Story_5",     "stl": "pagoda_story_5.stl",     "extruder": 1, "overrides": TIMBER_STORY_04},
+        {"name": "Pagoda_Plinth_Base", "stl": "pagoda_plinth_base.stl", "extruder": 1, "overrides": PLINTH_LEAN_04},
+        {"name": "Pagoda_Story_1",     "stl": "pagoda_story_1.stl",     "extruder": 1, "overrides": TIMBER_STORY_LEAN_04},
+        {"name": "Pagoda_Story_2",     "stl": "pagoda_story_2.stl",     "extruder": 1, "overrides": TIMBER_STORY_LEAN_04},
+        {"name": "Pagoda_Story_3",     "stl": "pagoda_story_3.stl",     "extruder": 1, "overrides": TIMBER_STORY_LEAN_04},
+        {"name": "Pagoda_Story_4",     "stl": "pagoda_story_4.stl",     "extruder": 1, "overrides": TIMBER_STORY_LEAN_04},
+        {"name": "Pagoda_Story_5",     "stl": "pagoda_story_5.stl",     "extruder": 1, "overrides": TIMBER_STORY_LEAN_04},
     ]
 
     # Plate 2 (0.08 mm Extra Fine): 5 UPRIGHT True-Sori Roofs + Top Crown (Sorin OR Combo Lamp Neck) + 24x Wind-Bells!
@@ -190,26 +186,26 @@ def export_variant(variant: str) -> None:
     for k in range(1, 6):
         rname = f"Pagoda_Roof_{k}"
         roof_names.append(rname)
-        part_specs.append({"name": rname, "stl": f"pagoda_roof_{k}.stl", "extruder": 2, "overrides": ROOF_008_FINE})
+        part_specs.append({"name": rname, "stl": f"pagoda_roof_{k}.stl", "extruder": 2, "overrides": ROOF_008_LEAN})
 
     if is_shade:
         crown_name = "Pagoda_Lamp_Neck"
-        part_specs.append({"name": crown_name, "stl": "pagoda_lamp_neck.stl", "extruder": 2, "overrides": LAMP_NECK_008_FINE})
+        part_specs.append({"name": crown_name, "stl": "pagoda_lamp_neck.stl", "extruder": 2, "overrides": LAMP_NECK_008_LEAN})
     else:
         crown_name = "Pagoda_Sorin_Spire"
-        part_specs.append({"name": crown_name, "stl": "pagoda_sorin_spire.stl", "extruder": 2, "overrides": SORIN_008_FINE})
+        part_specs.append({"name": crown_name, "stl": "pagoda_sorin_spire.stl", "extruder": 2, "overrides": SORIN_008_LEAN})
 
     bell_names = []
     for k in range(1, 25):  # 20 installed + 4 spares!
         bname = f"Pagoda_Wind_Bell_{k:02d}"
         bell_names.append(bname)
-        part_specs.append({"name": bname, "stl": "pagoda_wind_bell.stl", "extruder": 2, "overrides": BELL_008_FINE})
+        part_specs.append({"name": bname, "stl": "pagoda_wind_bell.stl", "extruder": 2, "overrides": BELL_008_LEAN})
 
-    # Plate 3: 3-Tier Kyoto Granite Kidan Base w/ 5-Step Stairs & Rear Maker's Mark
-    part_specs.append({"name": "Pagoda_Stone_Base", "stl": "pagoda_stone_base.stl", "extruder": 3, "overrides": STONE_BASE_04})
+    # Plate 3 (0.20 mm Standard): 3-Tier Kyoto Granite Kidan Base w/ 5-Step Stairs & Rear Maker's Mark
+    part_specs.append({"name": "Pagoda_Stone_Base", "stl": "pagoda_stone_base.stl", "extruder": 3, "overrides": STONE_BASE_LEAN_04})
 
-    # Plate 4: Continuous 32-Flute Tapered Shoji Diffuser Core (Warm Ivory PLA)
-    part_specs.append({"name": "Pagoda_Diffuser_Core", "stl": "pagoda_diffuser_core.stl", "extruder": 4, "overrides": DIFFUSER_CORE_04})
+    # Plate 4 (0.24 mm Draft): Continuous 32-Flute Tapered Shoji Diffuser Core (Warm Ivory PLA)
+    part_specs.append({"name": "Pagoda_Diffuser_Core", "stl": "pagoda_diffuser_core.stl", "extruder": 4, "overrides": DIFFUSER_CORE_LEAN_04})
 
     p2_name = (
         "P2_04mm_008ExtraFine_5UprightSoriRoofs_LampNeck_24Bells"
@@ -222,9 +218,9 @@ def export_variant(variant: str) -> None:
         "Plate 2 (0.08 Fine): 5 Upright Sori Roofs, Sorin & 24x Bells"
     )
     p2_sub = (
-        "Charcoal/Bronze | M10 + Tealight Lotus Neck + 20+4 Bells | 0 Supp"
+        "Charcoal/Bronze | 10% Gyroid | 100 mm/s + Overhang Slowdown | 0 Supp"
         if is_shade else
-        "Charcoal/Bronze | Kudari-mune Ridges + 20+4 Bells | 0 Supp"
+        "Charcoal/Bronze | 10% Gyroid | 100 mm/s + Overhang Slowdown | 0 Supp"
     )
 
     # Clean balanced explicit Plate 2 layout (>= 10.8 mm edge margin, >= 7.3 mm inter-part gap on BOTH editions!):
@@ -257,9 +253,9 @@ def export_variant(variant: str) -> None:
     plates = [
         {
             "plate_id": 1,
-            "name": "P1_04mm_012HQ_Walnut_Plinth_5Stories",
-            "short_title": "Plate 1 (0.12 HQ): Plinth & 5 Timber Stories",
-            "subtitle": "Walnut/Cedar PLA | Open Koran + Kumiko | Integral Lugs | 0 Pins",
+            "name": "P1_04mm_016Optimal_Walnut_Plinth_5Stories",
+            "short_title": "Plate 1 (0.16 Optimal): Plinth & 5 Timber Stories",
+            "subtitle": "Walnut/Cedar PLA | 10% Gyroid | 100–120 mm/s | Arachne | 0 Pins",
             "auto_items": [
                 "Pagoda_Plinth_Base",
                 "Pagoda_Story_1", "Pagoda_Story_2", "Pagoda_Story_3", "Pagoda_Story_4", "Pagoda_Story_5",
@@ -277,17 +273,17 @@ def export_variant(variant: str) -> None:
         },
         {
             "plate_id": 3,
-            "name": "P3_04mm_012HQ_Granite_Kidan_Stairs_Mark",
-            "short_title": "Plate 3 (0.12 HQ): 3-Tier Granite Kidan & 5 Stairs",
-            "subtitle": "Kyoto Granite PLA | Running-Bond Ashlar + Rear Mark | 0 Supp",
+            "name": "P3_04mm_020Standard_Granite_Kidan_Stairs_Mark",
+            "short_title": "Plate 3 (0.20 Standard): 3-Tier Granite Kidan & 5 Stairs",
+            "subtitle": "Kyoto Granite PLA | 10% Gyroid | 120 mm/s | Arachne | 0 Supp",
             "auto_items": ["Pagoda_Stone_Base"],
             "gap_mm": 10.0,
         },
         {
             "plate_id": 4,
-            "name": "P4_04mm_016_Ivory_ShojiDiffuserCore",
-            "short_title": "Plate 4 (0.16 mm): Tapered Shoji Diffuser Core",
-            "subtitle": "Warm Ivory PLA | 3 Walls (1.26 mm) | Aligned Seam | 5 mm Brim",
+            "name": "P4_04mm_024Draft_Ivory_ShojiDiffuserCore",
+            "short_title": "Plate 4 (0.24 Draft): Tapered Shoji Diffuser Core",
+            "subtitle": "Warm Ivory PLA | 3 Walls (0% Infill) | 120 mm/s | 5 mm Brim",
             "auto_items": ["Pagoda_Diffuser_Core"],
             "gap_mm": 10.0,
         },
@@ -297,12 +293,12 @@ def export_variant(variant: str) -> None:
         out_3mf = os.path.join(PROJ_DIR, "kyoto_pagoda_lampshade_a1_plates.3mf")
         ns = "venera.kyoto_pagoda_lamp.v3_1.lampshade"
         title = "Venera #02: Kyoto 5-Tier Pagoda v3.1 — Lampshade Edition (Combo Universal Mount)"
-        subtitle = "3-Tone + Ivory | Hot-Swappable M10/Tealight Lotus Neck + 5 Sori Roofs + 24x Bells | 0 Supports"
+        subtitle = "Lean Quality Profile (~300 g) | 0.08 Roofs/Neck, 0.16 Stories, 0.20 Stone, 0.24 Diffuser | 0 Supports"
     else:
         out_3mf = os.path.join(PROJ_DIR, "kyoto_pagoda_a1_plates.3mf")
         ns = "venera.kyoto_pagoda_lamp.v3_1.spire"
         title = "Venera #02: Kyoto 5-Tier Pagoda v3.1 — Spire Edition (True-Sori Heritage Lantern)"
-        subtitle = "3-Tone + Ivory | Upright Sori Roofs + Kudari-mune Ridges + Universal Roof 5 + 24x Bells | 0 Supports"
+        subtitle = "Lean Quality Profile (~285 g) | 0.08 Roofs/Sorin, 0.16 Stories, 0.20 Stone, 0.24 Diffuser | 0 Supports"
 
     pack_bambu_3mf(
         namespace_tag=ns,
@@ -314,6 +310,7 @@ def export_variant(variant: str) -> None:
         parts_dir=parts_dir,
         out_3mf=out_3mf,
         out_sheet=os.path.join(previews_dir, "a1_3mf_plates_sheet.png"),
+        project_settings_overrides=PROJECT_SETTINGS_LEAN,
     )
 
 

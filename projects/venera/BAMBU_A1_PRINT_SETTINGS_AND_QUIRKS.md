@@ -1,48 +1,53 @@
 # Venera — Bambu Lab A1 Print Settings, Filament Quirks & Quality Playbook
 
-> Shared reference for the **Venera** architectural monument lighting line, capturing every Bambu Lab A1 bed-slinger quirk, filament behavior, and Bambu Studio slicer setting discovered while printing and iterating on **Ratha Lamp** (`0.40 mm` single-nozzle Stage 1 & optional `0.40 / 0.20 mm` Stage 2 Hero). Keep this open alongside Bambu Studio when slicing!
+> Shared reference for the **Venera** architectural monument lighting & decor line, capturing the **Venera Lean Quality-First Print Standard**, Bambu Lab A1 bed-slinger quirks, overnight plate-combining rules, and Matte PLA filament behavior.
+>
+> For monument-specific plate tables and overnight batch recipes, see each product's `PRINT_SETTINGS.md`:
+> - **Monument #01 — Ratha Lamp**: [`ratha_lamp/PRINT_SETTINGS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/PRINT_SETTINGS.md)
+> - **Monument #02 — Kyoto 5-Tier Pagoda**: [`kyoto_pagoda_lamp/PRINT_SETTINGS.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/kyoto_pagoda_lamp/PRINT_SETTINGS.md)
 
 ---
 
-## 1. Quick-Reference Plate Strategy (Stage 1 — All `0.40 mm` Nozzle, Zero Swaps!)
+## 1. The Venera Lean Quality-First Print Standard (Zero Wasted Time or Filament)
 
-Open [`ratha_test_130mm_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_a1_plates.3mf) (or [`ratha_test_130mm_elephants_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/ratha_lamp/ratha_test_130mm_elephants_a1_plates.3mf)). Grouping the 5 architectural tiers onto Plate 3 (`0.12 mm High Quality`) and isolating the **`4×` flat Lotus Wheels** (plus `2×` Elephants & Steps on V2) onto Plate 4 (`0.08 mm Extra Fine`) gives you near-resin detail in only ~1.5–2.5 hrs without slowing down the large heavy tiers.
+Every setting in a Venera `.3mf` must earn its keep. Never apply `30%` infill, `0.08–0.12 mm` layers, top ironing, or `40–45 mm/s` global speed caps to geometry that won't visibly benefit from them:
 
-| Plate | Objects | Filament | Bambu Studio Preset | Wall Loops & Generator | Infill | Outer Wall Speed | Key Extra Settings |
-| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Plate 1** | `Timber_Plinth_Base` + `4× Wheel_Axle_Pin` | Matte Brown / Walnut / Any PLA | `0.12mm High Quality @BBL A1` | Plinth: `4` · Pins: **`6`** | Plinth: **`30%` Gyroid**<br>Pins: **`100%`** | `55` / `45 mm/s` | **Top Surface Ironing: `Top Surfaces`** (Plinth only); optional `3 mm` brim on tiny pins if PEI isn't freshly washed |
-| **Plate 2** | `Linen_Drum_Shade` *(optional)* + `Sanctum_Diffuser_Core` | Warm Ivory / White PLA | `0.16mm Optimal @BBL A1` | **`3`** (`1.26 mm` solid translucent wall) | `100%` *(walls solid)* | **`45 mm/s`** | Seam: **`Aligned`** + **Scarf Joint Seam: `Contour`** (hides backlit seam!); delete `Linen_Drum_Shade` if using a real fabric shade |
-| **Plate 3** | `Upapitha`, `Carriage`, `Mandapa`, **Inverted `Kapota`**, `Vimana` | Desert Tan / Sandstone Matte PLA | **`0.12mm High Quality @BBL A1`** | **`3`** + **`Arachne`** | **`30%` Gyroid** *(heavy stone feel)* | **`45 mm/s`** | **Wall order: `Inner/Outer`** · **No cooling first: `1` layer** · Seam: **`Back`** · Supports **OFF** · Fuzzy Skin **OFF** |
-| **Plate 4** | **`4× Lotus_Wheel`** *(FLAT face-up!)* | Desert Tan / Sandstone Matte PLA | **`0.08mm Extra Fine @BBL A1`** | **`3`** + **`Arachne`** | **`30%` Gyroid** | **`45 mm/s`** | **`7–8` Top Shell Layers** · Seam: **`Back`** · Supports **OFF** · Fuzzy Skin **OFF** *(~1.5–2 hrs total!)* |
+| Geometry Class | Target Layer Height (`0.40 mm` Nozzle) | Walls & Infill | Outer Wall Speed | Rationale |
+| :--- | :---: | :---: | :---: | :--- |
+| **Diffusers, Shades & Smooth Vertical Cylinders** | **`0.24 mm` Draft** | `3` walls (`1.26 mm` solid) · **`0%` infill** | **`120 mm/s`** | Pure vertical walls; `0.24 mm` cuts time ~60% and adds a crisp *Washi*/linen horizontal grain when backlit |
+| **Plinths & Boxy Ashlar Stone Pedestals** | **`0.20 mm` Standard** | `3` walls · **`5–10%` Gyroid** | **`120 mm/s`** | Real heft comes from steel ballast wells, not `30%` plastic; ironing OFF on covered top decks; `3` walls block inner LED bleed through Maker's Mark & mortar grooves |
+| **Vertical Carved Architecture (Colonnades, *Shoji* Stories, Bookends)** | **`0.16 mm` Optimal** | `3` walls · `Arachne` · **`10%` Gyroid** | **`100 mm/s`** | Vertical columns, square frames & `45°` teeth look identical to `0.12 mm` while running ~30–40% faster |
+| **Shallow Curved Reliefs, Flat Medallions, Tiny Bells & `50–59°` Zero-Support Overhangs** | **`0.08 mm` Extra Fine** *(or `0.12 mm` for faster runs)* | `3` walls · `Arachne` · **`10%` Gyroid** · `5/7` shells | **`100 mm/s`** *(with **`30/25 mm/s` overhang slowdown**)* | Fine Z layers are spent *only* where shallow slopes, micro-reliefs, or `57–59°` overhangs physically require them; `10%` Gyroid keeps upper parts light (lower CG!) |
+| **Tiny Load-Bearing Shear Pins** (`<2 g` total) | Match host plate (`0.16–0.20 mm`) | `4` walls · `100%` solid | `80 mm/s` | Negligible filament (`<1.5 g`) for unbreakable shear strength |
+
+### Overnight Plate-Combining Rules (Single-Extruder Bambu A1, Zero AMS)
+- **DO combine** same-filament plates that share the same (or adjacent) layer height when bed space allows (e.g., adding `Sorin_Spire` alongside `Lamp_Neck` on Pagoda Plate 2; combining Pagoda Plate 1 + Plate 3 for monochrome/paintable builds; batching `2–4×` copies of small parts; or pairing Warm Ivory diffusers across multiple Venera monuments).
+- **DO NOT combine** `0.08 mm` hero plates with `0.20–0.24 mm` blocky/diffuser parts — Bambu Studio slices an entire plate at ONE layer height, causing a `2.5–3×` time penalty across the whole bed.
+- **Always use `Print Sequence = By Layer`** (not `By Object`) on crowded overnight plates containing parts taller than `~28 mm` so the A1 gantry cannot collide with completed parts.
 
 ---
 
 ## 2. High-Impact Slicer Quirks & Settings That Elevate Print Quality
 
-### A. Overhangs & First-Layer Curling (Learned From `Kapota` Iteration 1.1 → 1.2!)
+### A. Overhangs & First-Layer Curling (Learned From `Kapota` & Upright *Sori* Roofs!)
 - **The Bambu A1 Hot-Bed + Fan-Off Trap:** By default, Bambu Studio's PLA filament profile sets **`No cooling for the first: 3 layers`** over a **`65°C` Textured PEI plate**. Any flared overhang starting near Layer 1 stays rubbery and curls upward—ruining the first ~10 layers before recovering higher up.
 - **Two-Layer Fix (CAD + Slicer):**
-  1. **CAD (`Iteration 1.2`):** `kapota_eaves_cornice.stl` now begins with a **`1.0 mm` strictly vertical `0.0°` collar** (Layers 1–8) before flaring across two crisp Hampi stone terraces at **`39.5°`** and **`42.6°`** (`0.00 mm²` overhang above `45°` across the entire height, Z=0 included!).
+  1. **CAD:** Every flared cornice or upright *Sori* roof begins with a vertical `0.0°` bed collar before flaring cleanly.
   2. **Slicer (`Filament Settings → Cooling`):** Change **`No cooling for the first`** from `3` → **`1` layer** (Layer 1 stays hot & sticky on PEI; full part cooling turns ON immediately at Layer 2!).
-- **Wall Printing Order (`Quality → Wall printing order`):** Use **`Inner/Outer`** on Plates 3 & 4 (especially `Kapota` and `Carriage`). Printing the inner wall first builds a rigid anchor shelf before laying down each `40°` overhanging outer perimeter. *(Avoid `Outer/Inner` on overhanging architecture!)*
-- **Slow Down for Overhangs (`Speed`):** Keep **`Slow down for overhangs`** checked (`ON`) so flared cornice ledges get extra cooling time without needing supports.
+- **Wall Printing Order (`Quality → Wall printing order`):** Use **`Inner/Outer`** on overhanging architecture (Ratha Plate 3, Pagoda Plate 2). Printing the inner wall first builds a rigid anchor shelf before laying down each overhanging outer perimeter. *(Avoid `Outer/Inner` on overhanging architecture!)*
+- **Slow Down for Overhangs (`Speed`):** Keep **`Slow down for overhangs`** checked (`ON`, `30 mm/s` / `25 mm/s`) so straight walls print fast at **`100–120 mm/s`** while *only* overhanging ledges and bridges slow down for cooling!
 
-### B. `0.12mm High Quality` vs. `0.12mm Fine` — Always Pick `High Quality`!
-- On a Bambu Lab A1, **`0.12mm High Quality`** drops outer-wall accelerations and jerk compared to `0.12mm Fine`. On intricate carved architecture (`16` freestanding pillars, `45°` diamond *kumuda* teeth, recessed frieze bays, and the Side Maker's Mark), that eliminates corner ringing ("ghosting") and keeps sharp architectural shadows razor-clean.
-
-### C. Why `Wall Generator = Arachne` Is Mandatory on Plates 3 & 4
+### B. Why `Wall Generator = Arachne` Is Mandatory on Carved Plates
 - Classic wall generator drops or gaps thin micro-features smaller than `2 × 0.42 = 0.84 mm`.
-- **`Arachne`** dynamically narrows/widens extrusion lines down to ~`0.30 mm` on a `0.40 mm` nozzle, letting the **48 outer wheel pearls**, **braided floral vine scroll**, **reed flutes**, and **Side Maker's Mark cartouche** print crisply with zero missing toolpaths.
-- **Bambu Studio Quirk:** Switching the top-left Process preset (`0.12mm High Quality` ↔ `0.08mm Extra Fine`) applies **globally** and can silently reset per-object overrides! Always:
-  1. Slice & send **Plate 3** at `0.12mm High Quality` first.
-  2. Switch preset to **`0.08mm Extra Fine`**, then check **Quality → `Wall Generator = Arachne`**, **Support → `OFF`**, and **Strength → `30%` Gyroid** before slicing **Plate 4 (the 4 wheels)**.
+- **`Arachne`** dynamically narrows/widens extrusion lines down to ~`0.30 mm` on a `0.40 mm` nozzle, keeping **48 outer wheel pearls**, **braided floral vine scrolls**, **multi-pane *Kumiko* bars**, and the **`cartouche` Maker's Mark** crisp with zero missing toolpaths.
+- **Bambu Studio Quirk:** Switching the top-left Process preset (`0.20mm Standard` ↔ `0.16mm Optimal` ↔ `0.08mm Extra Fine`) applies **globally** and can reset per-object overrides! Always slice & send one layer-height group at a time, and confirm `Support = OFF` and `Arachne` before clicking Print.
 
-### D. Constant Outer-Wall Speed (`45 mm/s`) = Zero Gloss/Matte Horizontal Bands
-- Bambu's default `200 mm/s` outer wall accelerates on straight sections and slows down around carved doorways/windows—creating ugly horizontal sheen stripes across the facade.
-- Locking **`Outer Wall Speed = 45 mm/s`** (while leaving inner walls & infill fast!) adds only ~10–15 minutes per plate and produces a dead-uniform matte mineral finish from base to crown.
+### C. Fast Uniform Outer Walls (`100–120 mm/s`) Instead of Global `45 mm/s` Caps
+- Matte PLA stays dead-matte and free of ringing on the Bambu A1 up to **`100–120 mm/s` outer wall** (unlike glossy PLA at `200 mm/s` where wild acceleration changes create sheen bands).
+- Letting upright walls run at `100–120 mm/s` while relying on **`Slow down for overhangs`** (`25–30 mm/s`) cuts total print time by **~40–50%** with zero visible quality loss. *(If printing glossy silk/regular PLA on a hero face, drop outer wall to `70–80 mm/s`.)*
 
-### E. Why Fuzzy Skin MUST Stay OFF on Ratha Lamp
-- Unlike big organic planters or coarse boulder lamps, Venera monument lamps have `0.9–1.3 mm` architectural carvings (lotus petals, pearl rings, dentils, Maker's Mark). Even `0.10 mm` Fuzzy Skin blurs these edges and tightens mating tolerances. Leave **Fuzzy Skin OFF** and use the 15-minute burnt-umber wash + dry-brush in [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/FINISHING_AND_HARDWARE_GUIDE.md) for authentic chiseled granite texture!
+### D. Why Fuzzy Skin MUST Stay OFF on Venera Monuments
+- Venera monuments feature `0.8–1.3 mm` architectural carvings (lotus petals, *Kawara* tiles, *Kumiko* grilles, Maker's Mark). Even `0.10 mm` Fuzzy Skin blurs these edges and tightens mating lug clearances. Leave **Fuzzy Skin OFF** and use the 15-minute burnt-umber wash + dry-brush in [`FINISHING_AND_HARDWARE_GUIDE.md`](file:///usr/local/google/home/aashvij/playground/3d/projects/venera/FINISHING_AND_HARDWARE_GUIDE.md) for authentic carved-mineral texture!
 
 ---
 
