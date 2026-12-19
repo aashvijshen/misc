@@ -27,13 +27,17 @@ PLATE_STRIDE_MM = 307.2  # Bambu Studio standard 256 mm bed spacing (256 * 1.2)
 NS_3MF = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 NS_PROD = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06"
 
-# Common reusable Bambu Lab A1 slicer preset dictionaries
+# Common reusable Bambu Lab A1 slicer preset baselines.
+# NOTE: Do NOT blindly use one preset for every part! Analyze each component's actual
+# structural load, watertightness, overhang/feature size, and visual exposure, and
+# override `wall_loops`, `sparse_infill_density`, `outer_wall_speed`, and `layer_height`
+# per part so prints hit full quality without wasting filament or time.
 ZERO_SUPPORT = {
     "enable_support": "0",
-    "wall_loops": "3",
+    "wall_loops": "2",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "15%",
-    "outer_wall_speed": "55",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "200",
 }
 
 TREE_SLIM_PLATE_ONLY = {
@@ -45,18 +49,20 @@ TREE_SLIM_PLATE_ONLY = {
     "support_interface_top_layers": "3",
     "support_interface_spacing": "0.15",
     "support_interface_pattern": "concentric",
-    "wall_loops": "3",
+    "wall_loops": "2",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "15%",
-    "outer_wall_speed": "55",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "160",
 }
 
+# NOTE: Bambu Studio often drops/resets imported `.3mf` Fuzzy Skin overrides — always
+# document per-object Fuzzy Skin settings in the project's `PRINT_SETTINGS.md`!
 FUZZY_CERAMIC = {
     "enable_support": "0",
-    "wall_loops": "3",
+    "wall_loops": "2",
     "sparse_infill_pattern": "gyroid",
-    "sparse_infill_density": "15%",
-    "outer_wall_speed": "50",
+    "sparse_infill_density": "10%",
+    "outer_wall_speed": "140",
     "fuzzy_skin": "contour",
     "fuzzy_skin_thickness": "0.12",
     "fuzzy_skin_point_distance": "0.35",
@@ -671,9 +677,9 @@ def pack_bambu_3mf(
         "layer_height": "0.2",
         "initial_layer_print_height": "0.2",
         "line_width": "0.42",
-        "wall_loops": "3",
-        "outer_wall_speed": "55",
-        "sparse_infill_density": "15%",
+        "wall_loops": "2",
+        "outer_wall_speed": "200",
+        "sparse_infill_density": "10%",
         "sparse_infill_pattern": "gyroid",
         "enable_support": "0",
         "brim_type": "no_brim",
