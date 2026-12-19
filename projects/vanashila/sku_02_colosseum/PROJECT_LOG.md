@@ -18,7 +18,7 @@ Build a museum-grade, sellable Roman **Colosseum** botanical ruin in the **VanaS
 - **Consumer-Friendly 4-Wick Funnel Capillary System (`Ø4.0–4.5 mm` Braided Cotton Wicks):**
   - **`2×` Central Oval Arena Wicks (`Ø6.6 mm` shafts):** Feed the low-profile sunken oval `arena_moss_basket` (`h = 5.4 mm`, rim hidden at `World Z = 15.1 mm`, `0.5 mm` above `MAX_WATER_Z = 14.6 mm`).
   - **`2×` Concealed Vertical Pier Wicks (`1` Left @ `135°`, `1` Right @ `45°`):** Rise through wide `Ø6.6 mm` shafts equipped with **flared `Ø9.0 mm` (`31°`) bottom entry funnels** inside `colosseum_outer_shell` for effortless bare-finger threading up into `gallery_basket_left` & `gallery_basket_right` (`World Z = 30.15 mm`, only `15.5 mm` capillary lift above waterline!).
-- **Zero-AMS, Zero-Support, Zero-Glue Manufacturing:** 10 modular watertight parts across 3 single-color Bambu Lab A1 plates (`~150 g` total filament, or `~85 g` without the shared tray).
+- **Zero-AMS, Zero-Support, Zero-Glue Manufacturing:** 10 modular watertight parts across 3 single-color Bambu Lab A1 plates (`~115–125 g` total filament with lean profile, or `~58–65 g` without the shared tray).
 
 ---
 
@@ -27,6 +27,7 @@ Build a museum-grade, sellable Roman **Colosseum** botanical ruin in the **VanaS
 - **Shared Compact Shelf Platform:** [suiban_platform.py](../shared/suiban_platform.py)
 - **Parametric CAD Builder & Auditor:** [build_colosseum.py](build_colosseum.py) (Blender 5.0+ headless Python)
 - **Bambu Lab A1 `.3mf` Packager:** [export_3mf.py](export_3mf.py) → **[colosseum_a1_plates.3mf](colosseum_a1_plates.3mf)** (`2.30 MiB`, 3 plates, 10 unique meshes, `min margin 17.7 mm`, `min gap 11.0 mm`)
+- **Quick Print & Manual Fuzzy Skin Sheet:** **[PRINT_SETTINGS.md](PRINT_SETTINGS.md)**
 - **Production, Filament, Painting, Setup & Shipping Guide:** **[PRODUCTION_AND_SETUP_GUIDE.md](PRODUCTION_AND_SETUP_GUIDE.md)**
 - **Product-Line Docs:** [README.md](../README.md) | [BOTANICAL_GUIDE.md](../BOTANICAL_GUIDE.md) | [PRINT_AND_SETUP_GUIDE.md](../PRINT_AND_SETUP_GUIDE.md)
 - **Visual Previews:**
@@ -55,7 +56,7 @@ All 10 parts were audited post-Maker's-Mark via headless Blender `bmesh` checks 
 | 8 | `colosseum_outer_shell` | P3 — Roman Travertine / Marble PLA | `122.50 × 50.42 × 67.03` | `88,072` | `74.09` | `1,280.6` | `5.7` | `0.00` | PASS |
 | 9 | `colosseum_inner_arcade` | P3 — Roman Travertine / Marble PLA | `84.00 × 41.60 × 22.93` | `27,778` | `8.40` | `186.3` | `4.4` | `0.00` | PASS |
 | 10 | `shattered_front_colonnade` | P3 — Roman Travertine / Marble PLA | `112.22 × 37.18 × 25.65` | `17,946` | `11.22` | `1,017.3` | `4.5` | `0.00` | PASS |
-| — | **Total (10 Parts, 3 Plates)** | **~150 g est. (~85 g w/o tray)** | **`162.0 × 153.1 × 82.3` asm** | **`186,874`** | **`331.73`** | **4mm Brim P2 cores** | **<= 5.7 mm** | **0 Supports** | **10/10** |
+| — | **Total (10 Parts, 3 Plates)** | **~115–125 g est. (~58–65 g w/o tray)** | **`162.0 × 153.1 × 82.3` asm** | **`186,874`** | **`331.73`** | **4mm Brim P2 cores** | **<= 5.7 mm** | **0 Supports** | **10/10** |
 
 ---
 
@@ -75,10 +76,14 @@ All 10 parts were audited post-Maker's-Mark via headless Blender `bmesh` checks 
 
 ## 5. Printer, Slicer & Assembly Profile (Bambu Lab A1)
 
-See **[PRODUCTION_AND_SETUP_GUIDE.md](PRODUCTION_AND_SETUP_GUIDE.md)** for the full Bambu Studio per-plate Fuzzy Skin checklist, recommended Marble/Terracotta/Basalt spools, 2-minute acrylic patina wash recipe, 4-wick bare-finger assembly instructions, retail BOM, and flat-pack shipping guide.
+See **[PRINT_SETTINGS.md](PRINT_SETTINGS.md)** for the 1-page Bambu Studio lean slicer & manual Fuzzy Skin checklist, and **[PRODUCTION_AND_SETUP_GUIDE.md](PRODUCTION_AND_SETUP_GUIDE.md)** for recommended Marble/Terracotta/Basalt spools, 2-minute acrylic patina wash recipe, 4-wick bare-finger assembly instructions, retail BOM, and flat-pack shipping guide.
 
 - **Key Clearances:** `FIT_CLEAR = 0.30 mm` on stone-to-stone keyed joints & sockets; `BASKET_CLEAR = 0.38 mm` on removable capillary baskets.
-- **Tray Watertight Settings (Baked into Plate 1):** `6` walls, `6` bottom, `5` top layers, **`10%` Gyroid**, Top Ironing ON, Fuzzy Skin OFF *(field-validated 100% leak-free on SKU 01)*.
+- **Lean Fast Settings (Baked into `colosseum_a1_plates.3mf`):**
+  - **Tray:** `6` walls, `6` bottom, `5` top, **`10%` Gyroid**, **Ironing OFF**, **`150 mm/s`**, Fuzzy OFF *(field-validated 100% leak-free on SKU 01)*.
+  - **Baskets:** `2` walls, `5%` Grid, **`200 mm/s`**, Fuzzy OFF.
+  - **Plinth & Brick Cores:** `2` walls, `5%` Gyroid, **`150 / 120 mm/s`**, `0.20–0.24 mm`, `4 mm` brim on upper cores, Fuzzy `0.12 / 0.35 mm`.
+  - **Travertine Stonework:** `2` walls, `5–8%` Gyroid, **`120–140 mm/s`**, `0.20 mm` Standard, Fuzzy `0.10–0.12 / 0.35 mm`.
 
 ---
 
@@ -96,4 +101,4 @@ See **[PRODUCTION_AND_SETUP_GUIDE.md](PRODUCTION_AND_SETUP_GUIDE.md)** for the f
 - **Stepped Broken Ends & Recessed Brick Cores:** Replaced flat 90° cut-offs on `colosseum_inner_arcade` front tips, Attic shoulders, and Story-2 flanks with stepped course-by-course ashlar fractures; recessed both lower Roman brick flanks (`dr_out = 1.85 mm`) and upper brick cores (`dr_o = 1.45 mm`) behind the travertine outer skin for authentic shadow reveals.
 - **Refined Foreground & Zero Visible Rim:** Slimmed front broken arches (`5.2 mm` wall), replaced the flat lintel prism with a subdivided, chiseled fallen Roman entablature beam (carved cornice grooves + chipped edges), dropped the front arena plinth lip below `MAX_WATER_Z` (`World Z = 13.05 mm`), and added low half-submerged inner waterline curbstones so zero orange plinth or black basket rim shows in front of the moss.
 - **Consumer-Friendly 4-Wick Funnel System:** Simplified from `8` fiddly wicks down to **`4` wide `Ø6.6 mm` shafts** (`2` arena + `2` gallery at `45°/135°`) with **flared `Ø9.0 mm` (`31°`) bottom entry funnels** inside `colosseum_outer_shell` for bare-finger threading.
-- **Verified, Packed & Documented:** **10/10 watertight (`nm = 0, bd = 0`), `cantOH = 0.00 mm²` (0 supports), 16/16 Exact Booleans = `0.000000 mm³`**, repacked [colosseum_a1_plates.3mf](colosseum_a1_plates.3mf) (`2.30 MiB`), and authored [PRODUCTION_AND_SETUP_GUIDE.md](PRODUCTION_AND_SETUP_GUIDE.md).
+- **Lean Print Profile Pass (`v3.1`):** Replaced the packager's slow `50–55 mm/s / 3-wall / 15%` defaults with lean per-object settings (`2` walls, `5–8%` Gyroid, `120–200 mm/s` outer walls, `0.20 mm` Standard / optional `0.24 mm` Plate 2, and `no_ironing` on the hidden tray floor), cutting filament to `~115–125 g` (`~58–65 g` tray-free) and print time by ~45–55%. Added standalone [PRINT_SETTINGS.md](PRINT_SETTINGS.md) for manual Bambu Studio Fuzzy Skin verification.

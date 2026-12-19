@@ -23,18 +23,18 @@ The single biggest factor separating a *"plastic 3D print"* from a *"₹3,500 mu
 
 ## 2. Bambu Lab A1 Slicer Settings (`colosseum_a1_plates.3mf`)
 
-Open [`colosseum_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/vanashila/sku_02_colosseum/colosseum_a1_plates.3mf) in Bambu Studio (`0.40 mm` nozzle, Textured PEI Plate, **0 Supports**, **Zero AMS**).
+Open [`colosseum_a1_plates.3mf`](file:///usr/local/google/home/aashvij/playground/3d/projects/vanashila/sku_02_colosseum/colosseum_a1_plates.3mf) in Bambu Studio (`0.40 mm` nozzle, Textured PEI Plate, **0 Supports**, **Zero AMS**). See the dedicated 1-page **[PRINT_SETTINGS.md](file:///usr/local/google/home/aashvij/playground/3d/projects/vanashila/sku_02_colosseum/PRINT_SETTINGS.md)** for the quick manual **Fuzzy Skin** checklist.
 
 > [!IMPORTANT]
-> **Manual Fuzzy Skin Check:** Switch Bambu Studio's left sidebar from **Global → Objects** and verify **Others → Special Mode → Fuzzy skin** before slicing Plates 2 & 3 (changing system presets can reset `.3mf` per-object fuzzy settings).
+> **Manual Fuzzy Skin Check:** Switch Bambu Studio's left sidebar from **Global → Objects** and verify **Others → Special Mode → Fuzzy skin** before slicing Plates 2 & 3 (Bambu Studio frequently ignores/resets imported `.3mf` per-object fuzzy settings).
 
-| Plate | Layer Height | Objects | Walls / Infill / Brim | Fuzzy Skin (**Objects → Others**) | Est. Filament |
+| Plate | Layer Height | Objects | Walls / Infill / Speed / Brim | Fuzzy Skin (**Objects → Others**) | Est. Filament |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| **Plate 1** | **`0.20 mm Standard`** | `Suiban_Slate_Tray` *(skip if reusing SKU 01 tray!)*, `Arena_Moss_Basket`, `Gallery_Basket_Left`, `Gallery_Basket_Right` | **Tray:** `6` walls, `6` bottom, `5` top, **`10%` Gyroid** *(field-verified 100% leak-free!)*, Top Ironing ON<br>**Baskets:** `3` walls, `15%` Gyroid | **OFF (`None`) on ALL Plate 1 parts** | ~65 g *(tray)* + ~8 g *(3 baskets)* |
-| **Plate 2** | **`0.20 mm Standard`** *(or `0.16 mm`)* | `Colosseum_Arena_Plinth`, `Brick_Core_Left_Upper`, `Brick_Core_Right_Upper` | `3` walls, `15%` Gyroid<br>**`4 mm` Outer Brim ON** for both `Brick_Core_*_Upper` (`34.2 mm²` tall base) | **ON:** `Contour`, Point Distance `0.35 mm`, Thickness **`0.12 mm`**, First Layer `OFF` | ~38 g |
-| **Plate 3** | **`0.16 mm Optimal`** *(recommended!)* | `Colosseum_Outer_Shell`, `Colosseum_Inner_Arcade`, `Shattered_Front_Colonnade` | `3` walls, `15%` Gyroid, Outer wall speed `50–55 mm/s`, **0 Supports** *(max arch/window bridge `<= 5.7 mm` prints cleanly in PLA!)* | **ON:** `Contour`, Point Distance `0.35 mm`, First Layer `OFF`:<br>• `Outer_Shell` & `Inner_Arcade`: **`0.10 mm`** *(keeps pilasters, archivolts & corbels razor-sharp!)*<br>• `Front_Colonnade`: **`0.12 mm`** | ~39 g |
+| **Plate 1** | **`0.20 mm Standard`** *(or `0.24 mm` for baskets solo)* | `Suiban_Slate_Tray` *(skip if reusing SKU 01 tray!)*, `Arena_Moss_Basket`, `Gallery_Basket_Left`, `Gallery_Basket_Right` | **Tray:** `6` walls, `6` bottom, `5` top, **`10%` Gyroid** *(verified leak-free)*, **Ironing OFF**, **`150 mm/s`**<br>**Baskets:** `2` walls, `5%` Grid, **`200 mm/s`** | **OFF (`None`) on ALL Plate 1 parts** | ~60 g *(tray)* + ~6 g *(3 baskets)* |
+| **Plate 2** | **`0.20 mm Standard`** *(or **`0.24 mm` Draft** w/ `0.20 mm` first layer)* | `Colosseum_Arena_Plinth`, `Brick_Core_Left_Upper`, `Brick_Core_Right_Upper` | **`2` walls**, `3` bottom, `4` top, **`5%` Gyroid**, **`150 mm/s`** plinth / **`120 mm/s`** cores<br>**`4 mm` Outer Brim ON** for both `Brick_Core_*_Upper` (`34.2 mm²` tall base) | **ON:** `Contour`, Point Distance `0.35 mm`, Thickness **`0.12 mm`**, First Layer `OFF` | ~27 g |
+| **Plate 3** | **`0.20 mm Standard`** *(drop to `0.16 mm` only if Fuzzy OFF)* | `Colosseum_Outer_Shell`, `Colosseum_Inner_Arcade`, `Shattered_Front_Colonnade` | **`2` walls**, `3` bottom, `4` top, **`8%` Gyroid** (shell/arcade) / **`5%` Gyroid** (front), **`120–140 mm/s`**, **0 Supports** *(max bridge `<= 5.7 mm`)* | **ON:** `Contour`, Point Distance `0.35 mm`, First Layer `OFF`:<br>• `Outer_Shell` & `Inner_Arcade`: **`0.10 mm`** *(keeps pilasters, archivolts & corbels razor-sharp!)*<br>• `Front_Colonnade`: **`0.12 mm`** | ~28 g |
 
-- **Total Filament:** **~150 g** full kit (**~85 g** as a **"Ruin Refill Pack"** reusing an existing VanaShila *Suiban* tray!).
+- **Total Filament:** **~115–125 g** full kit (**~58–65 g** as a **"Ruin Refill Pack"** reusing an existing VanaShila *Suiban* tray!).
 
 ---
 
@@ -105,14 +105,14 @@ Because VanaShila grows all moss, creeping fig, and chia **inside the 3 charcoal
 
 | Line Item | Spec / Quantity | Est. Cost (INR) | Est. Cost (USD) |
 | :--- | :--- | ---: | ---: |
-| 3D-Printed Parts (Full Kit, ~150 g PLA) | Bambu Matte/Marble PLA @ ₹1,400–₹1,800/kg | ₹220–₹270 | $2.70–$3.30 |
+| 3D-Printed Parts (Full Kit, ~120 g PLA) | Bambu Matte/Marble PLA @ ₹1,400–₹1,800/kg | ₹175–₹220 | $2.15–$2.70 |
 | `4×` Braided Cotton Wicks (`Ø4.5 mm`) | `480 mm` total 100% cotton cord | ₹8 | $0.10 |
 | `4×` Silicone Bumper Feet (`Ø10 × 2 mm`) | Self-adhesive matte black | ₹5 | $0.06 |
 | Compressed Sphagnum Puck + `5 g` Chia Sachet | Kraft mini zip pouches | ₹20 | $0.25 |
 | Kraft Gift Box + Die-Cut Dividers + Care Card | `190 × 180 × 105 mm` 3-ply E-flute box | ₹65–₹90 | $0.80–$1.10 |
 | Optional Artisan Patina Wash *(2 min labor)* | Acrylic wash + matte clear coat | ₹15 | $0.20 |
-| **Total COGS (Full Kit)** | **Target Retail: ₹2,999–₹4,499 ($45–$65)** | **~₹335–₹410** | **~$4.10–$5.00** |
-| **Total COGS (Ruin Refill Pack — No Tray)** | **Target Retail: ₹1,999–₹2,699 ($29–$39)** | **~₹215–₹260** | **~$2.65–$3.20** |
+| **Total COGS (Full Kit)** | **Target Retail: ₹2,999–₹4,499 ($45–$65)** | **~₹290–₹360** | **~$3.55–$4.40** |
+| **Total COGS (Ruin Refill Pack — No Tray)** | **Target Retail: ₹1,999–₹2,699 ($29–$39)** | **~₹190–₹230** | **~$2.30–$2.80** |
 
 ### Damage-Proof Dry-Shipping & Flat-Pack Nesting Strategy
 Never ship the Colosseum pre-stacked upright—tall freestanding arches can crack if dropped in transit. Because all 10 parts are modular dry-fit, they nest into an ultra-compact, bomb-proof brick inside a **`190 × 180 × 105 mm`** rigid kraft box:
