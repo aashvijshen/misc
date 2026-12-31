@@ -595,7 +595,6 @@ export function hydrateSiteChrome(site, lines) {
         </div>
         <div class="footer-bottom">
           <span>&copy; ${year} ${escapeHtml(site.contact?.legalEntity || site.brandName)}</span>
-          <span>Made in India</span>
         </div>
       </div>
     `;

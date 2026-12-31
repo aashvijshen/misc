@@ -227,7 +227,6 @@ async function init() {
               : ""
           }
           <div class="spec-row"><dt>Material</dt><dd>${escapeHtml(item.material || "Matte PLA")}</dd></div>
-          <div class="spec-row"><dt>Origin</dt><dd>Made in India</dd></div>
           <div class="spec-row"><dt>Dispatch</dt><dd>${escapeHtml(
             item.leadTimeDays || data.site.shipping?.dispatchSlaDays || "4–7 business days"
           )}</dd></div>
