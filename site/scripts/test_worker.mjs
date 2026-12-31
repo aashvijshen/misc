@@ -539,6 +539,8 @@ if (liveUrl) {
       "/fonts/ibm-plex-mono-400-normal.woff2",
       "/assets/maker_logo.svg",
       "/assets/maker_logo_static.svg",
+      "/assets/media/hero-headline.webp",
+      "/assets/media/hero-brush-bar.webp",
       "/assets/workshops/sneaker-painting.webp",
       "/assets/workshops/bike-painting.webp",
       "/assets/workshops/channapatna-toys.webp",
@@ -658,8 +660,12 @@ if (liveUrl) {
     assert.equal(cat.site.features.workshops, false);
     assert.equal(cat.site.features.studio, false);
     assert.ok(cat.items.every((it) => it.line && it.scaleCue && Array.isArray(it.inTheBox) && it.inTheBox.length > 0));
+    const snapscapeSlugs = cat.items.filter((it) => it.line === "snapscape").map((it) => it.slug);
+    assert.deepEqual(snapscapeSlugs.slice(0, 2), ["snapscape-midnight-izakaya", "snapscape-sunlit-courtyard"]);
 
     const homeHtml = await (await fetch(`${liveUrl}/`)).text();
+    assert.ok(!homeHtml.includes('class="site-nav"'), "Homepage must omit top site-nav for now");
+    assert.ok(homeHtml.includes("This world is a tapestry of many colors and patterns."), "Homepage missing accessible headline text");
     assert.ok(!homeHtml.includes('href="/workshops"'), "Homepage must not link to /workshops");
     assert.ok(!homeHtml.includes('href="/studio"'), "Homepage must not link to /studio");
     assert.ok(!homeHtml.includes("clubhouse"), "Homepage must not mention clubhouse");
