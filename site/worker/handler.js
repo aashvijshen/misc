@@ -10,6 +10,7 @@ import {
   getWeeklyUsedSlots,
   getWorkshopsArray
 } from "./catalog.js";
+import { handleClubhouse } from "./clubhouse.js";
 import { sendInquiryAlert, sendOrderEmails } from "./email.js";
 import { createRazorpayOrder, verifyCheckoutSignature, verifyWebhookSignature } from "./razorpay.js";
 import { verifyTurnstile } from "./turnstile.js";
@@ -572,6 +573,15 @@ export function createWorkerHandler(overrides = {}) {
       const method = request.method.toUpperCase();
 
       try {
+        if (
+          path === "/clubhouse" ||
+          path.startsWith("/clubhouse/") ||
+          path === "/api/clubhouse" ||
+          path.startsWith("/api/clubhouse/")
+        ) {
+          return await handleClubhouse(request, env, url);
+        }
+
         if (path === "/api/catalog") {
           if (method !== "GET") return jsonResponse({ error: "Method not allowed." }, 405);
           return await handleGetCatalog(env, overrides);

@@ -635,6 +635,142 @@ if (liveUrl) {
     });
     assert.equal(wsRes.status, 201);
   });
+
+  await test("LIVE-5. Product line routes rewrite titles, unknown line is 404, hidden pages stay 200 with noindex", async () => {
+    const expectedLines = [
+      ["venera", "Venera"],
+      ["vanashila", "VanaShila"],
+      ["snapscape", "Snapscape"],
+      ["pebbles", "Pebbles"],
+      ["misc", "Misc"]
+    ];
+    for (const [slug, name] of expectedLines) {
+      const res = await fetch(`${liveUrl}/c/${slug}`, { redirect: "manual" });
+      assert.equal(res.status, 200, `Expected 200 for /c/${slug}, got ${res.status}`);
+      const html = await res.text();
+      assert.ok(html.includes(`<title>${name} — Sparks &amp; Strokes</title>`), `Missing title rewrite on /c/${slug}`);
+    }
+    const badLine = await fetch(`${liveUrl}/c/nonexistent-line`, { redirect: "manual" });
+    assert.equal(badLine.status, 404);
+
+    const cat = await (await fetch(`${liveUrl}/api/catalog`)).json();
+    assert.equal(cat.lines.length, 5);
+    assert.equal(cat.site.features.workshops, false);
+    assert.equal(cat.site.features.studio, false);
+    assert.ok(cat.items.every((it) => it.line && it.scaleCue && Array.isArray(it.inTheBox) && it.inTheBox.length > 0));
+
+    const homeHtml = await (await fetch(`${liveUrl}/`)).text();
+    assert.ok(!homeHtml.includes('href="/workshops"'), "Homepage must not link to /workshops");
+    assert.ok(!homeHtml.includes('href="/studio"'), "Homepage must not link to /studio");
+    assert.ok(!homeHtml.includes("clubhouse"), "Homepage must not mention clubhouse");
+
+    const sitemap = await (await fetch(`${liveUrl}/sitemap.xml`)).text();
+    assert.ok(!sitemap.includes("/workshops") && !sitemap.includes("/studio"), "Sitemap must omit hidden routes");
+    assert.ok(sitemap.includes("/c/venera") && sitemap.includes("/c/misc"), "Sitemap must list product lines");
+
+    for (const hiddenPath of ["/workshops", "/studio"]) {
+      const r = await fetch(`${liveUrl}${hiddenPath}`, { redirect: "manual" });
+      assert.equal(r.status, 200);
+      const body = await r.text();
+      assert.ok(body.includes('content="noindex, nofollow"'), `${hiddenPath} must include noindex meta`);
+    }
+
+    const adminRes = await fetch(`${liveUrl}/admin`, { redirect: "manual" });
+    assert.equal(adminRes.status, 404, "/admin must stay 404");
+  });
+
+  await test("LIVE-6. Clubhouse fails closed without auth, enforces CSRF, and updates orders/inquiries with audit log", async () => {
+    for (const p of ["/clubhouse", "/clubhouse/app.js", "/api/clubhouse/overview"]) {
+      const r = await fetch(`${liveUrl}${p}`, { redirect: "manual" });
+      assert.equal(r.status, 403, `Expected 403 unauthenticated on ${p}, got ${r.status}`);
+      assert.equal(r.headers.get("X-Robots-Tag"), "noindex, nofollow");
+    }
+
+    const devEmail = (process.env.DEV_CLUBHOUSE_EMAIL || "").trim();
+    if (!devEmail) return;
+
+    const authHeaders = { "X-Dev-Admin-Email": devEmail };
+    const uiRes = await fetch(`${liveUrl}/clubhouse`, { headers: authHeaders });
+    assert.equal(uiRes.status, 200);
+    assert.ok(uiRes.headers.get("Content-Security-Policy")?.includes("script-src 'self'"));
+
+    const jsRes = await fetch(`${liveUrl}/clubhouse/app.js`, { headers: authHeaders });
+    assert.equal(jsRes.status, 200);
+
+    // Create an inquiry-mode order to move across the Kanban board
+    const ordRes = await fetch(`${liveUrl}/api/create-order`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: [{ slug: "venera-kyoto-pagoda", quantity: 1, swatch: "Cedar & Warm Stone" }],
+        customer: { name: "Test Buyer", email: "buyer@example.com", phone: "9876543210" },
+        address: { line1: "12 MG Road", line2: "", city: "Bengaluru", stateCode: "KA", pincode: "560001" },
+        notes: "Gift wrap",
+        turnstileToken: "dev-dummy-token"
+      })
+    });
+    assert.equal(ordRes.status, 201);
+    const { orderId } = await ordRes.json();
+
+    // Missing Origin must fail CSRF
+    const csrfRes = await fetch(`${liveUrl}/api/clubhouse/orders/${orderId}`, {
+      method: "PATCH",
+      headers: { ...authHeaders, "Content-Type": "application/json" },
+      body: JSON.stringify({ fulfillment_stage: "printing" })
+    });
+    assert.equal(csrfRes.status, 403);
+
+    const mutHeaders = {
+      ...authHeaders,
+      "Content-Type": "application/json",
+      Origin: liveUrl,
+      "Sec-Fetch-Site": "same-origin"
+    };
+
+    // Unsafe tracking URL rejected
+    const badUrlRes = await fetch(`${liveUrl}/api/clubhouse/orders/${orderId}`, {
+      method: "PATCH",
+      headers: mutHeaders,
+      body: JSON.stringify({ tracking_url: "javascript:alert(1)" })
+    });
+    assert.equal(badUrlRes.status, 400);
+
+    // Valid stage + payment + tracking + notes update
+    const patchRes = await fetch(`${liveUrl}/api/clubhouse/orders/${orderId}`, {
+      method: "PATCH",
+      headers: mutHeaders,
+      body: JSON.stringify({
+        fulfillment_stage: "shipped",
+        status: "paid",
+        shipping_carrier: "Delhivery",
+        tracking_number: "DLV123456",
+        tracking_url: "https://www.delhivery.com/track/package/DLV123456",
+        internal_notes: "Printed on spool #4"
+      })
+    });
+    assert.equal(patchRes.status, 200);
+    const patched = (await patchRes.json()).order;
+    assert.equal(patched.fulfillment_stage, "shipped");
+    assert.equal(patched.status, "paid");
+    assert.ok(patched.shipped_at && patched.paid_at, "shipped_at and paid_at must auto-populate");
+    assert.equal(patched.shipping_carrier, "Delhivery");
+
+    // Fetch overview & update latest inquiry
+    const ov = await (await fetch(`${liveUrl}/api/clubhouse/overview`, { headers: authHeaders })).json();
+    assert.ok(ov.orders.some((o) => o.id === orderId && o.fulfillment_stage === "shipped"));
+    assert.ok(ov.inquiries.length >= 1);
+    const inqId = ov.inquiries[0].id;
+    const inqPatch = await fetch(`${liveUrl}/api/clubhouse/inquiries/${inqId}`, {
+      method: "PATCH",
+      headers: mutHeaders,
+      body: JSON.stringify({ status: "quoted", quoted_inr: 4500, internal_notes: "Sent quote" })
+    });
+    assert.equal(inqPatch.status, 200);
+
+    const ov2 = await (await fetch(`${liveUrl}/api/clubhouse/overview`, { headers: authHeaders })).json();
+    assert.ok(ov2.audit.some((a) => a.action === "order_updated" && a.target === orderId));
+    assert.ok(ov2.audit.some((a) => a.action === "inquiry_updated" && a.target === inqId));
+  });
 }
 
 console.log(`\nAll ${passed} tests passed.\n`);
