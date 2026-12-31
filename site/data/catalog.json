@@ -130,38 +130,6 @@
     ]
   },
   {
-    "slug": "snapscape-sunlit-courtyard",
-    "name": "Sunlit Courtyard",
-    "line": "snapscape",
-    "vibe": "Desk & Scenes",
-    "series": "Snapscape",
-    "category": "Modular",
-    "sample": true,
-    "priceInr": 2199,
-    "shortLine": "Magnetic desk & wall tile set with scalloped frame, fluted vessels, and cable dock.",
-    "description": "Part of the Snapscape modular magnetic series. Arrange and snap the photo frame, ribbed bud vases, arch bookend, and cable dock onto any steel board or fridge — swap layouts whenever your mood shifts.",
-    "dimensionsMm": "Modular 5-piece magnetic set",
-    "scaleCue": "Fits comfortably on an A4/A3 steel deskboard or fridge",
-    "inTheBox": ["Scalloped magnetic frame", "2 fluted bud vases", "Arch bookend", "Magnetic cable dock (magnets pre-installed)"],
-    "material": "Matte PLA + Embedded Neodymium Magnets",
-    "leadTimeDays": "4–6 business days",
-    "weeklySlotLimit": 6,
-    "status": "made_to_order",
-    "swatches": [
-      { "name": "Butter & Coral", "hex": "#EEDB9A" },
-      { "name": "Chalk & Clay", "hex": "#D88E77" }
-    ],
-    "personalization": { "enabled": false },
-    "careNotes": "Indoor use only. Keep magnets away from magnetic stripe cards.",
-    "media": [
-      {
-        "src": "/assets/media/samples/snapscape-courtyard.webp",
-        "alt": "Snapscape Sunlit Courtyard magnetic modular wall organizer set",
-        "role": "primary"
-      }
-    ]
-  },
-  {
     "slug": "snapscape-midnight-izakaya",
     "name": "Midnight Izakaya",
     "line": "snapscape",
@@ -189,6 +157,38 @@
       {
         "src": "/assets/media/samples/snapscape-izakaya.webp",
         "alt": "Snapscape Midnight Izakaya magnetic modular desk set",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "slug": "snapscape-sunlit-courtyard",
+    "name": "Sunlit Courtyard",
+    "line": "snapscape",
+    "vibe": "Desk & Scenes",
+    "series": "Snapscape",
+    "category": "Modular",
+    "sample": true,
+    "priceInr": 2199,
+    "shortLine": "Magnetic desk & wall tile set with scalloped frame, fluted vessels, and cable dock.",
+    "description": "Part of the Snapscape modular magnetic series. Arrange and snap the photo frame, ribbed bud vases, arch bookend, and cable dock onto any steel board or fridge — swap layouts whenever your mood shifts.",
+    "dimensionsMm": "Modular 5-piece magnetic set",
+    "scaleCue": "Fits comfortably on an A4/A3 steel deskboard or fridge",
+    "inTheBox": ["Scalloped magnetic frame", "2 fluted bud vases", "Arch bookend", "Magnetic cable dock (magnets pre-installed)"],
+    "material": "Matte PLA + Embedded Neodymium Magnets",
+    "leadTimeDays": "4–6 business days",
+    "weeklySlotLimit": 6,
+    "status": "made_to_order",
+    "swatches": [
+      { "name": "Butter & Coral", "hex": "#EEDB9A" },
+      { "name": "Chalk & Clay", "hex": "#D88E77" }
+    ],
+    "personalization": { "enabled": false },
+    "careNotes": "Indoor use only. Keep magnets away from magnetic stripe cards.",
+    "media": [
+      {
+        "src": "/assets/media/samples/snapscape-courtyard.webp",
+        "alt": "Snapscape Sunlit Courtyard magnetic modular wall organizer set",
         "role": "primary"
       }
     ]
