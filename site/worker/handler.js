@@ -4,6 +4,8 @@ import {
   getCatalogArray,
   getCatalogMap,
   getConfig,
+  getLinesArray,
+  getLinesMap,
   getPublicConfig,
   getWeeklyUsedSlots,
   getWorkshopsArray
@@ -74,6 +76,7 @@ function generateRef(prefix) {
 async function handleGetCatalog(env, overrides = {}) {
   const config = getConfig(overrides.config);
   const catalog = getCatalogArray(overrides.catalog);
+  const lines = getLinesArray(overrides.lines);
   const workshops = getWorkshopsArray(overrides.workshops);
   const usedSlots = await getWeeklyUsedSlots(env.DB);
   const items = buildPublicCatalog(catalog, usedSlots);
@@ -81,6 +84,7 @@ async function handleGetCatalog(env, overrides = {}) {
   return jsonResponse({
     site: getPublicConfig(config),
     states: INDIAN_STATES,
+    lines,
     items,
     workshops
   });
@@ -474,6 +478,49 @@ async function handleInquiry(request, env, ctx, overrides = {}) {
   return jsonResponse({ ok: true, inquiryId: inquiry.id }, 201);
 }
 
+async function handleLinePage(request, env, slug, overrides = {}) {
+  const config = getConfig(overrides.config);
+  const linesMap = getLinesMap(overrides.lines);
+  const line = linesMap.get(slug.toLowerCase());
+
+  if (!env.ASSETS) {
+    return jsonResponse({ error: "Assets binding unavailable." }, 500);
+  }
+
+  const url = new URL(request.url);
+  if (!line) {
+    const notFoundAsset = await env.ASSETS.fetch(new Request(new URL("/404", url), request));
+    return applySecurityHeaders(
+      new Response(notFoundAsset.body, {
+        status: 404,
+        headers: notFoundAsset.headers
+      })
+    );
+  }
+
+  const lineAsset = await env.ASSETS.fetch(new Request(new URL("/line", url), request));
+  const titleText = `${line.name} — ${config.brandName}`;
+  const descText = line.shortDesc || line.tagline || config.tagline;
+
+  let response = lineAsset;
+  if (typeof HTMLRewriter !== "undefined") {
+    response = new HTMLRewriter()
+      .on("title", {
+        element(el) {
+          el.setInnerContent(titleText);
+        }
+      })
+      .on('meta[name="description"]', {
+        element(el) {
+          el.setAttribute("content", descText);
+        }
+      })
+      .transform(lineAsset);
+  }
+
+  return applySecurityHeaders(response);
+}
+
 async function handleProductPage(request, env, slug, overrides = {}) {
   const config = getConfig(overrides.config);
   const catalogMap = getCatalogMap(overrides.catalog);
@@ -548,6 +595,17 @@ export function createWorkerHandler(overrides = {}) {
         if (path === "/api/inquiry") {
           if (method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405);
           return await handleInquiry(request, env, ctx, overrides);
+        }
+
+        if (path.startsWith("/c/")) {
+          if (method !== "GET" && method !== "HEAD") {
+            return jsonResponse({ error: "Method not allowed." }, 405);
+          }
+          const slug = decodeURIComponent(path.slice(3).replace(/\/+$/, ""));
+          if (!slug || slug.includes("/")) {
+            return applySecurityHeaders(new Response("Not Found", { status: 404 }));
+          }
+          return await handleLinePage(request, env, slug, overrides);
         }
 
         if (path.startsWith("/p/")) {

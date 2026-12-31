@@ -9,6 +9,26 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://sparksnstrokes.com/c/venera</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sparksnstrokes.com/c/vanashila</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sparksnstrokes.com/c/snapscape</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sparksnstrokes.com/c/pebbles</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sparksnstrokes.com/c/misc</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sparksnstrokes.com/custom</loc>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "venera",
+    "name": "Venera",
+    "tagline": "Architectural lanterns",
+    "shortDesc": "Hand-washed heritage miniatures diffusing soft, warm 5V light.",
+    "description": "Inspired by enduring timber and stone architecture, every Venera lantern is built with layered lattice screens and finished with gentle weathered washes so it sits quietly by day and glows warmly after dusk.",
+    "highlights": [
+      "Warm 5V USB-C / USB LED included",
+      "Hand-finished matte stone and timber washes",
+      "Designed for study shelves, consoles, and bedside tables"
+    ],
+    "heroMedia": {
+      "image": "/assets/media/samples/venera-pagoda.webp",
+      "alt": "Venera Kyoto Pagoda miniature architectural lamp glowing warmly",
+      "video": null
+    },
+    "cardImage": "/assets/media/samples/venera-ratha.webp",
+    "cardAlt": "Venera Hampi Ratha carved stone chariot lamp glowing warmly",
+    "order": 1
+  },
+  {
+    "slug": "vanashila",
+    "name": "VanaShila",
+    "tagline": "Living ruins & moss basins",
+    "shortDesc": "Weathered stone architecture set inside watertight slate reflection trays.",
+    "description": "VanaShila pairs miniature historic ruins with thick, watertight basalt-textured basins designed for live cushion moss, shallow water, or dry minimalist stone arrangements.",
+    "highlights": [
+      "Watertight multi-wall slate reflection tray",
+      "Tactile sandstone and travertine-finish surfaces",
+      "Ships dry — add live moss, pebbles, or shallow water"
+    ],
+    "heroMedia": {
+      "image": "/assets/media/samples/vanashila-pushkarini.webp",
+      "alt": "VanaShila Pushkarini Gate miniature stone archway in a dark slate water basin",
+      "video": null
+    },
+    "cardImage": "/assets/media/samples/vanashila-pushkarini.webp",
+    "cardAlt": "VanaShila Pushkarini Gate miniature stone archway in a dark slate water basin",
+    "order": 2
+  },
+  {
+    "slug": "snapscape",
+    "name": "Snapscape",
+    "tagline": "Modular magnetic desk sets",
+    "shortDesc": "Snap-together frames, fluted vessels, and cable docks for steel boards.",
+    "description": "Each Snapscape kit is a coordinated 5-piece world with embedded neodymium magnets. Arrange frames, bud vases, pockets, and docks across any magnetic deskboard or fridge and reshuffle whenever your setup shifts.",
+    "highlights": [
+      "Embedded neodymium magnets pre-installed",
+      "Coordinated 5-piece modular layouts",
+      "Rearrangeable on steel pegboards, deskboards, or fridges"
+    ],
+    "heroMedia": {
+      "image": "/assets/media/samples/snapscape-courtyard.webp",
+      "alt": "Snapscape Sunlit Courtyard modular magnetic desk organizer set",
+      "video": null
+    },
+    "cardImage": "/assets/media/samples/snapscape-courtyard.webp",
+    "cardAlt": "Snapscape Sunlit Courtyard modular magnetic desk organizer set",
+    "order": 3
+  },
+  {
+    "slug": "pebbles",
+    "name": "Pebbles",
+    "tagline": "Connected presence stones",
+    "shortDesc": "Paired palm-sized stones that share a quiet warm glow across distance.",
+    "description": "Built for long-distance loved ones who want presence without another screen or notification. Roll the cool stainless steel sphere onto the glowing ring and your partner's pebble lights up softly across the internet.",
+    "highlights": [
+      "Sold as a matched, end-to-end encrypted pair",
+      "Hall-sensor ring with Ø22 mm stainless steel sphere",
+      "Powered by standard 5V USB-C — no app or subscription"
+    ],
+    "heroMedia": {
+      "image": "/assets/media/samples/presence-pebbles.webp",
+      "alt": "Presence Pebble with centered stainless steel sphere and soft amber halo glow",
+      "video": null
+    },
+    "cardImage": "/assets/media/samples/presence-pebbles.webp",
+    "cardAlt": "Presence Pebble with centered stainless steel sphere and soft amber halo glow",
+    "order": 4
+  },
+  {
+    "slug": "misc",
+    "name": "Misc",
+    "tagline": "Standalone lamps & desk pieces",
+    "shortDesc": "One-off playful glow lamps and everyday desk objects.",
+    "description": "Smaller studio experiments, cheerful night-lamps, and functional desk vessels that stand on their own without belonging to a dedicated series yet.",
+    "highlights": [
+      "Small-batch standalone designs",
+      "Matte tactile finishes with cool-touch LEDs or steel bearings",
+      "Easy everyday gifts and desk companions"
+    ],
+    "heroMedia": {
+      "image": "/assets/media/samples/frog-mushroom.webp",
+      "alt": "Mushroom Frog Lamp glowing warmly with a green leaf-hat frog underneath",
+      "video": null
+    },
+    "cardImage": "/assets/media/samples/frog-mushroom.webp",
+    "cardAlt": "Mushroom Frog Lamp glowing warmly with a green leaf-hat frog underneath",
+    "order": 5
+  }
+]

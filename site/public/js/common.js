@@ -1,8 +1,18 @@
 let bootstrapPromise = null;
+let cachedLines = null;
 let turnstileScriptPromise = null;
 let razorpayScriptPromise = null;
 let staticLogoPathsPromise = null;
 let headerLogoMounted = false;
+let dropdownBound = false;
+
+export const DEFAULT_LINES = [
+  { slug: "venera", name: "Venera", tagline: "Architectural lanterns" },
+  { slug: "vanashila", name: "VanaShila", tagline: "Living ruins & moss basins" },
+  { slug: "snapscape", name: "Snapscape", tagline: "Modular magnetic desk sets" },
+  { slug: "pebbles", name: "Pebbles", tagline: "Connected presence stones" },
+  { slug: "misc", name: "Misc", tagline: "Standalone lamps & desk pieces" }
+];
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const LEFT_ARM_D = "M 478.8,209.9 L 388.4,76.9 L 258.8,224.5 L 120.3,224.5";
@@ -309,10 +319,98 @@ function mountAnimatedHeaderLogo() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", mountAnimatedHeaderLogo, { once: true });
-} else {
+function renderDropdownMenu(menu, lines) {
+  const path = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") : "";
+  menu.innerHTML =
+    lines
+      .map((line) => {
+        const href = `/c/${encodeURIComponent(line.slug)}`;
+        const active = path === href;
+        return `
+          <a class="nav-drop-item" href="${href}" role="menuitem"${active ? ' aria-current="page"' : ""}>
+            <span class="nav-drop-name">${escapeHtml(line.name)}</span>
+            ${line.tagline ? `<span class="nav-drop-tag">${escapeHtml(line.tagline)}</span>` : ""}
+          </a>`;
+      })
+      .join("") +
+    `<a class="nav-drop-all" href="/collection" role="menuitem">View all lines &rarr;</a>`;
+}
+
+function mountCollectionDropdown(lines = DEFAULT_LINES) {
+  if (typeof document === "undefined") return;
+  const list = Array.isArray(lines) && lines.length > 0 ? lines : DEFAULT_LINES;
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+
+  let wrap = nav.querySelector(".nav-dropdown");
+  if (!wrap) {
+    const link = nav.querySelector('a.nav-link[href="/collection"]');
+    if (!link) return;
+    wrap = document.createElement("div");
+    wrap.className = "nav-dropdown";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-drop-btn";
+    btn.setAttribute("aria-label", "Show product lines");
+    btn.setAttribute("aria-haspopup", "true");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML =
+      '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const menu = document.createElement("div");
+    menu.className = "nav-drop-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Product lines");
+
+    link.parentNode.insertBefore(wrap, link);
+    wrap.append(link, btn, menu);
+
+    const setOpen = (open) => {
+      wrap.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+
+    btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setOpen(!wrap.classList.contains("is-open"));
+    });
+
+    wrap.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    if (!dropdownBound) {
+      dropdownBound = true;
+      document.addEventListener("click", (ev) => {
+        if (!wrap.contains(ev.target)) setOpen(false);
+      });
+    }
+  }
+
+  const path = typeof window !== "undefined" ? window.location.pathname : "";
+  const link = wrap.querySelector('a.nav-link[href="/collection"]');
+  if (link && (path.startsWith("/c/") || path.startsWith("/p/"))) {
+    link.setAttribute("aria-current", "page");
+  }
+
+  const menu = wrap.querySelector(".nav-drop-menu");
+  if (menu) renderDropdownMenu(menu, list);
+}
+
+function initImmediateChrome() {
   mountAnimatedHeaderLogo();
+  mountCollectionDropdown(cachedLines || DEFAULT_LINES);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initImmediateChrome, { once: true });
+} else {
+  initImmediateChrome();
 }
 
 export function escapeHtml(value) {
@@ -329,7 +427,7 @@ export function formatInr(rupees, symbol = "₹") {
   return `${symbol}${n.toLocaleString("en-IN")}`;
 }
 
-export function renderProductCard(item, sym = "₹") {
+export function renderProductCard(item, sym = "₹", options = {}) {
   const primary = item.media?.find((m) => m.role === "primary") || item.media?.[0];
   const hover = item.media?.find((m) => m.role === "hover") || item.media?.[1];
 
@@ -340,11 +438,13 @@ export function renderProductCard(item, sym = "₹") {
         ? `<span class="card-status">${item.remainingSlots} slot${item.remainingSlots === 1 ? "" : "s"} left</span>`
         : "";
 
-  const seriesHtml = item.series
-    ? `<span class="card-series"><a href="/collection?series=${encodeURIComponent(item.series)}">${escapeHtml(
-        item.series
-      )}</a></span>`
-    : "";
+  const lineSlug = item.line || (item.series ? String(item.series).toLowerCase() : "");
+  const seriesHtml =
+    !options.hideSeries && item.series
+      ? `<span class="card-series"><a href="/c/${encodeURIComponent(lineSlug)}">${escapeHtml(
+          item.series
+        )}</a></span>`
+      : "";
 
   const card = document.createElement("article");
   card.className = "product-card";
@@ -387,6 +487,12 @@ export async function fetchBootstrap() {
         if (!res.ok) throw new Error(`Catalog load failed (${res.status})`);
         return res.json();
       })
+      .then((data) => {
+        if (Array.isArray(data?.lines) && data.lines.length > 0) {
+          cachedLines = data.lines;
+        }
+        return data;
+      })
       .catch((err) => {
         bootstrapPromise = null;
         throw err;
@@ -395,8 +501,12 @@ export async function fetchBootstrap() {
   return bootstrapPromise;
 }
 
-export function hydrateSiteChrome(site) {
+export function hydrateSiteChrome(site, lines) {
   mountAnimatedHeaderLogo();
+  if (Array.isArray(lines) && lines.length > 0) {
+    cachedLines = lines;
+  }
+  mountCollectionDropdown(cachedLines || DEFAULT_LINES);
   if (!site) return;
 
   document.querySelectorAll("[data-brand-name]").forEach((el) => {
