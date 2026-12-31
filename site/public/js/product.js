@@ -41,7 +41,7 @@ async function init() {
             <p>This piece is not currently listed in the active collection.</p>
             <div class="empty-actions">
               <a class="btn btn-primary" href="/collection">Browse Collection</a>
-              <a class="btn btn-secondary" href="/workshops">Explore Workshops</a>
+              <a class="btn btn-secondary" href="/custom">Custom &amp; Bulk</a>
             </div>
           </div>
         </div>

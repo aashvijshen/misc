@@ -477,9 +477,7 @@ export function hydrateSiteChrome(site) {
           </a>
           <div class="footer-links">
             <a href="/collection">Collection</a>
-            <a href="/workshops">Workshops</a>
             <a href="/custom">Custom</a>
-            <a href="/studio">Studio</a>
             <a href="/policies">Policies</a>
             <a href="/policies#privacy">Privacy</a>
             <a href="/policies#contact">Contact</a>

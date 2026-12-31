@@ -22,7 +22,7 @@ function renderEmptyCatalog(mount, site) {
         </p>
         <div class="empty-actions">
           <a class="btn btn-primary" href="/custom?mode=custom">Custom Request</a>
-          <a class="btn btn-secondary" href="/workshops">Workshops</a>
+          <a class="btn btn-secondary" href="/">Back Home</a>
         </div>
       </div>
     </div>

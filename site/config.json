@@ -1,6 +1,6 @@
 {
   "brandName": "Sparks & Strokes",
-  "tagline": "Original studio pieces, custom commissions, and hands-on craft workshops.",
+  "tagline": "Original small-batch objects, designed in-house and made to order.",
   "domain": "sparksnstrokes.com",
   "currency": "INR",
   "currencySymbol": "₹",
@@ -25,6 +25,10 @@
     "bulkMinQty": 10,
     "bulkLeadTime": "1–3 weeks depending on batch size",
     "acceptingCustom": true
+  },
+  "features": {
+    "workshops": false,
+    "studio": false
   },
   "turnstileSiteKey": "0x4AAAAAAHCwWZPZXEmfuRce"
 }
